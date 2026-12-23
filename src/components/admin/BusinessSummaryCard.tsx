@@ -20,7 +20,7 @@ import { toast } from "react-toastify";
 
 /** Figma-র Primary gradient — sidebar-এর active item আর dashboard-এর
  *  Total Revenue কার্ডে ঠিক এই দুটো stop-ই ব্যবহার হয়। */
-const GRADIENT = "bg-gradient-to-r from-[#FF9540] to-[#FF70C6]";
+const GRADIENT = "bg-blue-600 hover:bg-blue-800";
 
 export default function BusinessSummaryCard() {
   const [summary, setSummary] = useState<string | null>(null);
@@ -63,14 +63,14 @@ export default function BusinessSummaryCard() {
     <div className="flex flex-col justify-between rounded-[20px] bg-white p-5 md:p-6 xl:min-h-[140px] xl:p-7 2xl:min-h-[160px] 2xl:p-8">
       <div className="mb-1 flex items-center justify-between">
         <h3 className="flex items-center gap-1.5 font-sora text-[12px] font-semibold uppercase tracking-wide text-gray-500">
-          <Sparkles className="h-4 w-4 text-[#FF9540]" aria-hidden="true" />
+          <Sparkles className="h-4 w-4 text-blue-600" aria-hidden="true" />
           AI Business Summary
         </h3>
         {summary && (
           <button
             onClick={handleGenerate}
             disabled={loading}
-            className="flex items-center gap-1 font-sora text-[12px] font-medium text-[#FF4C15] hover:underline disabled:opacity-50"
+            className="flex items-center gap-1 font-sora text-[12px] font-medium text-blue-600 hover:underline disabled:opacity-50"
           >
             <RefreshCw className={`h-3 w-3 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
             Regenerate

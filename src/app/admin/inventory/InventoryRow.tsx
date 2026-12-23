@@ -37,7 +37,7 @@ export default function InventoryRow({
   return (
     /**
      * Figma Frame 2147236299 (ট্যাবলেট): column, padding 16, gap 16,
-     * radius 16, BG #F9F6F3 — ভেতরে **দুটো** সারি:
+     * radius 16, BG #EFF6FF — ভেতরে **দুটো** সারি:
      *
      *   সারি ১ (h 50): নাম + "Used in N"  ……  Edit · Restock
      *   সারি ২ (h 54): bar + পরিমাণ  |  Supplier  |  status pill
@@ -51,7 +51,7 @@ export default function InventoryRow({
      * প্রতিটা সন্তান নিজের লেখার মাপে সংকুচিত, তাহলে bar-এর সারিটা
      * পুরো প্রস্থ পেত না।
      */
-    <div className="flex flex-col gap-4 rounded-[16px] bg-[#F9F6F3] p-4 min-[560px]:grid min-[560px]:grid-cols-[minmax(0,1fr)_auto] min-[560px]:items-center xl:flex xl:flex-row xl:items-center xl:gap-8 2xl:gap-[38px]">
+    <div className="flex flex-col gap-4 rounded-[16px] bg-blue-50 p-4 min-[560px]:grid min-[560px]:grid-cols-[minmax(0,1fr)_auto] min-[560px]:items-center xl:flex xl:flex-row xl:items-center xl:gap-8 2xl:gap-[38px]">
       {/* Frame 2147236287: নাম + recipe গণনা, চওড়া 187। */}
       <div className="flex min-w-0 flex-col gap-1 min-[560px]:col-start-1 min-[560px]:row-start-1 xl:col-auto xl:row-auto xl:w-[187px] xl:shrink-0">
         <p className="truncate font-frank-ruhl text-[20px] font-medium leading-[1.2] text-black">

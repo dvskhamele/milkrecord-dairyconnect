@@ -197,7 +197,7 @@ const Reserve = () => {
             className="text-2xl 3xl:text-4xl 2xl:text-4xl xl:text-4xl lg:text-4xl md:text-xl sm:text-xl font-bold text-[#2C6252] leading-relaxed"
           >
             Know which tables are available <br className="hidden lg:block" />
-            <span className="text-[#FF4C15] font-semibold">or reserved at a glance</span>
+            <span className="text-blue-600 font-semibold">or reserved at a glance</span>
             <Motion.img
               src="https://res.cloudinary.com/dxohwanal/image/upload/v1750157744/Mask_Group_50_s7vgxe.png"
               alt="Stylized restaurant table illustration"
@@ -227,7 +227,7 @@ const Reserve = () => {
             const bgClass = isUnknown
               ? "bg-gray-300"
               : isBooked
-              ? "bg-[#FF4C15]"
+              ? "bg-blue-600"
               : "bg-[#2C6252]";
             const statusLabel = isUnknown ? "unknown (pick a date)" : isBooked ? "booked" : "available";
 
@@ -261,7 +261,7 @@ const Reserve = () => {
             <span className="text-[#A9A2A2] text-sm">Free Table Indicator</span>
           </div>
           <div className="flex items-center gap-2">
-            <div className="w-6 h-6 bg-[#FF4C15]" aria-hidden="true"></div>
+            <div className="w-6 h-6 bg-blue-600" aria-hidden="true"></div>
             <span className="text-[#A9A2A2] text-sm">Booked Table Indicator</span>
           </div>
           <div className="flex items-center gap-2">
@@ -286,7 +286,7 @@ const Reserve = () => {
               id="name"
               type="text"
               placeholder="Your Name"
-              className="w-full border border-gray-300 p-3 text-sm focus:outline-none focus:ring-1 focus:ring-[#2C6252] placeholder:text-gray-400"
+              className="w-full border border-gray-300 p-3 text-sm focus:outline-none focus:ring-1 focus:ring-blue-600 placeholder:text-gray-400"
               value={name}
               onChange={(e) => setName(e.target.value)}
               variants={inputField}
@@ -298,7 +298,7 @@ const Reserve = () => {
               id="phone"
               type="tel"
               placeholder="Phone Number"
-              className="w-full border border-gray-300 p-3 text-sm focus:outline-none focus:ring-1 focus:ring-[#2C6252] placeholder:text-gray-400"
+              className="w-full border border-gray-300 p-3 text-sm focus:outline-none focus:ring-1 focus:ring-blue-600 placeholder:text-gray-400"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               variants={inputField}
@@ -311,7 +311,7 @@ const Reserve = () => {
               type="number"
               min="1"
               placeholder="Number of Guests"
-              className="w-full border border-gray-300 p-3 text-sm focus:outline-none focus:ring-1 focus:ring-[#2C6252] placeholder:text-gray-400"
+              className="w-full border border-gray-300 p-3 text-sm focus:outline-none focus:ring-1 focus:ring-blue-600 placeholder:text-gray-400"
               value={guestCount}
               onChange={(e) => setGuestCount(e.target.value)}
               variants={inputField}
@@ -330,7 +330,7 @@ const Reserve = () => {
                 timeIntervals={30}
                 dateFormat="MMMM do, yyyy ' & ' h:mm aa"
                 placeholderText="Select Date & Time"
-                className="w-full border border-gray-300 p-3 focus:outline-none focus:ring-1 focus:ring-[#2C6252] text-sm cursor-pointer placeholder:text-gray-400"
+                className="w-full border border-gray-300 p-3 focus:outline-none focus:ring-1 focus:ring-blue-600 text-sm cursor-pointer placeholder:text-gray-400"
                 wrapperClassName="w-full"
                 minDate={new Date()}
                 filterTime={(time) => {

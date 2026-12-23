@@ -53,8 +53,8 @@ function Switch({
       aria-label={label}
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={`relative h-[42px] w-[72px] shrink-0 rounded-full transition-colors focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] disabled:cursor-wait ${
-        checked ? "bg-[#FF9540]" : "bg-[rgba(255,149,64,0.4)]"
+      className={`relative h-[42px] w-[72px] shrink-0 rounded-full transition-colors focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] disabled:cursor-wait ${
+        checked ? "bg-blue-600" : "bg-[rgba(37, 99, 235,0.4)]"
       }`}
     >
       <span
@@ -69,7 +69,7 @@ function Switch({
 
 function Row({ title, description, children }: { title: string; description: string; children: React.ReactNode }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-[20px] bg-[#F9F6F3] px-4 py-4 md:px-[30px] md:py-5">
+    <div className="flex items-center justify-between gap-4 rounded-[20px] bg-blue-50 px-4 py-4 md:px-[30px] md:py-5">
       <div className="flex min-w-0 flex-col gap-2.5">
         <p className="font-frank-ruhl text-[20px] font-semibold leading-[1.14] tracking-[-0.01em] text-black md:text-[24px]">
           {title}

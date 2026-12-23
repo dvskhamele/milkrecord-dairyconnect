@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 /**
  * src/app/(main)/account/layout.tsx — the customer panel.
  *
- * Figma "Web/My Account": cream page (#F9F6F3), "My Account" title
+ * Figma "Web/My Account": cream page (#EFF6FF), "My Account" title
  * (Frank Ruhl 600, 40px), then the sidebar card (405px) and the page's
  * cards (815px) side by side, 60px apart. The site's navbar and footer
  * still wrap it.
@@ -32,7 +32,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
   if (!user) redirect("/login");
 
   return (
-    <section className="w-full bg-[#F9F6F3]">
+    <section className="w-full bg-blue-50">
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-6 px-4 pb-16 pt-8 md:gap-8 md:px-10 md:pt-10 xl:gap-10 xl:px-0 xl:pb-[60px]">
         <h1 className="font-frank-ruhl text-[30px] font-semibold leading-[1.14] tracking-[-0.01em] text-black md:text-[36px] xl:text-[40px]">
           My Account

@@ -394,7 +394,7 @@ function StaffFormModalContent({
               </label>
               {/**
                * Figma Frame 2147236090: country block + একটা 1px × 28px
-               * #D9D9D9 বিভাজক + নম্বরের ঘর, সব এক "Fill" বাক্সে।
+               * #E2E8F0 বিভাজক + নম্বরের ঘর, সব এক "Fill" বাক্সে।
                *
                * ⚠️ CountryCodeSelect-এর নিজের পাড়টা (`border-r
                * border-black/10`) পুরো উচ্চতা জুড়ে যায়, কিন্তু নকশার
@@ -405,11 +405,11 @@ function StaffFormModalContent({
                * overflow-hidden ইচ্ছাকৃতভাবে নেই — থাকলে country
                * dropdown-টা clip হয়ে যেত।
                */}
-              <div className="flex h-[43px] items-stretch rounded-[12px] bg-[#F9F6F3] pl-3 focus-within:[outline:2px_solid_#FF9540] focus-within:[outline-offset:-2px]">
+              <div className="flex h-[43px] items-stretch rounded-[12px] bg-blue-50 pl-3 focus-within:[outline:2px_solid_#2563EB] focus-within:[outline-offset:-2px]">
                 <div className="flex shrink-0 items-stretch [&_button]:border-r-0 [&_button]:px-0 [&_button]:text-[12px]">
                   <CountryCodeSelect value={country} onChange={setCountry} />
                 </div>
-                <span className="my-auto ml-3 h-7 w-px shrink-0 bg-[#D9D9D9]" aria-hidden="true" />
+                <span className="my-auto ml-3 h-7 w-px shrink-0 bg-slate-200" aria-hidden="true" />
                 <input
                   id="staff-phone"
                   type="tel"

@@ -75,7 +75,7 @@ export default function RecordCashButton({
           setError("");
           setOpen(true);
         }}
-        className="h-9 whitespace-nowrap rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-4 font-sora text-[13px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 focus:outline-none focus-visible:[outline:2px_solid_#FF9540]"
+        className="h-9 whitespace-nowrap rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-4 font-sora text-[13px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 focus:outline-none focus-visible:[outline:2px_solid_#2563EB]"
       >
         Record cash
       </button>

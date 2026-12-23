@@ -169,10 +169,10 @@ export default function RegisterPage() {
   };
 
   return (
-    /* Page — Figma mobile frame: 320px wide, BG #F9F6F3, padding 20px top/bottom
+    /* Page — Figma mobile frame: 320px wide, BG #EFF6FF, padding 20px top/bottom
        ও 16px left/right (px-4 py-5)। lg থেকে আগের desktop padding।
        overflow-x-hidden: কোনো child সামান্য বেড়ে গেলেও horizontal bar আসবে না */
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#F9F6F3] flex items-center justify-center px-4 py-5 lg:px-4 lg:py-10">
+    <div className="min-h-screen w-full overflow-x-hidden bg-blue-50 flex items-center justify-center px-4 py-5 lg:px-4 lg:py-10">
       {/* Wrapper — mobile-এ এটি শুধু grid holder, নিজের কোনো background/padding নেই।
           Figma mobile-এ card মাত্র একটাই (288px white), তাই এখানে white/padding দিলে
           double card হয়ে যেত। lg থেকে এটিই সেই Figma desktop outer card
@@ -198,17 +198,17 @@ export default function RegisterPage() {
             min-w-0: grid child যেন কখনো নিজের content-এর কারণে column ছাড়িয়ে না যায় */}
         <div className="hidden lg:block relative rounded-[16px] xl:rounded-[22px] overflow-hidden w-full min-w-0 h-full">
           <Image
-            src="https://res.cloudinary.com/dzi3u164c/image/upload/v1791631359/b457d7c5999bb470fd9a2cf97391d41dc715e5ea_oclzzf.jpg"
-            alt="Great food, delivered with care"
+            src="/dairy.svg"
+            alt="Milk, curd and butter"
             fill
             priority
-            className="object-cover"
+            className="object-contain bg-blue-100"
             sizes="(min-width: 1024px) 50vw, 100vw"
           />
 
           {/* Bottom scrim — Figma: Rectangle 610×549, অর্থাৎ panel height-এর ~64%।
               ইচ্ছে করেই inset-0 নয়, যাতে image-এর উপরের অংশ পরিষ্কার থাকে। */}
-          <div className="absolute bottom-0 left-0 right-0 h-[64%] bg-gradient-to-t from-black from-15% via-black/75 via-45% to-transparent" />
+          <div className="absolute bottom-0 left-0 right-0 h-[64%] bg-gradient-to-t from-blue-950 from-15% via-black/75 via-45% to-transparent" />
 
           {/* Logo — শুধু desktop-এর image panel-এ */}
           <Link
@@ -218,31 +218,31 @@ export default function RegisterPage() {
           >
             <Image
               src="/logo.svg"
-              alt="CuisineFood Logo"
+              alt="DairyConnect Logo"
               width={40}
               height={40}
               className="w-9 h-9 xl:w-10 xl:h-10"
             />
             <span className="font-frank-ruhl font-bold text-[26px] xl:text-[30px] leading-[126%] tracking-[-0.01em] text-white">
-              CuisineFood
+              DairyConnect
             </span>
           </Link>
 
           {/* Bottom content — xl-এ 50px inset মানে ঠিক 510px, form panel padding-এর সমান */}
           <div className="absolute bottom-6 left-6 right-6 xl:bottom-10 xl:left-[50px] xl:right-[50px] z-10 text-white text-center">
             <h2 className="font-frank-ruhl text-[30px] xl:text-[38px] font-semibold leading-[114%] tracking-[-0.01em] text-white">
-              Great Food, Delivered
+              Fresh Dairy, Delivered
               <br />
-              With Care
+              to Your Doorstep.
             </h2>
             <p className="font-sora font-normal text-[12px] leading-[160%] tracking-normal text-white/80 mt-3 xl:mt-4 max-w-sm mx-auto">
-              Sign in to track your orders, save your favorite dishes, and get
-              personalized offers from CuisineFood.
+              Sign in to track your orders, save your dairy essentials, and get
+              personalized offers from DairyConnect.
             </p>
 
             {/* Stats — xl-এ 510px ও 13.45px gap মিলে 161.03px cards হয় (Figma) */}
             <div className="mt-6 xl:mt-8 grid grid-cols-3 gap-2 xl:gap-[13.45px] w-full">
-              <div className="min-w-0 bg-[#F9F6F3] rounded-[14px] h-[64px] xl:h-[73px] px-2 xl:px-[30px] flex flex-col items-center justify-center gap-1.5 xl:gap-2">
+              <div className="min-w-0 bg-blue-50 rounded-[14px] h-[64px] xl:h-[73px] px-2 xl:px-[30px] flex flex-col items-center justify-center gap-1.5 xl:gap-2">
                 <div className="font-sora font-semibold text-[13px] xl:text-[14px] leading-[120%] tracking-normal text-[#000000] whitespace-nowrap">
                   50K+
                 </div>
@@ -250,7 +250,7 @@ export default function RegisterPage() {
                   Happy Guests
                 </div>
               </div>
-              <div className="min-w-0 bg-[#F9F6F3] rounded-[14px] h-[64px] xl:h-[73px] px-2 xl:px-[30px] flex flex-col items-center justify-center gap-1.5 xl:gap-2">
+              <div className="min-w-0 bg-blue-50 rounded-[14px] h-[64px] xl:h-[73px] px-2 xl:px-[30px] flex flex-col items-center justify-center gap-1.5 xl:gap-2">
                 <div className="font-sora font-semibold text-[13px] xl:text-[14px] leading-[120%] tracking-normal text-[#000000] whitespace-nowrap">
                   4.9
                 </div>
@@ -258,7 +258,7 @@ export default function RegisterPage() {
                   Average Rating
                 </div>
               </div>
-              <div className="min-w-0 bg-[#F9F6F3] rounded-[14px] h-[64px] xl:h-[73px] px-2 xl:px-[30px] flex flex-col items-center justify-center gap-1.5 xl:gap-2">
+              <div className="min-w-0 bg-blue-50 rounded-[14px] h-[64px] xl:h-[73px] px-2 xl:px-[30px] flex flex-col items-center justify-center gap-1.5 xl:gap-2">
                 <div className="font-sora font-semibold text-[13px] xl:text-[14px] leading-[120%] tracking-normal text-[#000000] whitespace-nowrap">
                   24/7
                 </div>
@@ -273,7 +273,7 @@ export default function RegisterPage() {
         {/* Form panel = Figma mobile-এর সেই একমাত্র white card:
             Fill 288px (320 - 16 - 16), radius 20, padding 20, gap 20, #FFFFFF।
             lg থেকে cream inner panel, আগের মতোই। */}
-        <div className="w-full min-w-0 h-full bg-white rounded-[20px] p-5 md:p-8 lg:bg-[#F9F6F3] lg:rounded-[30px] lg:p-0 lg:px-8 lg:py-10 xl:px-[50px] xl:py-[30px] flex flex-col lg:justify-center lg:overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="w-full min-w-0 h-full bg-white rounded-[20px] p-5 md:p-8 lg:bg-blue-50 lg:rounded-[30px] lg:p-0 lg:px-8 lg:py-10 xl:px-[50px] xl:py-[30px] flex flex-col lg:justify-center lg:overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {/* mobile-এ 320px frame মানে content ঠিক 248px (288 - 20 - 20),
               যেটা Figma-র heading width-এর সাথে মেলে। xl-এ 510px */}
           <div className="w-full max-w-[510px] mx-auto">
@@ -283,7 +283,7 @@ export default function RegisterPage() {
               href="/"
               className="inline-flex items-center gap-3 group mb-5 xl:mb-10"
             >
-              <span className="w-[52px] h-[52px] xl:w-[60px] xl:h-[60px] shrink-0 rounded-[16px] bg-[#F9F6F3] lg:bg-white flex items-center justify-center text-black group-hover:opacity-80 transition-opacity">
+              <span className="w-[52px] h-[52px] xl:w-[60px] xl:h-[60px] shrink-0 rounded-[16px] bg-blue-50 lg:bg-white flex items-center justify-center text-black group-hover:opacity-80 transition-opacity">
                 <svg
                   className="w-6 h-6 xl:w-[30px] xl:h-[30px]"
                   viewBox="0 0 20 20"
@@ -311,10 +311,10 @@ export default function RegisterPage() {
                 248×38 মানে ঠিক দুই লাইন (12 × 1.6 × 2 = 38.4)। */}
             <div className="mb-8 xl:mb-8">
               <h1 className="font-frank-ruhl font-medium text-[36px] leading-[130%] tracking-normal text-black">
-                Create Your Account
+                Join DairyConnect
               </h1>
               <p className="font-sora font-normal text-[12px] leading-[160%] tracking-normal text-black/70 mt-2">
-                Join CuisineFood to order, save favorites, and get exclusive
+                Join DairyConnect to order, save favorites, and get exclusive
                 deals.
               </p>
             </div>
@@ -357,7 +357,7 @@ export default function RegisterPage() {
                   >
                     First Name <span className="text-red-500">*</span>
                   </label>
-                  {/* Input — Figma mobile: height 40px, radius 12, bg #F9F6F3,
+                  {/* Input — Figma mobile: height 40px, radius 12, bg #EFF6FF,
                       inner padding ~14px, Sora 14px */}
                   <input
                     id="firstName"
@@ -367,7 +367,7 @@ export default function RegisterPage() {
                     onChange={handleChange}
                     required
                     autoComplete="given-name"
-                    className="w-full h-[40px] md:h-[50px] bg-[#F9F6F3] lg:bg-white border-0 lg:border lg:border-gray-200 px-3.5 rounded-xl text-black placeholder-black/35 text-[14px] md:text-[15px] focus:outline-none focus:ring-2 focus:ring-[#2C6252]/30 transition-shadow"
+                    className="w-full h-[40px] md:h-[50px] bg-blue-50 lg:bg-white border-0 lg:border lg:border-gray-200 px-3.5 rounded-xl text-black placeholder-black/35 text-[14px] md:text-[15px] focus:outline-none focus:ring-2 focus:ring-blue-600/30 transition-shadow"
                     placeholder="First name"
                   />
                 </div>
@@ -386,7 +386,7 @@ export default function RegisterPage() {
                     value={form.lastName}
                     onChange={handleChange}
                     autoComplete="family-name"
-                    className="w-full h-[40px] md:h-[50px] bg-[#F9F6F3] lg:bg-white border-0 lg:border lg:border-gray-200 px-3.5 rounded-xl text-black placeholder-black/35 text-[14px] md:text-[15px] focus:outline-none focus:ring-2 focus:ring-[#2C6252]/30 transition-shadow"
+                    className="w-full h-[40px] md:h-[50px] bg-blue-50 lg:bg-white border-0 lg:border lg:border-gray-200 px-3.5 rounded-xl text-black placeholder-black/35 text-[14px] md:text-[15px] focus:outline-none focus:ring-2 focus:ring-blue-600/30 transition-shadow"
                     placeholder="Last name"
                   />
                 </div>
@@ -407,7 +407,7 @@ export default function RegisterPage() {
                   onChange={handleChange}
                   required
                   autoComplete="email"
-                  className="w-full h-[40px] md:h-[50px] bg-[#F9F6F3] lg:bg-white border-0 lg:border lg:border-gray-200 px-3.5 rounded-xl text-black placeholder-black/35 text-[14px] md:text-[15px] focus:outline-none focus:ring-2 focus:ring-[#2C6252]/30 transition-shadow"
+                  className="w-full h-[40px] md:h-[50px] bg-blue-50 lg:bg-white border-0 lg:border lg:border-gray-200 px-3.5 rounded-xl text-black placeholder-black/35 text-[14px] md:text-[15px] focus:outline-none focus:ring-2 focus:ring-blue-600/30 transition-shadow"
                   placeholder="you@example.com"
                 />
               </div>
@@ -422,10 +422,10 @@ export default function RegisterPage() {
                 {/* overflow-hidden ইচ্ছে করেই নেই: থাকলে country dropdown clip হয়ে যেত।
                     তাই input-এ আলাদা করে rounded-r-xl দেওয়া হয়েছে */}
                 <div
-                  className={`flex items-stretch h-[40px] md:h-[50px] bg-[#F9F6F3] lg:bg-white border-0 lg:border rounded-xl focus-within:ring-2 ${
+                  className={`flex items-stretch h-[40px] md:h-[50px] bg-blue-50 lg:bg-white border-0 lg:border rounded-xl focus-within:ring-2 ${
                     phoneError
                       ? "lg:border-red-300 ring-1 ring-red-300 focus-within:ring-red-400"
-                      : "lg:border-gray-200 focus-within:ring-[#2C6252]/30"
+                      : "lg:border-gray-200 focus-within:ring-blue-600/30"
                   }`}
                 >
                   {/* Figma-তে country block ~104px, বাকিটা number। shrink-0 না দিলে
@@ -485,7 +485,7 @@ export default function RegisterPage() {
                     minLength={8}
                     autoComplete="new-password"
                     aria-describedby="register-password-rules"
-                    className="w-full h-[40px] md:h-[50px] bg-[#F9F6F3] lg:bg-white border-0 lg:border lg:border-gray-200 px-3.5 pr-11 rounded-xl text-black placeholder-black/35 text-[14px] md:text-[15px] focus:outline-none focus:ring-2 focus:ring-[#2C6252]/30 transition-shadow"
+                    className="w-full h-[40px] md:h-[50px] bg-blue-50 lg:bg-white border-0 lg:border lg:border-gray-200 px-3.5 pr-11 rounded-xl text-black placeholder-black/35 text-[14px] md:text-[15px] focus:outline-none focus:ring-2 focus:ring-blue-600/30 transition-shadow"
                     placeholder="Min 8 characters"
                   />
                   {/* Reachable by keyboard: someone typing a password with an
@@ -493,7 +493,7 @@ export default function RegisterPage() {
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-black/40 hover:text-black/70 p-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6252]/30"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-black/40 hover:text-black/70 p-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30"
                     aria-label={
                       showPassword ? "Hide password" : "Show password"
                     }
@@ -546,7 +546,7 @@ export default function RegisterPage() {
                   className="sr-only peer"
                 />
                 <span
-                  className={`w-[18px] h-[18px] md:w-5 md:h-5 flex-shrink-0 rounded-[6px] border flex items-center justify-center transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[#2C6252]/40 ${
+                  className={`w-[18px] h-[18px] md:w-5 md:h-5 flex-shrink-0 rounded-[6px] border flex items-center justify-center transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-blue-600/40 ${
                     agreed
                       ? "bg-white border-black"
                       : "bg-white border-black/25"
@@ -587,15 +587,15 @@ export default function RegisterPage() {
                 </span>
               </label>
 
-              {/* Sign Up — Figma mobile: height 48, radius 100, gradient #FF9540 → #FF70C6,
-                  label #F9F6F3 (pure white নয়), Sora 600 16px।
+              {/* Sign Up — Figma mobile: height 48, radius 100, gradient #2563EB → #1E40AF,
+                  label #EFF6FF (pure white নয়), Sora 600 16px।
                   pt-5: Figma-তে checkbox আর button-এর মাঝে gap দ্বিগুণ (~40px) */}
               <div className="pt-5 xl:pt-0">
                 <button
                   type="submit"
                   disabled={loading}
                   aria-busy={loading}
-                  className="w-full h-[48px] xl:h-[56px] px-4 md:px-6 flex items-center justify-center bg-gradient-to-r from-[#FF9540] to-[#FF70C6] text-[#F9F6F3] rounded-full font-sora font-semibold text-[16px] leading-[160%] hover:opacity-95 active:scale-[0.99] transition disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+                  className="w-full h-[48px] xl:h-[56px] px-4 md:px-6 flex items-center justify-center bg-blue-600 hover:bg-blue-800 text-blue-50 rounded-full font-sora font-semibold text-[16px] leading-[160%] hover:opacity-95 active:scale-[0.99] transition disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
                 >
                   {loading ? (
                     <span className="flex items-center gap-2 md:gap-3">

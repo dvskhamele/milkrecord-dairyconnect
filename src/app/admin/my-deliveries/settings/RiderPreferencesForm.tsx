@@ -27,9 +27,9 @@ import { GRADIENT_BG, RiderPageHeader } from "../rider-ui";
 const CARD = "flex flex-col gap-6 rounded-[20px] bg-white p-4 min-[480px]:p-5 md:rounded-[30px] md:p-[30px]";
 const CARD_TITLE =
   "font-frank-ruhl text-[26px] font-semibold leading-[1.14] tracking-[-0.01em] text-black md:text-[32px] xl:text-[36px]";
-const PRIMARY = `inline-flex h-[45px] items-center justify-center gap-2 whitespace-nowrap rounded-full ${GRADIENT_BG} px-4 font-sora text-[14px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50 min-[480px]:text-[16px]`;
+const PRIMARY = `inline-flex h-[45px] items-center justify-center gap-2 whitespace-nowrap rounded-full ${GRADIENT_BG} px-4 font-sora text-[14px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50 min-[480px]:text-[16px]`;
 const OUTLINE =
-  "inline-flex h-[45px] items-center justify-center whitespace-nowrap rounded-[90px] border border-black px-4 font-sora text-[14px] font-semibold leading-[1.3] text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] disabled:opacity-50 min-[480px]:text-[16px]";
+  "inline-flex h-[45px] items-center justify-center whitespace-nowrap rounded-[90px] border border-black px-4 font-sora text-[14px] font-semibold leading-[1.3] text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] disabled:opacity-50 min-[480px]:text-[16px]";
 const HINT = "font-sora text-[11px] leading-[1.5] text-black/50";
 
 export default function RiderPreferencesForm({
@@ -174,7 +174,7 @@ function ToggleRow({
   onChange: (value: boolean) => void;
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-[20px] bg-[#F9F6F3] px-4 py-4 min-[480px]:px-[30px] min-[480px]:py-5">
+    <div className="flex items-center justify-between gap-4 rounded-[20px] bg-blue-50 px-4 py-4 min-[480px]:px-[30px] min-[480px]:py-5">
       <div className="flex min-w-0 flex-col gap-2.5">
         <span id={`${id}-label`} className="font-frank-ruhl text-[18px] font-semibold leading-[1.14] tracking-[-0.01em] text-black md:text-[20px]">
           {title}
@@ -190,8 +190,8 @@ function ToggleRow({
         aria-labelledby={`${id}-label`}
         aria-describedby={`${id}-desc`}
         onClick={() => onChange(!checked)}
-        className={`relative h-9 w-[62px] shrink-0 rounded-full transition-colors focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] ${
-          checked ? "bg-[#FF9540]" : "bg-[rgba(255,149,64,0.35)]"
+        className={`relative h-9 w-[62px] shrink-0 rounded-full transition-colors focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] ${
+          checked ? "bg-blue-600" : "bg-[rgba(37, 99, 235,0.35)]"
         }`}
       >
         <span

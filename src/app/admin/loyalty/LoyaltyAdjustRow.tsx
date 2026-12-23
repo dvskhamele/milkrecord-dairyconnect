@@ -74,7 +74,7 @@ export default function LoyaltyAdjustRow({
         </div>
 
         <div className="flex items-center gap-3 shrink-0">
-          <span className="text-sm font-semibold text-[#FF4C15]">{points} pts</span>
+          <span className="text-sm font-semibold text-blue-600">{points} pts</span>
           <button
             type="button"
             onClick={() => setIsOpen((open) => !open)}
@@ -92,19 +92,19 @@ export default function LoyaltyAdjustRow({
             value={delta}
             onChange={(e) => setDelta(e.target.value)}
             placeholder="e.g. 20 or -10"
-            className="w-32 px-2.5 py-1.5 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#FF4C15]/30 focus:border-[#FF4C15]"
+            className="w-32 px-2.5 py-1.5 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600"
           />
           <input
             type="text"
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder="Reason (optional)"
-            className="flex-1 min-w-[160px] px-2.5 py-1.5 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#FF4C15]/30 focus:border-[#FF4C15]"
+            className="flex-1 min-w-[160px] px-2.5 py-1.5 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600"
           />
           <button
             type="submit"
             disabled={isPending}
-            className="text-xs font-semibold bg-[#FF4C15] text-white px-3 py-1.5 rounded-md hover:bg-orange-600 transition-colors disabled:opacity-50"
+            className="text-xs font-semibold bg-blue-600 text-white px-3 py-1.5 rounded-md hover:bg-blue-800 transition-colors disabled:opacity-50"
           >
             Save
           </button>

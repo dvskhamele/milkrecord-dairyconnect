@@ -28,13 +28,13 @@ const STATE_CHIP: Record<string, { label: string; className: string }> = {
   MISSING: { label: "Not uploaded", className: "bg-white text-black/60" },
   PENDING: { label: "To check", className: "bg-[#E5EDFF] text-[#0090FF]" },
   VERIFIED: { label: "Verified", className: "bg-[#E8FFEC] text-[#0ECF00]" },
-  RENEW_SOON: { label: "Renew Soon", className: "bg-[#FFF2DA] text-[#FF9E00]" },
+  RENEW_SOON: { label: "Renew Soon", className: "bg-blue-100 text-[#FF9E00]" },
   EXPIRED: { label: "Expired", className: "bg-[#FFE9EC] text-[#FF3F5C]" },
   REJECTED: { label: "Rejected", className: "bg-[#FFE9EC] text-[#FF3F5C]" },
 };
 
 const SMALL_BUTTON =
-  "inline-flex h-8 items-center justify-center gap-1 whitespace-nowrap rounded-full px-3 font-sora text-[12px] font-semibold transition-colors focus:outline-none focus-visible:[outline:2px_solid_#FF9540] disabled:opacity-50";
+  "inline-flex h-8 items-center justify-center gap-1 whitespace-nowrap rounded-full px-3 font-sora text-[12px] font-semibold transition-colors focus:outline-none focus-visible:[outline:2px_solid_#2563EB] disabled:opacity-50";
 
 export default function RiderDocumentsReview({ staffId, canManage }: { staffId: string; canManage: boolean }) {
   const [documents, setDocuments] = useState<RiderDocumentView[] | null>(null);
@@ -89,7 +89,7 @@ export default function RiderDocumentsReview({ staffId, canManage }: { staffId: 
   };
 
   return (
-    <div className="flex flex-col gap-4 border-t border-[#D9D9D9] pt-6">
+    <div className="flex flex-col gap-4 border-t border-slate-200 pt-6">
       <h3 className="font-frank-ruhl text-[20px] font-semibold leading-none text-black">Vehicle &amp; Documents</h3>
 
       <div className="grid grid-cols-2 gap-x-6 gap-y-5 min-[560px]:grid-cols-4">
@@ -111,7 +111,7 @@ export default function RiderDocumentsReview({ staffId, canManage }: { staffId: 
             const chip = STATE_CHIP[doc.state];
             const hasFile = doc.state !== "MISSING";
             return (
-              <li key={doc.type} className="flex flex-col gap-3 rounded-[14px] bg-[#F9F6F3] p-3 min-[480px]:p-4">
+              <li key={doc.type} className="flex flex-col gap-3 rounded-[14px] bg-blue-50 p-3 min-[480px]:p-4">
                 <div className="flex flex-col gap-2 min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between">
                   <span className="flex min-w-0 flex-col gap-1">
                     <span className="font-frank-ruhl text-[16px] font-medium leading-none text-black">{doc.label}</span>
@@ -134,7 +134,7 @@ export default function RiderDocumentsReview({ staffId, canManage }: { staffId: 
                         type="button"
                         onClick={() => decide(doc.type, "VERIFIED")}
                         disabled={busy !== null}
-                        className={`${SMALL_BUTTON} bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] text-white hover:opacity-90`}
+                        className={`${SMALL_BUTTON} bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] text-white hover:opacity-90`}
                       >
                         {busy === doc.type && rejecting !== doc.type && <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />}
                         Verify

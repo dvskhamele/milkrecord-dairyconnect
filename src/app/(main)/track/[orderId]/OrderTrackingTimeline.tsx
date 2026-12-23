@@ -359,7 +359,7 @@ export default function OrderTrackingTimeline({
                   setCelebrationStart("review");
                   setCelebrating(true);
                 }}
-                className="inline-flex h-9 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-4 font-sora text-[13px] font-semibold leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] md:h-[46px] md:px-5 md:text-[16px]"
+                className="inline-flex h-9 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-4 font-sora text-[13px] font-semibold leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] md:h-[46px] md:px-5 md:text-[16px]"
               >
                 Write a Review
               </button>
@@ -376,7 +376,7 @@ export default function OrderTrackingTimeline({
            * Timeline — Figma "Frame 2147236156"।
            *
            *   ধাপগুলো space-between: প্রথম লেখার বাঁ কিনারা কার্ডের বাঁয়ে,
-           *   শেষটার ডান কিনারা ডানে। পিছনে 2px #D9D9D9 রেখা, প্রথম আইকনের
+           *   শেষটার ডান কিনারা ডানে। পিছনে 2px #E2E8F0 রেখা, প্রথম আইকনের
            *   কেন্দ্র থেকে শেষ আইকনের কেন্দ্র পর্যন্ত।
            *
            * ⚠️ রেখার দুই মাথা স্থির px-এ বসানো যায় না — ধাপের চওড়াই লেখার
@@ -403,7 +403,7 @@ export default function OrderTrackingTimeline({
                   {isFirst && (
                     <span
                       aria-hidden="true"
-                      className="absolute left-1/2 top-[13px] h-[2px] w-[9999px] bg-[#D9D9D9] md:top-[17px]"
+                      className="absolute left-1/2 top-[13px] h-[2px] w-[9999px] bg-slate-200 md:top-[17px]"
                     />
                   )}
                   {isLast && (
@@ -541,13 +541,13 @@ export default function OrderTrackingTimeline({
             * অর্ডারে ছাড় বা tip নেই)। ব্যতিক্রম delivery: শূন্য হলে "Free"
             * লেখা হয়, ঠিক Figma-র মতো — ওটা গ্রাহকের জানার মতো তথ্য।
             */}
-          <div className="flex flex-col gap-5 rounded-[20px] bg-[#F9F6F3] p-4">
+          <div className="flex flex-col gap-5 rounded-[20px] bg-blue-50 p-4">
             <div className="flex flex-col gap-4">
               <div className="flex flex-col gap-4">
                 {order.items.map((item) => (
                   <div key={item.id} className="flex items-center justify-between gap-3">
                     <span className="flex min-w-0 items-center gap-[11px]">
-                      <TickCircle color="#FF9540" className="h-6 w-6 shrink-0" />
+                      <TickCircle color="#2563EB" className="h-6 w-6 shrink-0" />
                       <span className="min-w-0 truncate font-sora text-[14px] leading-[1.6] text-black/70 md:text-[16px]">
                         {item.quantity}p. {item.title}
                       </span>
@@ -557,7 +557,7 @@ export default function OrderTrackingTimeline({
                 ))}
               </div>
 
-              <hr className="border-0 border-t border-[#D9D9D9]" />
+              <hr className="border-0 border-t border-slate-200" />
 
               <div className="flex flex-col gap-4">
                 <BillRow label="Subtotal">{money(order.subtotal)}</BillRow>
@@ -605,7 +605,7 @@ export default function OrderTrackingTimeline({
                 )}
               </div>
 
-              <hr className="border-0 border-t border-[#D9D9D9]" />
+              <hr className="border-0 border-t border-slate-200" />
             </div>
 
             <div className="flex flex-col gap-[14px]">
@@ -697,7 +697,7 @@ function OnTheWayCard({
 }) {
   return (
     <div className="flex flex-col gap-6 rounded-[20px] bg-white p-4 md:p-6 xl:gap-10 xl:p-[30px]">
-      <div className="flex gap-4 rounded-[20px] bg-[#F9F6F3] p-3 md:p-4">
+      <div className="flex gap-4 rounded-[20px] bg-blue-50 p-3 md:p-4">
         {rider.image ? (
           <Image
             src={rider.image}
@@ -710,7 +710,7 @@ function OnTheWayCard({
         ) : (
           <span
             aria-hidden="true"
-            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[14px] bg-[#FF9540] font-sora text-[20px] font-semibold text-white md:h-[72px] md:w-[72px]"
+            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[14px] bg-blue-600 font-sora text-[20px] font-semibold text-white md:h-[72px] md:w-[72px]"
           >
             {rider.name.charAt(0).toUpperCase()}
           </span>
@@ -731,7 +731,7 @@ function OnTheWayCard({
         <button
           type="button"
           onClick={onOpenChat}
-          className="flex h-12 items-center justify-center gap-2 self-start rounded-full bg-[#E5EDFF] px-6 font-sora text-[14px] font-semibold leading-none text-[#0090FF] transition-opacity hover:opacity-80 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+          className="flex h-12 items-center justify-center gap-2 self-start rounded-full bg-[#E5EDFF] px-6 font-sora text-[14px] font-semibold leading-none text-[#0090FF] transition-opacity hover:opacity-80 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
         >
           <svg
             className="h-5 w-5"
@@ -777,7 +777,7 @@ function OrderItemCard({
   money: (value: string) => string;
 }) {
   return (
-    <div className="flex gap-3 rounded-[20px] bg-[#F9F6F3] p-3 md:p-4">
+    <div className="flex gap-3 rounded-[20px] bg-blue-50 p-3 md:p-4">
       {item.imageUrl && (
         <Image
           src={item.imageUrl}
@@ -853,7 +853,7 @@ function Amount({ children, className }: { children: ReactNode; className?: stri
  */
 function InfoCell({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="flex min-w-0 flex-col gap-2 rounded-[12px] bg-[#F9F6F3] px-3 py-2">
+    <div className="flex min-w-0 flex-col gap-2 rounded-[12px] bg-blue-50 px-3 py-2">
       <span className="font-sora text-[16px] leading-[1.3] text-black">{label}</span>
       <span className="truncate font-sora text-[12px] leading-[1.3] text-black/70">{children}</span>
     </div>

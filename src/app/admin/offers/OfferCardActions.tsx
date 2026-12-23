@@ -17,9 +17,9 @@ import type { EditableOffer, MoneyFormat } from "./types";
  * which, so nobody is surprised.
  */
 const OUTLINE =
-  "flex h-9 items-center justify-center whitespace-nowrap rounded-full border border-black px-3.5 font-sora text-[12px] leading-none text-black transition-colors hover:bg-black/[0.04] min-[480px]:text-[14px] focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]";
+  "flex h-9 items-center justify-center whitespace-nowrap rounded-full border border-black px-3.5 font-sora text-[12px] leading-none text-black transition-colors hover:bg-black/[0.04] min-[480px]:text-[14px] focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]";
 const DANGER =
-  "flex h-9 items-center justify-center whitespace-nowrap rounded-full bg-[#D72A37] px-3.5 font-sora text-[12px] leading-none text-white transition-opacity hover:opacity-90 min-[480px]:text-[14px] focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]";
+  "flex h-9 items-center justify-center whitespace-nowrap rounded-full bg-[#D72A37] px-3.5 font-sora text-[12px] leading-none text-white transition-opacity hover:opacity-90 min-[480px]:text-[14px] focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]";
 
 export default function OfferCardActions({
   offer,

@@ -44,7 +44,7 @@ export interface RevenueDay {
  * ── জ্যামিতি, Figma-র CSS export থেকে হুবহু ──────────────────────
  * pill 52px চওড়া, radius 100 (তাই সবচেয়ে ছোটটা পুরো বৃত্ত), সারির
  * উচ্চতা 84, দুই সারির মাঝে 9px, তারপর 20px পরে দিনের নাম।
- * উপরের pill: #F9F6F3 + সাদা ডোরা 60%। নিচের: #FF9540 + সাদা ডোরা 15%।
+ * উপরের pill: #EFF6FF + সাদা ডোরা 60%। নিচের: #2563EB + সাদা ডোরা 15%।
  */
 
 /** Figma: pill-এর প্রস্থ 52, আর radius 100 মানে উচ্চতা ৫২-র নিচে
@@ -210,7 +210,7 @@ export default function RevenueChart({ days }: { days: RevenueDay[] }) {
                   className="w-[52px] shrink-0 rounded-full"
                   style={{
                     height: pillHeight(day.income, scaleMax),
-                    backgroundColor: "#F9F6F3",
+                    backgroundColor: "#EFF6FF",
                     backgroundImage: stripes(0.6),
                   }}
                 />
@@ -218,8 +218,8 @@ export default function RevenueChart({ days }: { days: RevenueDay[] }) {
             ))}
           </div>
 
-          {/* Figma: 1px dashed #D9D9D9, পুরো চওড়া জুড়ে। */}
-          <div aria-hidden="true" className="border-t border-dashed border-[#D9D9D9]" />
+          {/* Figma: 1px dashed #E2E8F0, পুরো চওড়া জুড়ে। */}
+          <div aria-hidden="true" className="border-t border-dashed border-slate-200" />
 
           {/* নিচের সারি — খরচ। items-start, তাই আয়নার মতো নিচে বাড়ে। */}
           <div className="flex h-[84px] items-start gap-[3px]">
@@ -238,7 +238,7 @@ export default function RevenueChart({ days }: { days: RevenueDay[] }) {
                   className="w-[52px] shrink-0 rounded-full"
                   style={{
                     height: pillHeight(day.expense, scaleMax),
-                    backgroundColor: "#FF9540",
+                    backgroundColor: "#2563EB",
                     backgroundImage: stripes(0.15),
                   }}
                 />

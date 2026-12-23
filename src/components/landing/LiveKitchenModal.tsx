@@ -60,7 +60,7 @@ function VideoFrame() {
           videoReady ? "pointer-events-none opacity-0" : "opacity-100"
         }`}
       >
-        <span className="h-10 w-10 animate-spin rounded-full border-[3px] border-white/20 border-t-[#FF9540]" />
+        <span className="h-10 w-10 animate-spin rounded-full border-[3px] border-white/20 border-t-[#2563EB]" />
       </div>
 
       <iframe
@@ -182,7 +182,7 @@ export default function LiveKitchenModal({
               type="button"
               onClick={onClose}
               aria-label="Close video"
-              className="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white text-black transition-transform duration-200 hover:scale-110 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+              className="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white text-black transition-transform duration-200 hover:scale-110 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>

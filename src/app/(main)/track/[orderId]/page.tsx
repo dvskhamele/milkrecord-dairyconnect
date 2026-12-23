@@ -32,7 +32,7 @@ import { RESTAURANT_LOCATION } from "@/lib/restaurant-location";
  *
  * ── Figma "Web/Order Tracking" ─────────────────────────────────────────
  *
- *   cream পটভূমি (#F9F6F3), 1280 চওড়া, section-গুলোর মাঝে 60px:
+ *   cream পটভূমি (#EFF6FF), 1280 চওড়া, section-গুলোর মাঝে 60px:
  *     ১. Order ID + অবস্থা + ৪ ধাপের timeline      (সাদা কার্ড)
  *     ২. Map — "Arriving in"                         (শুধু delivery)
  *     ৩. Order Information  |  পদ + বিল               (672 · 60 · 548)
@@ -78,7 +78,7 @@ export default async function TrackOrderPage({
 
   return (
     <>
-      <section className="bg-[#F9F6F3]">
+      <section className="bg-blue-50">
         {/**
           * ⚠️ padding হুবহু SiteNavbar-এর (`px-4 md:px-10 xl:px-0`), Carts
           * পাতার মতোই — কার্ডের কিনারা logo আর cart বোতামের সাথে এক

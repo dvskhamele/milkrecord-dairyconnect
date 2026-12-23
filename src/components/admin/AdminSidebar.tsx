@@ -262,15 +262,15 @@ const ITEM_TEXT = "font-frank-ruhl text-[20px] leading-6 tracking-normal";
  */
 
 /**
- * Figma: `linear-gradient(93.36deg, #FF9540 0%, #FF70C6 145.78%)`
+ * Figma: `linear-gradient(93.36deg, #2563EB 0%, #1E40AF 145.78%)`
  *
  * ⚠️ হুবহু এই gradient-টাই RevenueHeroCard-এও — একই design token।
- * আগে এখানে `bg-gradient-to-r from-[#FF9540] to-[#FF70C6]` ছিল, যেটা
+ * আগে এখানে `bg-blue-600 hover:bg-blue-800` ছিল, যেটা
  * ৯০° আর গোলাপি-স্টপ ১০০%। ফলে pill-এর ডান কিনারা খাঁটি গোলাপি হয়ে
  * যেত, অথচ মকআপে ওখানে এখনো প্রবাল রঙ — স্টপটা ১৪৫.৭৮%, অর্থাৎ
  * গোলাপির শেষ প্রান্ত pill-এর অনেক বাইরে পড়ে।
  */
-const ACTIVE_GRADIENT = "bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)]";
+const ACTIVE_GRADIENT = "bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)]";
 
 /**
  * Logout-এর লাল — Figma: #D72A37 (icon, লেখা, accent bar তিনটেতেই)।
@@ -446,14 +446,14 @@ export default function AdminSidebar({
             onClick={() => setToggledGroups((prev) => ({ ...prev, [item.href]: !open }))}
             aria-expanded={open}
             aria-controls={listId}
-            className={`${ITEM_BASE} rounded-[12px] text-black hover:bg-[#F9F6F3] focus:outline-none focus-visible:[outline:2px_solid_#FF9540] ${
+            className={`${ITEM_BASE} rounded-[12px] text-black hover:bg-blue-50 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] ${
               childActive ? "font-semibold" : "font-normal"
             }`}
           >
             <Icon className="h-6 w-6 shrink-0" {...iconStateProps(item.icon, false)} aria-hidden="true" />
             <span className={`flex-1 truncate text-left ${ITEM_TEXT}`}>{item.label}</span>
             {/* Figma: a small cream square with the arrow in it */}
-            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[4px] bg-[#F9F6F3]">
+            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[4px] bg-blue-50">
               <ChevronDown
                 className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`}
                 strokeWidth={2}
@@ -517,7 +517,7 @@ export default function AdminSidebar({
             active
               ? `${ACTIVE_GRADIENT} font-semibold text-white`
               : `font-normal text-black ${
-                  collapsed ? "bg-[#F9F6F3] hover:bg-black/[0.06]" : "hover:bg-[#F9F6F3]"
+                  collapsed ? "bg-blue-50 hover:bg-black/[0.06]" : "hover:bg-blue-50"
                 }`
           }`}
         >
@@ -622,8 +622,8 @@ export default function AdminSidebar({
       {/* User card — Figma-তে sidebar-এর মাথায়। topbar-এও নাম/email আছে
           ঠিকই, কিন্তু ওটা সরু হলে (md-এর নিচে) লুকিয়ে যায়, তাই এখানে
           পুনরাবৃত্তি বরং কাজে লাগে। */}
-      {/* Figma: card 241×57, BG #F9F6F3, radius 8, padding 8, আর
-          তার নিচে একটা 1px #D9D9D9 রেখা। কার্ডটার নিজের কোনো border
+      {/* Figma: card 241×57, BG #EFF6FF, radius 8, padding 8, আর
+          তার নিচে একটা 1px #E2E8F0 রেখা। কার্ডটার নিজের কোনো border
           নেই — আগে `border-gray-200` ছিল, তাই দুটো রেখা দেখা যেত। */}
       {/* Figma: গোটানো অবস্থায় বাঁ-ডান padding ১৬ (খোলা অবস্থায় ২০),
           উপরে-নিচে ২০ — দুটোতেই। */}
@@ -633,7 +633,7 @@ export default function AdminSidebar({
              বোতাম-চিহ্ন — মকআপে rail-এর মাথায় ওটাই। নিচের icon
              বৃত্তগুলোর সমান মাপ, কিন্তু গোল নয় বরং নরম চৌকো, যাতে
              ওটা navigation-এর অংশ বলে ভুল না হয়। */
-          className={`flex items-center bg-[#F9F6F3] ${
+          className={`flex items-center bg-blue-50 ${
             collapsed
               ? "h-12 w-12 justify-center rounded-2xl p-0"
               : "h-[57px] justify-between gap-5 rounded-lg p-2"
@@ -658,7 +658,7 @@ export default function AdminSidebar({
             aria-expanded={!collapsed}
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
             title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className="hidden shrink-0 rounded-lg text-black transition-opacity hover:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF9540]/40 xl:block"
+            className="hidden shrink-0 rounded-lg text-black transition-opacity hover:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/40 xl:block"
           >
             {/* Figma: grid-4 icon, 24×24, কালো। */}
             <PanelLeft className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />
@@ -668,7 +668,7 @@ export default function AdminSidebar({
             type="button"
             onClick={onClose}
             aria-label="Close menu"
-            className="shrink-0 rounded-lg text-black transition-opacity hover:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF9540]/40 xl:hidden"
+            className="shrink-0 rounded-lg text-black transition-opacity hover:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/40 xl:hidden"
           >
             <X className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />
           </button>
@@ -692,8 +692,8 @@ export default function AdminSidebar({
        * Card padding 20px — Figma-র Frame 2147232808।
        */}
       <nav ref={contentRef} className={`flex flex-col gap-5 pb-5 ${collapsed ? "px-4" : "px-5"}`}>
-        {/* Figma: user card-এর নিচে একটা 1px #D9D9D9 রেখা। */}
-        <div aria-hidden="true" className="h-px shrink-0 bg-[#D9D9D9]" />
+        {/* Figma: user card-এর নিচে একটা 1px #E2E8F0 রেখা। */}
+        <div aria-hidden="true" className="h-px shrink-0 bg-slate-200" />
 
         {sections.map((section) => (
           <div key={section.heading} className="flex flex-col gap-4">
@@ -701,7 +701,7 @@ export default function AdminSidebar({
                 সীমানাটুকু থাকে, অথচ ৮৮px-এ "Marketing & Engagement"
                 লেখার চেষ্টা করতে হয় না। */}
             {collapsed ? (
-              <div aria-hidden="true" className="mx-2 border-t border-[#D9D9D9] first:border-0" />
+              <div aria-hidden="true" className="mx-2 border-t border-slate-200 first:border-0" />
             ) : (
               /**
                 * heading-এ কোনো বাঁ padding নেই, ইচ্ছাকৃতভাবে।
@@ -733,7 +733,7 @@ export default function AdminSidebar({
          */}
         <div className="flex flex-col gap-4">
           {collapsed ? (
-            <div aria-hidden="true" className="mx-2 border-t border-[#D9D9D9]" />
+            <div aria-hidden="true" className="mx-2 border-t border-slate-200" />
           ) : (
             <p className={HEADING_TEXT}>System</p>
           )}
@@ -754,7 +754,7 @@ export default function AdminSidebar({
                   // icon আর লেখায়, পটভূমিতে নয়। ভরাট লাল বৃত্ত হলে
                   // ওটা তালিকার সবচেয়ে জোরালো জিনিস হয়ে উঠত, অথচ
                   // এটাই সেই বোতাম যেটা ভুল করে চাপা সবচেয়ে অবাঞ্ছিত।
-                  collapsed ? "bg-[#F9F6F3] hover:bg-black/[0.06]" : ""
+                  collapsed ? "bg-blue-50 hover:bg-black/[0.06]" : ""
                 }`}
                 style={{ color: DANGER }}
               >

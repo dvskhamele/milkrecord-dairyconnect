@@ -63,7 +63,7 @@ const Delights = () => {
             </div>
             <div className="flex items-center justify-between mb-2">
               <h2 id="delights-heading" className="3xl:text-2xl 2xl:text-2xl xl:text-2xl lg:text-2xl md:text-xl sm:text-sm font-medium text-[#2C6252] sm:mt-2 3xl:mt-0 2xl:mt-0 xl:mt-0 lg:mt-0 md:mt-0">
-                Fresh and High- <span className="text-[#FF4C15]">Quality Ingredients</span>
+                Fresh and High- <span className="text-blue-600">Quality Ingredients</span>
               </h2>
               <div className="flex items-center space-x-1 sm:hidden md:block lg:block xl:block 2xl:block 3xl:block">
                 <span className="text-[#FFE61C]" aria-hidden="true">★★★★★</span>
@@ -85,7 +85,7 @@ const Delights = () => {
                   <button
                     disabled={!isKitchenOpen}
                     className={`px-3 py-2 3xl:text-lg 2xl:text-lg xl:text-lg md:text-lg font-semibold 3xl:-mt-4 2xl:-mt-4 xl:-mt-4 md:-mt-4 sm:mt-5 whitespace-nowrap 3xl:block 2xl:block xl:block lg:block md:hidden sm:block sm:text-sm ${isKitchenOpen
-                        ? "bg-[#FF4C15] text-white hover:bg-orange-600 cursor-pointer"
+                        ? "bg-blue-600 text-white hover:bg-blue-800 cursor-pointer"
                         : "bg-gray-400 text-gray-200 cursor-not-allowed"
                       }`}
                   >
@@ -188,7 +188,7 @@ const Delights = () => {
                   whileHover={isKitchenOpen ? { scale: 1.05 } : {}}
                   disabled={!isKitchenOpen}
                   className={`flex items-center justify-center relative px-3 py-2 3xl:text-xl 2xl:text-xl xl:text-xl lg:text-xl md:text-sm sm:text-lg font-semibold w-full max-w-[150px] sm:hidden 3xl:block 2xl:block xl:block lg:block md:block ${isKitchenOpen
-                      ? "bg-[#FF4C15] text-white cursor-pointer hover:bg-orange-600"
+                      ? "bg-blue-600 text-white cursor-pointer hover:bg-blue-800"
                       : "bg-gray-400 text-gray-200 cursor-not-allowed"
                     } rounded-sm`}
                   type="button"
@@ -212,7 +212,7 @@ const Delights = () => {
               <br />
               <span className="text-[#2C6252]">Blue</span>
               <br />
-              <span className="text-[#FF4C15]">Delights</span>
+              <span className="text-blue-600">Delights</span>
             </h2>
             <p className="3xl:text-sm 2xl:text-sm xl:text-sm lg:text-xs md:text-[10px] sm:text-xs text-[#AAAAAA] mt-4 3xl:-ml-12 2xl:-ml-1 xl:ml-10 lg:ml-14 md:ml-10 sm:ml-14 whitespace-nowrap sm:hidden md:block lg:block xl:block 2xl:block 3xl:block">
               Savor the Secrets of the Sea

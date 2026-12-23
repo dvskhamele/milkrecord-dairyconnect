@@ -77,7 +77,7 @@ export default function HandInCashButton({
         type="button"
         onClick={openModal}
         disabled={inHand <= 0}
-        className="flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-4 font-sora text-[12px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 min-[480px]:h-[50px] min-[480px]:px-5 min-[480px]:text-[16px]"
+        className="flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-4 font-sora text-[12px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 min-[480px]:h-[50px] min-[480px]:px-5 min-[480px]:text-[16px]"
       >
         <HandCoins className="h-4 w-4 min-[480px]:h-5 min-[480px]:w-5" strokeWidth={1.5} aria-hidden="true" />
         Hand In Cash

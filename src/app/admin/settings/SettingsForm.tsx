@@ -191,7 +191,7 @@ function Toggle({
      * যায় না। screen reader-এর কাছে দুটোই সমান স্পষ্ট, কারণ
      * aria-checked সেই ভূমিকাটাই বহন করে।
      */
-    <div className="flex items-center justify-between gap-4 rounded-[16px] bg-[#F9F6F3] p-4">
+    <div className="flex items-center justify-between gap-4 rounded-[16px] bg-blue-50 p-4">
       <span className="min-w-0">
         <span className="block font-frank-ruhl text-[14px] font-medium leading-[1.4] text-black">
           {label}
@@ -220,7 +220,7 @@ function Toggle({
         aria-checked={checked}
         aria-label={label}
         onClick={() => onChange(!checked)}
-        className={`relative h-[22px] w-10 shrink-0 rounded-full transition-colors focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] ${
+        className={`relative h-[22px] w-10 shrink-0 rounded-full transition-colors focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] ${
           checked ? "bg-[#FF8A3D]" : "bg-[#D9D2CC]"
         }`}
       >
@@ -442,7 +442,7 @@ export default function SettingsForm({
       <div className="flex flex-col items-stretch justify-between gap-4 md:flex-row md:items-center">
         <h1 className="min-w-0 font-sora text-[22px] font-semibold leading-tight tracking-normal text-black/70 md:leading-none lg:text-[26px] xl:text-[30px]">
           Welcome Back,{" "}
-          <span className="bg-gradient-to-r from-[#FF7100] to-[#FF1CA4] bg-clip-text text-transparent">
+          <span className="bg-blue-600 hover:bg-blue-800 bg-clip-text text-transparent">
             {userName}!
           </span>
         </h1>
@@ -501,7 +501,7 @@ export default function SettingsForm({
             OS-ভেদে আলাদা বলে ওখানে cream ঘরের সাথে মিলত না। */}
         <SelectField
           id="settings-timezone"
-          label="Restaurant timezone"
+          label="Store timezone"
           value={form.timezone}
           onChange={(value) => set("timezone", value)}
           options={TIMEZONES.map((tz) => ({ value: tz, label: tz }))}
@@ -791,7 +791,7 @@ export default function SettingsForm({
                    */
                   <div
                     key={index}
-                    className="flex flex-col gap-2 rounded-[12px] bg-[#F9F6F3] p-3 min-[560px]:flex-row min-[560px]:items-center min-[560px]:rounded-none min-[560px]:bg-transparent min-[560px]:p-0"
+                    className="flex flex-col gap-2 rounded-[12px] bg-blue-50 p-3 min-[560px]:flex-row min-[560px]:items-center min-[560px]:rounded-none min-[560px]:bg-transparent min-[560px]:p-0"
                   >
                     <span className="font-frank-ruhl text-[13px] font-medium leading-none text-black min-[560px]:w-32 min-[560px]:shrink-0 min-[560px]:font-sora min-[560px]:text-[12px] min-[560px]:font-normal min-[560px]:text-black/70">
                       {zoneRangeLabel(index)}
@@ -872,7 +872,7 @@ export default function SettingsForm({
                 type="button"
                 onClick={addZone}
                 disabled={zones.length >= 8}
-                className="font-sora text-[12px] font-semibold text-[#FF7100] hover:underline disabled:opacity-40 disabled:no-underline"
+                className="font-sora text-[12px] font-semibold text-blue-600 hover:underline disabled:opacity-40 disabled:no-underline"
               >
                 + Add a zone
               </button>
@@ -1033,7 +1033,7 @@ export default function SettingsForm({
             </p>
           </div>
 
-          <div className="flex shrink-0 overflow-hidden rounded-full bg-[#F9F6F3] p-1">
+          <div className="flex shrink-0 overflow-hidden rounded-full bg-blue-50 p-1">
             {(["dineIn", "delivery"] as const).map((type) => (
               <button
                 key={type}
@@ -1041,7 +1041,7 @@ export default function SettingsForm({
                 onClick={() => setPreviewType(type)}
                 className={`rounded-full px-4 py-1.5 font-sora text-[12px] font-medium leading-none transition-colors ${
                   previewType === type
-                    ? "bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] text-white"
+                    ? "bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] text-white"
                     : "text-black/60 hover:text-black"
                 }`}
               >
@@ -1052,13 +1052,13 @@ export default function SettingsForm({
         </div>
 
         {previewError && (
-          <p className="rounded-[12px] bg-[#FF9540]/10 px-3 py-2 font-sora text-[12px] leading-[1.5] text-[#9A5B12]">
+          <p className="rounded-[12px] bg-blue-600/10 px-3 py-2 font-sora text-[12px] leading-[1.5] text-[#9A5B12]">
             Can&apos;t price these values — check the rates above.
           </p>
         )}
 
         {!previewError && line && preview && (
-          <dl className="flex flex-col gap-2 rounded-[16px] bg-[#F9F6F3] p-4 font-sora text-[13px]">
+          <dl className="flex flex-col gap-2 rounded-[16px] bg-blue-50 p-4 font-sora text-[13px]">
             <div className="flex justify-between text-black/70">
               <dt>Subtotal</dt>
               <dd>{money(line.subtotal)}</dd>

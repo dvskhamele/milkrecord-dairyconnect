@@ -60,7 +60,7 @@ export default function DeliveryRowActions({
   }
 
   const pill =
-    "flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full px-3 font-sora text-[13px] font-normal leading-none transition-colors disabled:cursor-not-allowed disabled:opacity-60 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]";
+    "flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full px-3 font-sora text-[13px] font-normal leading-none transition-colors disabled:cursor-not-allowed disabled:opacity-60 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]";
 
   return (
     <>
@@ -79,7 +79,7 @@ export default function DeliveryRowActions({
             }
             className={`${pill} ${
               emailPending
-                ? "bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] text-white hover:opacity-90"
+                ? "bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] text-white hover:opacity-90"
                 : "border border-black text-black hover:bg-black hover:text-white"
             }`}
           >
@@ -93,7 +93,7 @@ export default function DeliveryRowActions({
             type="button"
             disabled={busy !== null}
             onClick={() => setConfirm("receive")}
-            className={`${pill} bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] text-white hover:opacity-90`}
+            className={`${pill} bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] text-white hover:opacity-90`}
           >
             {busy === "receive" && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />}
             Confirm delivery

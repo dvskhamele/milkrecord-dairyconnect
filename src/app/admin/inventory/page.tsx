@@ -125,7 +125,7 @@ export default async function InventoryPage({
         supplierId: true,
         image: true,
         supplier: { select: { name: true } },
-        // Figma-র "Used in 8 menu items" — recipe-এ কতগুলো menu item
+        // Figma-র "Used in 8 products" — recipe-এ কতগুলো product
         // এই উপকরণটা ব্যবহার করে।
         _count: { select: { usedInRecipes: true } },
       },
@@ -198,7 +198,7 @@ export default async function InventoryPage({
       <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
         <h1 className="min-w-0 font-sora text-[22px] font-semibold leading-tight tracking-normal text-black/70 md:leading-none lg:text-[26px] xl:text-[30px]">
           Welcome Back,{" "}
-          <span className="bg-gradient-to-r from-[#FF7100] to-[#FF1CA4] bg-clip-text text-transparent">
+          <span className="bg-blue-600 hover:bg-blue-800 bg-clip-text text-transparent">
             {session.user.name ?? "there"}!
           </span>
         </h1>
@@ -231,7 +231,7 @@ export default async function InventoryPage({
           <ExportReportButton
             endpoint="/api/admin/inventory/export"
             forwardParams={["q", "status"]}
-            fallbackFilename="cuisine-inventory.csv"
+            fallbackFilename="dairyconnect-inventory.csv"
           />
         </div>
       </div>
@@ -253,7 +253,7 @@ export default async function InventoryPage({
           banner রোজ দেখতে দেখতে মানুষ সেটা দেখাই বন্ধ করে দেয়, আর
           তখন সত্যিকারের জরুরি অবস্থাতেও চোখে পড়ে না। */}
       {emergencyItems.length > 0 && (
-        <div className="flex flex-col items-start justify-between gap-4 rounded-[20px] bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] p-5 md:flex-row md:items-center md:p-6">
+        <div className="flex flex-col items-start justify-between gap-4 rounded-[20px] bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] p-5 md:flex-row md:items-center md:p-6">
           <div className="flex min-w-0 items-center gap-4">
             {/* Frame: 46×46, BG #FFFFFF, radius 12। */}
             <span className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-[12px] bg-white">
@@ -336,7 +336,7 @@ export default async function InventoryPage({
                   ছাঁকনি রাখলে ব্যবহারকারীকে ভাবতে হতো "উপরেরটার সাথে
                   এর সম্পর্ক কী", আর একটা বদলে অন্যটা না বদলালে সেটা
                   ভাঙা মনে হতো। তাই pill-এর গড়ন রেখে ভেতরে সংখ্যা। */}
-              <span className="flex h-10 shrink-0 items-center rounded-full bg-[#F9F6F3] px-4 font-sora text-[13px] font-normal leading-none text-black">
+              <span className="flex h-10 shrink-0 items-center rounded-full bg-blue-50 px-4 font-sora text-[13px] font-normal leading-none text-black">
                 {group.items.length} {group.items.length === 1 ? "item" : "items"}
               </span>
             </div>
@@ -363,7 +363,7 @@ export default async function InventoryPage({
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="flex items-center gap-1.5 font-sora text-[12px] leading-[15px] text-[#121212]/60">
                   <span
-                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF9540]"
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600"
                     aria-hidden="true"
                   />
                   Showing{" "}

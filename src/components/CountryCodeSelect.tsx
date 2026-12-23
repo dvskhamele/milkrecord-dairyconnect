@@ -350,7 +350,7 @@ export default function CountryCodeSelect({ value, onChange }: Props) {
               onKeyDown={handleKeyDown}
               placeholder="Search country or code"
               aria-label="Search country or dial code"
-              className="w-full h-9 px-3 rounded-lg bg-[#F9F6F3] text-[14px] text-black placeholder-black/35 focus:outline-none focus:ring-2 focus:ring-[#2C6252]/30"
+              className="w-full h-9 px-3 rounded-lg bg-blue-50 text-[14px] text-black placeholder-black/35 focus:outline-none focus:ring-2 focus:ring-blue-600/30"
             />
           </div>
 
@@ -375,7 +375,7 @@ export default function CountryCodeSelect({ value, onChange }: Props) {
                   closeDropdown();
                 }}
                 className={`flex items-center gap-2.5 px-3 py-2 cursor-pointer text-[14px] ${
-                  i === activeIndex ? "bg-[#F9F6F3]" : ""
+                  i === activeIndex ? "bg-blue-50" : ""
                 } ${c.code === value.code ? "font-semibold" : ""}`}
               >
                 <Flag code={c.code} name={c.name} />

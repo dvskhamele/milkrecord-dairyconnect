@@ -126,7 +126,7 @@ export default async function AdminOrderDetailPage({
           constants can't be read from this server component. */}
       <Link
         href="/admin/orders"
-        className="mb-5 inline-flex h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-[90px] border border-black px-5 font-sora text-[14px] font-semibold leading-[1.3] text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+        className="mb-5 inline-flex h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-[90px] border border-black px-5 font-sora text-[14px] font-semibold leading-[1.3] text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
       >
         <ArrowLeft className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
         Back to all orders
@@ -157,7 +157,7 @@ export default async function AdminOrderDetailPage({
             <h2 className="font-frank-ruhl text-[20px] font-medium leading-[1.3] text-black">
               Information
             </h2>
-            <div className="grid grid-cols-1 gap-4 rounded-[16px] bg-[#F9F6F3] p-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 rounded-[16px] bg-blue-50 p-4 md:grid-cols-2">
               <InfoField label="Customer Name" className="md:col-span-2">
                 {order.firstName} {order.lastName}
                 <span className="text-black/50">
@@ -208,7 +208,7 @@ export default async function AdminOrderDetailPage({
             <h2 className="font-frank-ruhl text-[20px] font-medium leading-[1.3] text-black">
               Items
             </h2>
-            <div className="flex flex-col gap-5 rounded-[16px] bg-[#F9F6F3] p-4">
+            <div className="flex flex-col gap-5 rounded-[16px] bg-blue-50 p-4">
               {/* Frame 2147236141 — ordered lines with the orange tick */}
               <div className="flex flex-col gap-4">
                 {order.items.map((item) => (
@@ -321,7 +321,7 @@ export default async function AdminOrderDetailPage({
               <h2 className="font-frank-ruhl text-[20px] font-medium leading-[1.3] text-black">
                 Refund history
               </h2>
-              <div className="flex flex-col gap-3 rounded-[16px] bg-[#F9F6F3] p-4">
+              <div className="flex flex-col gap-3 rounded-[16px] bg-blue-50 p-4">
                 {order.refunds.map((refund) => (
                   <div
                     key={refund.id}
@@ -371,7 +371,7 @@ export default async function AdminOrderDetailPage({
         {/* Frame 2147236278 — ● channel - payment │ Total */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="flex min-w-0 flex-wrap items-center gap-3 font-sora text-[14px] leading-none text-black/70 sm:text-[16px]">
-            <span className="h-[7px] w-[7px] shrink-0 rounded-full bg-[#FF9540]" aria-hidden="true" />
+            <span className="h-[7px] w-[7px] shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
             <span>
               {channelLabel} - <span className="text-black">{paymentLabel}</span>
             </span>
@@ -427,7 +427,7 @@ function BillRow({
     <div className="flex items-center justify-between gap-6">
       <span className="flex min-w-0 items-center gap-[11px] font-sora text-[14px] leading-[1.6] text-black/70 sm:text-[16px]">
         {ticked && (
-          // vuesax/bold/tick-circle — Primary/100 (#FF9540)
+          // vuesax/bold/tick-circle — Primary/100 (#2563EB)
           <svg
             width="24"
             height="24"
@@ -436,7 +436,7 @@ function BillRow({
             aria-hidden="true"
             className="shrink-0"
           >
-            <circle cx="12" cy="12" r="10" fill="#FF9540" />
+            <circle cx="12" cy="12" r="10" fill="#2563EB" />
             <path
               d="M7.75 12.2l2.9 2.9 5.6-5.7"
               stroke="#fff"

@@ -112,7 +112,7 @@ export default function InventoryOverviewCards({
     {
       label: "Out of Stock",
       value: out,
-      hint: "Blocking menu items",
+      hint: "Blocking products",
       icon: Triangle,
     },
     {
@@ -144,8 +144,8 @@ export default function InventoryOverviewCards({
       {/* Figma Frame 2147236226: row, gap 20, চারটে কার্ড সমান ভাগে। */}
       <div className="grid gap-5 min-[480px]:grid-cols-2 xl:grid-cols-4">
         {CARDS.map((card) => (
-          /* Card: column, padding 16, gap 20, radius 16, BG #F9F6F3। */
-          <div key={card.label} className="flex flex-col gap-5 rounded-[16px] bg-[#F9F6F3] p-4">
+          /* Card: column, padding 16, gap 20, radius 16, BG #EFF6FF। */
+          <div key={card.label} className="flex flex-col gap-5 rounded-[16px] bg-blue-50 p-4">
             <div className="flex items-center justify-between gap-3">
               <h3 className="min-w-0 truncate font-frank-ruhl text-[20px] font-medium leading-none text-black">
                 {card.label}

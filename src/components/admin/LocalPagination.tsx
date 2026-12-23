@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
  * src/components/admin/LocalPagination.tsx
  *
  * `app/admin/orders/Pagination.tsx`-এর হুবহু একই চেহারা (Figma Frame
- * 2147232469: বোতাম 34×34, radius 8, BG #F9F6F3, লেখা Sora 400 12px
+ * 2147232469: বোতাম 34×34, radius 8, BG #EFF6FF, লেখা Sora 400 12px
  * Black/70; চলতি page কালো ভরাট, সাদা লেখা) — কিন্তু URL নয়, state।
  *
  * ⚠️ দুটো আলাদা component কেন, কপি না করেও।
@@ -54,7 +54,7 @@ function pageSlots(current: number, total: number): (number | null)[] {
   return slots;
 }
 
-/** Figma: 34×34, radius 8, BG #F9F6F3। */
+/** Figma: 34×34, radius 8, BG #EFF6FF। */
 const CELL =
   "flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-lg font-sora text-[12px] leading-[1.2] transition-colors disabled:pointer-events-none disabled:opacity-40";
 
@@ -82,7 +82,7 @@ export default function LocalPagination({
         // বোতামগুলো লাফ দিয়ে সরে যেত।
         disabled={currentPage === 1}
         aria-label="Previous page"
-        className={`${CELL} bg-[#F9F6F3] text-black hover:bg-black/[0.06]`}
+        className={`${CELL} bg-blue-50 text-black hover:bg-black/[0.06]`}
       >
         <ChevronLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
       </button>
@@ -92,7 +92,7 @@ export default function LocalPagination({
           <span
             key={`gap-${index}`}
             aria-hidden="true"
-            className={`${CELL} bg-[#F9F6F3] font-medium text-black/70`}
+            className={`${CELL} bg-blue-50 font-medium text-black/70`}
           >
             …
           </span>
@@ -106,7 +106,7 @@ export default function LocalPagination({
             className={`${CELL} ${
               page === currentPage
                 ? "bg-black text-white"
-                : "bg-[#F9F6F3] text-black/70 hover:bg-black/[0.06]"
+                : "bg-blue-50 text-black/70 hover:bg-black/[0.06]"
             }`}
           >
             {page}
@@ -119,7 +119,7 @@ export default function LocalPagination({
         onClick={() => onChange(currentPage + 1)}
         disabled={currentPage === totalPages}
         aria-label="Next page"
-        className={`${CELL} bg-[#F9F6F3] text-black hover:bg-black/[0.06]`}
+        className={`${CELL} bg-blue-50 text-black hover:bg-black/[0.06]`}
       >
         <ChevronRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
       </button>

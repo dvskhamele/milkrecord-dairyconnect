@@ -45,7 +45,7 @@ const Famous = () => {
           <h2 className="text-2xl 3xl:text-3xl 2xl:text-3xl xl:text-2xl lg:text-xl md:text-xl sm:text-sm font-bold text-[#2C6252] leading-snug">
             Enjoy unbeatable deals every <br className="hidden lg:block" />
             <Motion.span
-              className="text-[#FF4C15] font-normal inline-block"
+              className="text-blue-600 font-normal inline-block"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               transition={{ delay: 0.5, duration: 0.6 }}
@@ -79,7 +79,7 @@ const Famous = () => {
               className="w-full h-auto object-cover"
             />
             <Motion.figcaption
-              className="absolute bottom-0 right-0 bg-[#FF4C15]/30 backdrop-blur-md border border-white/30 shadow-lg text-white 3xl:px-[3.5rem] 3xl:py-[3.5rem] 2xl:px-[3.5rem] 2xl:py-[3.6rem] xl:px-[3.2rem] xl:py-[3.1rem] lg:px-[2.5rem] lg:py-[2rem] md:px-[2.5rem] md:py-[2rem] sm:px-[2.5rem] sm:py-[2rem] 3xl:text-xl 2xl:text-xl xl:text-xl lg:text-lg md:text-xs sm:text-xs font-bold leading-snug drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)]"
+              className="absolute bottom-0 right-0 bg-blue-600/30 backdrop-blur-md border border-white/30 shadow-lg text-white 3xl:px-[3.5rem] 3xl:py-[3.5rem] 2xl:px-[3.5rem] 2xl:py-[3.6rem] xl:px-[3.2rem] xl:py-[3.1rem] lg:px-[2.5rem] lg:py-[2rem] md:px-[2.5rem] md:py-[2rem] sm:px-[2.5rem] sm:py-[2rem] 3xl:text-xl 2xl:text-xl xl:text-xl lg:text-lg md:text-xs sm:text-xs font-bold leading-snug drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)]"
               initial={{ x: -150, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
@@ -153,7 +153,7 @@ const Famous = () => {
           >
             Every plate at Flavors &amp; Feast is built on real ingredients and real technique.{" "}
             <br /> Our chefs train in kitchens around the world, then bring that craft home to your
-            table — <span className="text-[#FF4C15] font-medium">so every visit feels like a first taste</span>.
+            table — <span className="text-blue-600 font-medium">so every visit feels like a first taste</span>.
           </aside>
         </Motion.div>
       </section>

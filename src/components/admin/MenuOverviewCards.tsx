@@ -10,7 +10,7 @@ import { overviewPeriodRange, type OverviewPeriod } from "@/lib/overview-period"
  * Available Items · Categories · Unavailable।
  *
  * খোলসটা Categories/Staff/Users/Suppliers-এর Overview-এর হুবহু নকল
- * (কার্ড: column, padding 16, gap 20, radius 16, #F9F6F3; আইকনের ঘর
+ * (কার্ড: column, padding 16, gap 20, radius 16, #EFF6FF; আইকনের ঘর
  * 40×40 সাদা গোল; মান Frank Ruhl 600 24px; hint Sora 12px Black/70)।
  *
  * ── এখানে period ছাঁকনিটা সত্যিই বসানো গেছে ─────────────────────────
@@ -35,11 +35,11 @@ import { overviewPeriodRange, type OverviewPeriod } from "@/lib/overview-period"
  *
  * তাই গোনা হয় "যে শ্রেণিগুলোয় এই সময়সীমার ভেতরে অন্তত একটা পদ
  * আছে" — সংখ্যাটা period-এর সাথে বদলায়, আর hint-এ লেখা থাকে
- * "With Menu Items"। `SuppliersOverviewCards`-এর তৃতীয় কার্ডেও
+ * "With Dairy Products"। `SuppliersOverviewCards`-এর তৃতীয় কার্ডেও
  * ("Among suppliers so far") ঠিক এই একই কৌশল।
  */
 const HINTS: Record<OverviewPeriod, [string, string, string, string]> = {
-  all: ["All Menu Items", "Currently Available", "With Menu Items", "Currently Unavailable"],
+  all: ["All Dairy Products", "Currently Available", "With Dairy Products", "Currently Unavailable"],
   "this-month": [
     "Added so far",
     "Available, so far",
@@ -102,7 +102,7 @@ export default async function MenuOverviewCards({ period }: { period: OverviewPe
           (Frank Ruhl 20px) আইকন-বৃত্তের নিচ দিয়ে বেরিয়ে যেত। */}
       <div className="grid gap-5 min-[480px]:grid-cols-2 xl:grid-cols-4">
         {CARDS.map((card) => (
-          <div key={card.label} className="flex flex-col gap-5 rounded-[16px] bg-[#F9F6F3] p-4">
+          <div key={card.label} className="flex flex-col gap-5 rounded-[16px] bg-blue-50 p-4">
             <div className="flex items-center justify-between gap-3">
               <h3 className="min-w-0 truncate font-frank-ruhl text-[20px] font-medium leading-none text-black">
                 {card.label}

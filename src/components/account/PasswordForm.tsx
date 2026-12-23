@@ -24,9 +24,9 @@ import { CARD, CARD_TITLE, GRADIENT } from "./ui";
 
 const LABEL = "mb-1.5 block font-frank-ruhl text-[14px] font-medium leading-[1.6] text-black";
 const INPUT =
-  "h-[43px] w-full rounded-[12px] bg-[#F9F6F3] pl-3 pr-10 font-sora text-[13px] leading-[1.6] text-black placeholder:text-black/60 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px] md:text-[12px]";
+  "h-[43px] w-full rounded-[12px] bg-blue-50 pl-3 pr-10 font-sora text-[13px] leading-[1.6] text-black placeholder:text-black/60 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px] md:text-[12px]";
 
-const STRENGTH_COLOR = ["bg-black/10", "bg-[#D72A37]", "bg-[#FF9540]", "bg-[#B98900]", "bg-[#0ECF00]"];
+const STRENGTH_COLOR = ["bg-black/10", "bg-[#D72A37]", "bg-blue-600", "bg-[#B98900]", "bg-[#0ECF00]"];
 
 function PasswordField({
   id,
@@ -63,7 +63,7 @@ function PasswordField({
           onClick={() => setShow((prev) => !prev)}
           aria-label={show ? `Hide ${label.toLowerCase()}` : `Show ${label.toLowerCase()}`}
           aria-pressed={show}
-          className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-black/70 hover:text-black focus:outline-none focus-visible:[outline:2px_solid_#FF9540]"
+          className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-black/70 hover:text-black focus:outline-none focus-visible:[outline:2px_solid_#2563EB]"
         >
           {show ? <EyeOff className="h-3.5 w-3.5" aria-hidden="true" /> : <Eye className="h-3.5 w-3.5" aria-hidden="true" />}
         </button>
@@ -209,13 +209,13 @@ export default function PasswordForm({
         </div>
 
         {/* Figma: cream checklist, ticks turn orange when met */}
-        <ul className="flex flex-col gap-2 rounded-[20px] bg-[#F9F6F3] p-5" aria-label="Password rules">
+        <ul className="flex flex-col gap-2 rounded-[20px] bg-blue-50 p-5" aria-label="Password rules">
           {PASSWORD_RULES.map((rule) => {
             const met = rule.test(next);
             return (
               <li key={rule.id} className="flex items-center gap-1.5">
                 {met ? (
-                  <CheckCircle2 className="h-5 w-5 shrink-0 fill-[#FF9540] text-white" strokeWidth={2} aria-hidden="true" />
+                  <CheckCircle2 className="h-5 w-5 shrink-0 fill-blue-600 text-white" strokeWidth={2} aria-hidden="true" />
                 ) : (
                   <Circle className="h-5 w-5 shrink-0 text-black/25" strokeWidth={1.5} aria-hidden="true" />
                 )}
@@ -238,7 +238,7 @@ export default function PasswordForm({
           <button
             type="submit"
             disabled={saving}
-            className={`inline-flex h-[46px] items-center justify-center gap-2 rounded-full ${GRADIENT} px-5 font-sora text-[15px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50 md:text-[16px]`}
+            className={`inline-flex h-[46px] items-center justify-center gap-2 rounded-full ${GRADIENT} px-5 font-sora text-[15px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50 md:text-[16px]`}
           >
             {saving && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
             {saving ? "Saving…" : hasPassword ? "Update Password" : "Add Password"}
@@ -247,7 +247,7 @@ export default function PasswordForm({
             type="button"
             onClick={reset}
             disabled={saving || !dirty}
-            className="inline-flex h-[46px] items-center justify-center rounded-[90px] border border-black px-5 font-sora text-[15px] font-semibold leading-[1.3] text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-black md:text-[16px]"
+            className="inline-flex h-[46px] items-center justify-center rounded-[90px] border border-black px-5 font-sora text-[15px] font-semibold leading-[1.3] text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-black md:text-[16px]"
           >
             Cancel
           </button>

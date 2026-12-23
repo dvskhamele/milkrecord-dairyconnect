@@ -20,7 +20,7 @@ import LocalPagination from "@/components/admin/LocalPagination";
 
 // Straight from the Figma CSS export, in order.
 const BAR_COLORS = [
-  "#FF9540",
+  "#2563EB",
   "#6DCB66",
   "#AE80FF",
   "#FF80B7",
@@ -30,10 +30,10 @@ const BAR_COLORS = [
   "#80C4FF",
 ];
 
-// Figma: the empty part of the track is #F9F6F3 with thin white diagonal
+// Figma: the empty part of the track is #EFF6FF with thin white diagonal
 // slats (2px wide, rotated). Same gradient the dashboard uses.
 const TRACK_STYLE = {
-  backgroundColor: "#F9F6F3",
+  backgroundColor: "#EFF6FF",
   backgroundImage:
     "repeating-linear-gradient(135deg, rgba(255,255,255,0.6) 0 2px, transparent 2px 14px)",
 };
@@ -124,8 +124,8 @@ export default function InsightsList({
               )}
 
               {row.sold !== undefined && (
-                /* Figma: 83×32 pill, radius 100, #F9F6F3, Sora 12. */
-                <span className="flex h-8 w-[64px] shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#F9F6F3] font-sora text-[11px] font-normal leading-none text-black min-[480px]:w-[83px] min-[480px]:text-[12px]">
+                /* Figma: 83×32 pill, radius 100, #EFF6FF, Sora 12. */
+                <span className="flex h-8 w-[64px] shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-blue-50 font-sora text-[11px] font-normal leading-none text-black min-[480px]:w-[83px] min-[480px]:text-[12px]">
                   {row.sold} sold
                 </span>
               )}

@@ -32,7 +32,7 @@ import type { AvailableOrderPreview } from "@/lib/rider-panel";
  *   search · payment filter
  *   Overview [Today ⌄]      Available Now · Avg. Payout · Avg. Distance
  *   Available Orders [Today ⌄]
- *     3-column cards: #ORD · +$7.20 earning · CuisineFood — Main Kitchen
+ *     3-column cards: #ORD · +$7.20 earning · DairyConnect — Main Kitchen
  *                     ● Pickup … ● Drop-off … · 1.2 km
  *                     [1 item] [Ready now] [Cash on Delivery]
  *                     [Cancel] [Accept Delivery]
@@ -119,9 +119,9 @@ export default function AvailableOrders({
   kitchenLabel,
 }: {
   initial: Feed;
-  /** "CuisineFood Kitchen, Jaleshwaritola, Bogura" */
+  /** "DairyConnect Kitchen, Jaleshwaritola, Bogura" */
   pickupLabel: string;
-  /** "CuisineFood — Main Kitchen" */
+  /** "DairyConnect — Main Kitchen" */
   kitchenLabel: string;
 }) {
   const router = useRouter();
@@ -269,7 +269,7 @@ export default function AvailableOrders({
             }}
             placeholder="Search by order ID, customer or area..."
             aria-label="Search available orders"
-            className="h-[50px] w-full text-ellipsis rounded-full bg-white pl-11 pr-4 font-sora text-[16px] leading-none text-black/80 placeholder:text-[13px] placeholder:text-black/70 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px] min-[480px]:placeholder:text-[16px]"
+            className="h-[50px] w-full text-ellipsis rounded-full bg-white pl-11 pr-4 font-sora text-[16px] leading-none text-black/80 placeholder:text-[13px] placeholder:text-black/70 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px] min-[480px]:placeholder:text-[16px]"
           />
         </div>
         <FilterMenu
@@ -365,7 +365,7 @@ export default function AvailableOrders({
               <button
                 type="button"
                 onClick={() => setShowHidden((prev) => !prev)}
-                className="font-sora text-[13px] font-semibold text-[#FF7100] hover:underline"
+                className="font-sora text-[13px] font-semibold text-blue-600 hover:underline"
               >
                 {showHidden ? "Hide them again" : `Show ${hiddenCount} hidden`}
               </button>
@@ -383,7 +383,7 @@ export default function AvailableOrders({
         </div>
 
         {pageOrders.length === 0 ? (
-          <div className="flex flex-col items-center gap-3 rounded-[20px] bg-[#F9F6F3] p-8 text-center">
+          <div className="flex flex-col items-center gap-3 rounded-[20px] bg-blue-50 p-8 text-center">
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white">
               <ShoppingBag
                 className="h-6 w-6"
@@ -416,7 +416,7 @@ export default function AvailableOrders({
               return (
                 <article
                   key={order.orderId}
-                  className="flex min-w-0 flex-col gap-5 rounded-[20px] bg-[#F9F6F3] p-4"
+                  className="flex min-w-0 flex-col gap-5 rounded-[20px] bg-blue-50 p-4"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex min-w-0 flex-col gap-1">
@@ -444,7 +444,7 @@ export default function AvailableOrders({
                         />
                         <span
                           aria-hidden="true"
-                          className="mt-[6px] h-[9px] w-[9px] shrink-0 rounded-full bg-[#D9D9D9]"
+                          className="mt-[6px] h-[9px] w-[9px] shrink-0 rounded-full bg-slate-200"
                         />
                         <span className="min-w-0 break-words">
                           Pickup: {pickupLabel}
@@ -453,7 +453,7 @@ export default function AvailableOrders({
                       <p className="flex items-start gap-1.5 font-sora text-[12px] leading-[1.7] text-black">
                         <span
                           aria-hidden="true"
-                          className="mt-[6px] h-[9px] w-[9px] shrink-0 rounded-full bg-[#D9D9D9]"
+                          className="mt-[6px] h-[9px] w-[9px] shrink-0 rounded-full bg-slate-200"
                         />
                         <span className="min-w-0 break-words">
                           Drop-off: {order.area}
@@ -495,7 +495,7 @@ export default function AvailableOrders({
                           ? "Show this order in your list again"
                           : "Hide this order from your list (other riders still see it)"
                       }
-                      className="flex h-11 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-full border border-black px-2 font-sora text-[11px] font-semibold leading-none min-[480px]:px-3 min-[480px]:text-[12px] text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] disabled:opacity-50"
+                      className="flex h-11 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-full border border-black px-2 font-sora text-[11px] font-semibold leading-none min-[480px]:px-3 min-[480px]:text-[12px] text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] disabled:opacity-50"
                     >
                       {isHidden ? "Unhide" : "Cancel"}
                     </button>
@@ -508,7 +508,7 @@ export default function AvailableOrders({
                           ? `You already hold ${feed.maxActive} deliveries`
                           : undefined
                       }
-                      className="flex h-11 min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-2 font-sora text-[11px] font-semibold leading-none min-[480px]:px-3 min-[480px]:text-[12px] text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="flex h-11 min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-2 font-sora text-[11px] font-semibold leading-none min-[480px]:px-3 min-[480px]:text-[12px] text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {busy && (
                         <Loader2
@@ -531,7 +531,7 @@ export default function AvailableOrders({
             <p className="flex items-center gap-2 font-sora text-[12px] text-black/70">
               <span
                 aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-[#FF9540]"
+                className="h-1.5 w-1.5 rounded-full bg-blue-600"
               />
               Showing{" "}
               <strong className="font-semibold text-black">
@@ -569,7 +569,7 @@ function OverviewCard({
   icon: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-[142px] min-w-0 flex-col gap-5 rounded-[16px] bg-[#F9F6F3] p-4">
+    <div className="flex min-h-[142px] min-w-0 flex-col gap-5 rounded-[16px] bg-blue-50 p-4">
       <div className="flex items-center justify-between gap-2">
         <span className="min-w-0 truncate font-frank-ruhl text-[18px] font-medium leading-none text-black xl:text-[20px]">
           {label}
@@ -606,7 +606,7 @@ function Pager({
     else if (pages[pages.length - 1] !== "gap") pages.push("gap");
   }
   const box =
-    "flex h-[34px] min-w-[34px] items-center justify-center rounded-[8px] px-2 font-sora text-[12px] leading-none focus:outline-none focus-visible:[outline:2px_solid_#FF9540]";
+    "flex h-[34px] min-w-[34px] items-center justify-center rounded-[8px] px-2 font-sora text-[12px] leading-none focus:outline-none focus-visible:[outline:2px_solid_#2563EB]";
   return (
     <nav aria-label="Pages" className="flex flex-wrap items-center gap-2">
       <button
@@ -614,7 +614,7 @@ function Pager({
         onClick={() => onPage(page - 1)}
         disabled={page === 1}
         aria-label="Previous page"
-        className={`${box} bg-[#F9F6F3] text-black disabled:opacity-40`}
+        className={`${box} bg-blue-50 text-black disabled:opacity-40`}
       >
         <ChevronLeft className="h-4 w-4" aria-hidden="true" />
       </button>
@@ -622,7 +622,7 @@ function Pager({
         entry === "gap" ? (
           <span
             key={`gap-${index}`}
-            className={`${box} bg-[#F9F6F3] text-black/70`}
+            className={`${box} bg-blue-50 text-black/70`}
             aria-hidden="true"
           >
             …
@@ -633,7 +633,7 @@ function Pager({
             type="button"
             onClick={() => onPage(entry)}
             aria-current={entry === page ? "page" : undefined}
-            className={`${box} ${entry === page ? "bg-black text-white" : "bg-[#F9F6F3] text-black/70 hover:bg-black/[0.06]"}`}
+            className={`${box} ${entry === page ? "bg-black text-white" : "bg-blue-50 text-black/70 hover:bg-black/[0.06]"}`}
           >
             {entry}
           </button>
@@ -644,7 +644,7 @@ function Pager({
         onClick={() => onPage(page + 1)}
         disabled={page === totalPages}
         aria-label="Next page"
-        className={`${box} bg-[#F9F6F3] text-black disabled:opacity-40`}
+        className={`${box} bg-blue-50 text-black disabled:opacity-40`}
       >
         <ChevronRight className="h-4 w-4" aria-hidden="true" />
       </button>

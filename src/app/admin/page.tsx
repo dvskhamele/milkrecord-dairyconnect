@@ -70,9 +70,9 @@ function formatDateTime(date: Date) {
  */
 const STATUS_STYLES: Record<string, string> = {
   PLACED: "bg-[#E5EDFF] text-[#0090FF]",
-  PREPARING: "bg-[#FFF2DA] text-[#FF9E00]",
+  PREPARING: "bg-blue-100 text-[#FF9E00]",
   READY: "bg-[#E5EDFF] text-[#1D6FD8]",
-  OUT_FOR_DELIVERY: "bg-[#FFEDE0] text-[#FF7100]",
+  OUT_FOR_DELIVERY: "bg-[#FFEDE0] text-blue-600",
   DELIVERED: "bg-[#E8FFEC] text-[#0ECF00]",
   CANCELLED: "bg-[#FFE9EC] text-[#FF3F5C]",
 };
@@ -95,7 +95,7 @@ const STATUS_LABELS: Record<string, string> = {
  * প্রথমটা Primary/100 — অর্থাৎ সবচেয়ে বেশি বিক্রির পদটা ব্র্যান্ডের
  * নিজের রঙ পায়, বাকিরা আলাদা করে চেনার জন্য।
  */
-const BAR_COLORS = ["#FF9540", "#6DCB66", "#AE80FF", "#FF80B7", "#FF9580"];
+const BAR_COLORS = ["#2563EB", "#6DCB66", "#AE80FF", "#FF80B7", "#FF9580"];
 
 /** শতাংশ পরিবর্তন, নাকি null যদি আগের সময়কালে কিছুই না থাকে —
  *  শূন্য থেকে বাড়াকে "∞% বৃদ্ধি" বলা অর্থহীন, তাই সেই ক্ষেত্রে
@@ -289,7 +289,7 @@ export default async function AdminDashboardPage({
       select: { id: true, currentStock: true, reorderThreshold: true },
     }),
     // "Emergency" গণনার প্রথম ধাপ: আজ যে order গুলো এখনো রান্না/পথে
-    // আছে, তাতে কোন কোন menu item আছে।
+    // আছে, তাতে কোন কোন product আছে।
     prisma.orderItem.findMany({
       where: {
         order: {
@@ -526,7 +526,7 @@ export default async function AdminDashboardPage({
     {
       label: "Out of Stock",
       value: outOfStockIds.size,
-      hint: "Blocking menu items",
+      hint: "Blocking products",
       icon: TriangleAlert,
     },
     {
@@ -561,7 +561,7 @@ export default async function AdminDashboardPage({
          * Figma Typography: Sora, 600 SemiBold, 30px, line-height 100%,
          * letter-spacing 0%। রঙ Black/70 — #000000 @ 70% opacity, তাই
          * `text-black/70`; একটা কঠিন hex দিলে cream background-এ
-         * (#F9F6F3) অন্যরকম বসত, কারণ opacity নিচের রঙটা মিশতে দেয়।
+         * (#EFF6FF) অন্যরকম বসত, কারণ opacity নিচের রঙটা মিশতে দেয়।
          *
          * ⚠️ `leading-none` কেবল md থেকে। Figma-র 100% line-height
          * এক লাইনের ৩০px শিরোনামের জন্য ঠিক, কিন্তু ৩৭৫px-এ লেখাটা
@@ -603,10 +603,10 @@ export default async function AdminDashboardPage({
               `text-transparent` না দিলে লেখাটাই gradient-কে ঢেকে দিত।
 
               ⚠️ এই দুটো hex sidebar/hero card-এর gradient নয়। ওটা
-              #FF9540 → #FF70C6 — ইচ্ছাকৃতভাবে হালকা, কারণ তার উপরে
+              #2563EB → #1E40AF — ইচ্ছাকৃতভাবে হালকা, কারণ তার উপরে
               সাদা লেখা পড়তে হয়। এখানে gradient-টাই লেখা, তাই Figma-তে
-              অনেক বেশি saturated: #FF7100 → #FF1CA4। */}
-          <span className="bg-gradient-to-r from-[#FF7100] to-[#FF1CA4] bg-clip-text text-transparent">
+              অনেক বেশি saturated: #2563EB → #1E40AF। */}
+          <span className="bg-blue-600 hover:bg-blue-800 bg-clip-text text-transparent">
             {session.user.name ?? "there"}!
           </span>
         </h1>
@@ -711,7 +711,7 @@ export default async function AdminDashboardPage({
                * শিরোনামটা মাত্র 20px — কাজেই ওই ৩৪ বৃত্তটারই।
                * Figma-তে বৃত্তটা select করে মিলিয়ে নিলে নিশ্চিত হওয়া যাবে।
                */}
-              <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full bg-[#F9F6F3]">
+              <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full bg-blue-50">
                 <stat.icon
                   className="h-[18px] w-[18px] text-[#121212]"
                   strokeWidth={1.8}
@@ -768,14 +768,14 @@ export default async function AdminDashboardPage({
 
         {/**
          * ⚠️ পুরো table-টা একটা cream বাক্সের ভেতরে — Figma:
-         * BG #F9F6F3, radius 12, padding 16।
+         * BG #EFF6FF, radius 12, padding 16।
          *
          * আগে cream রঙটা কেবল header সারিতে ছিল আর কার্ডের প্রান্ত
          * থেকে প্রান্ত ছড়ানো, ফলে table-টা কার্ডের গায়ে সেঁটে থাকত।
          * বাক্সটা থাকলে table নিজেই একটা আলাদা তল হয়ে ওঠে, আর ১৬px
          * padding তাকে কিনারা থেকে সরিয়ে রাখে।
          */}
-        <div className="overflow-x-auto rounded-[12px] bg-[#F9F6F3] p-4">
+        <div className="overflow-x-auto rounded-[12px] bg-blue-50 p-4">
           <table className="w-full min-w-[720px] border-collapse">
             <thead>
               <tr>
@@ -855,7 +855,7 @@ export default async function AdminDashboardPage({
         <div className="flex flex-wrap items-center justify-between gap-3">
           {/* Figma: 6px কমলা বিন্দু + Sora 400 12px Black/70, gap 6। */}
           <p className="flex items-center gap-1.5 font-sora text-[12px] leading-[15px] text-black/70">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF9540]" aria-hidden="true" />
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
             Showing <span className="font-semibold text-black">
               {rangeStart}–{rangeEnd}
             </span>{" "}
@@ -896,11 +896,11 @@ export default async function AdminDashboardPage({
            * আর hint-এর লেখা "VS last Week"।
            *
            * তাই কাজের link-টাই রাখা হয়েছে, শুধু pill-এর গড়নটা Figma-র:
-           * 40px উঁচু, radius 100, BG #F9F6F3, Sora 400 14px।
+           * 40px উঁচু, radius 100, BG #EFF6FF, Sora 400 14px।
            */}
           <Link
             href="/admin/inventory"
-            className="flex h-10 shrink-0 items-center gap-2 rounded-full bg-[#F9F6F3] px-3 font-sora text-[14px] font-normal leading-none text-black transition-colors hover:bg-black/[0.06]"
+            className="flex h-10 shrink-0 items-center gap-2 rounded-full bg-blue-50 px-3 font-sora text-[14px] font-normal leading-none text-black transition-colors hover:bg-black/[0.06]"
           >
             Manage stock →
           </Link>
@@ -910,12 +910,12 @@ export default async function AdminDashboardPage({
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {inventoryStats.map((item) => (
             /* Figma card: column, 142px উঁচু, radius 16, padding 16,
-               gap 20, BG #F9F6F3।
+               gap 20, BG #EFF6FF।
                উচ্চতাটা মিলিয়ে দেখার মতো:
                16 + 40 (উপরের সারি) + 20 + 50 (নিচের ব্লক) + 16 = 142। */
             <div
               key={item.label}
-              className="flex flex-col gap-5 rounded-[16px] bg-[#F9F6F3] p-4"
+              className="flex flex-col gap-5 rounded-[16px] bg-blue-50 p-4"
             >
               <div className="flex items-center justify-between gap-4">
                 {/* Figma: Frank Ruhl Libre, 500 Medium, 20px, #000000।
@@ -1174,7 +1174,7 @@ export default async function AdminDashboardPage({
                       </span>
                     </div>
 
-                    {/* Track — Figma: height 32, radius 100, BG #F9F6F3,
+                    {/* Track — Figma: height 32, radius 100, BG #EFF6FF,
                         ভেতরে সাদা তির্যক ডোরা 60%। ভরাট অংশটা এর উপরে
                         বসে, তাই ডোরা কেবল খালি জায়গাতেই দেখা যায়।
 
@@ -1190,7 +1190,7 @@ export default async function AdminDashboardPage({
                     <div
                       className="hidden h-8 min-w-0 flex-1 overflow-hidden rounded-full min-[640px]:block"
                       style={{
-                        backgroundColor: "#F9F6F3",
+                        backgroundColor: "#EFF6FF",
                         backgroundImage:
                           "repeating-linear-gradient(135deg, rgba(255,255,255,0.6) 0 2px, transparent 2px 14px)",
                       }}
@@ -1221,10 +1221,10 @@ export default async function AdminDashboardPage({
                     </div>
                   </div>
 
-                  {/* Figma: 83×32 pill, radius 100, BG #F9F6F3,
+                  {/* Figma: 83×32 pill, radius 100, BG #EFF6FF,
                       লেখা Sora 400 12px #000000।
                       ৩২০px-এ ৬৪ — "999 Sold" পর্যন্ত এতেও আঁটে। */}
-                  <span className="flex h-8 w-[64px] shrink-0 items-center justify-center rounded-full bg-[#F9F6F3] font-sora text-[11px] font-normal leading-none text-black min-[640px]:w-[83px] min-[640px]:text-[12px]">
+                  <span className="flex h-8 w-[64px] shrink-0 items-center justify-center rounded-full bg-blue-50 font-sora text-[11px] font-normal leading-none text-black min-[640px]:w-[83px] min-[640px]:text-[12px]">
                     {item.quantity} Sold
                   </span>
                 </div>

@@ -113,8 +113,8 @@ export default async function SuppliersOverviewCards({ period }: { period: Overv
           const Icon = CARD_ICONS[index];
           return (
             /* Figma Card: column, padding 16, gap 20, radius 16,
-               BG #F9F6F3, উচ্চতা 140 (hug: 16+40+20+48+16)। */
-            <div key={card.label} className="flex flex-col gap-5 rounded-[16px] bg-[#F9F6F3] p-4">
+               BG #EFF6FF, উচ্চতা 140 (hug: 16+40+20+48+16)। */
+            <div key={card.label} className="flex flex-col gap-5 rounded-[16px] bg-blue-50 p-4">
               <div className="flex items-center justify-between gap-3">
                 <h3 className="min-w-0 truncate font-frank-ruhl text-[20px] font-medium leading-none text-black">
                   {card.label}

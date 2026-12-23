@@ -26,7 +26,7 @@ export default function LiveOrderCard({
   const current = orderStepIndex(order.status, order.orderType);
 
   return (
-    <article className="flex min-w-0 flex-col gap-4 rounded-[20px] bg-[#F9F6F3] p-4 md:p-5">
+    <article className="flex min-w-0 flex-col gap-4 rounded-[20px] bg-blue-50 p-4 md:p-5">
       <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
         <div className="min-w-0">
           <p className="font-frank-ruhl text-[20px] font-semibold leading-[1.14] tracking-[-0.01em] text-black">{order.reference}</p>

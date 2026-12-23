@@ -45,7 +45,7 @@ export default function MainLayout({
           a phone. `clip`, not `hidden` — it doesn't break sticky elements. */}
       <main className="flex-1 overflow-x-clip">{children}</main>
       <Footer />
-      {/* "Ask CuisineFood AI" — shown only when the free Groq key is set (see /api/ai/chat). */}
+      {/* "Ask DairyConnect AI" — shown only when the free Groq key is set (see /api/ai/chat). */}
       {process.env.GROQ_API_KEY ? <AiAssistant /> : null}
     </div>
   );

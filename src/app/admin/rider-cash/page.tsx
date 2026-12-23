@@ -151,7 +151,7 @@ export default async function RiderCashPage({
             {holding.map((rider) => (
               <li
                 key={rider.riderId}
-                className="flex flex-col gap-3 rounded-[16px] bg-[#F9F6F3] p-4 min-[640px]:flex-row min-[640px]:items-center min-[640px]:justify-between"
+                className="flex flex-col gap-3 rounded-[16px] bg-blue-50 p-4 min-[640px]:flex-row min-[640px]:items-center min-[640px]:justify-between"
               >
                 <div className="flex min-w-0 flex-col gap-1.5">
                   <span className="truncate font-frank-ruhl text-[18px] font-medium leading-none text-black">
@@ -214,7 +214,7 @@ export default async function RiderCashPage({
               return (
                 <li
                   key={row.id}
-                  className="grid gap-x-6 gap-y-4 rounded-[16px] bg-[#F9F6F3] p-4 min-[560px]:grid-cols-2 xl:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)_230px_260px] xl:items-center"
+                  className="grid gap-x-6 gap-y-4 rounded-[16px] bg-blue-50 p-4 min-[560px]:grid-cols-2 xl:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)_230px_260px] xl:items-center"
                 >
                   <div className="flex min-w-0 flex-col gap-1.5">
                     <span className="truncate font-frank-ruhl text-[18px] font-medium leading-none text-black">

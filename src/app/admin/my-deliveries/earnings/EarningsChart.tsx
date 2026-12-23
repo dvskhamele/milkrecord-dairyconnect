@@ -71,7 +71,7 @@ export default function EarningsChart({
                   onFocus={() => setActive(index)}
                   onClick={() => setActive(index)}
                   aria-label={`${d.date}: ${d.valueText} from ${d.deliveries} ${d.deliveries === 1 ? "delivery" : "deliveries"}; ${previousLabel.toLowerCase()} ${d.previousText}`}
-                  className="flex w-full flex-col items-center rounded-[12px] focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+                  className="flex w-full flex-col items-center rounded-[12px] focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
                 >
                   <span className="flex w-full items-end justify-center" style={{ height: TOP }}>
                     <span
@@ -83,7 +83,7 @@ export default function EarningsChart({
                   <span className="flex w-full items-start justify-center" style={{ height: BOTTOM }}>
                     <span
                       className={`relative block w-full max-w-[42px] rounded-full ${ORANGE} ${d.value > 0 ? "" : "opacity-40"} ${
-                        isActive ? "ring-2 ring-[#FF7100]/25" : ""
+                        isActive ? "ring-2 ring-blue-600/25" : ""
                       }`}
                       style={{ height: bottom }}
                     >

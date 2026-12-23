@@ -57,7 +57,7 @@ function Avatar({ summary, className }: { summary: AccountSummary; className: st
         src={summary.image}
         alt=""
         referrerPolicy="no-referrer"
-        className={`shrink-0 rounded-full bg-[#D9D9D9] object-cover ${className}`}
+        className={`shrink-0 rounded-full bg-slate-200 object-cover ${className}`}
       />
     );
   }
@@ -71,7 +71,7 @@ function Avatar({ summary, className }: { summary: AccountSummary; className: st
   );
 }
 
-const FOCUS = "focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]";
+const FOCUS = "focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]";
 
 export default function AccountNav({ summary }: { summary: AccountSummary }) {
   const pathname = usePathname();
@@ -140,7 +140,7 @@ export default function AccountNav({ summary }: { summary: AccountSummary }) {
             </div>
           </div>
 
-          <span className="h-px w-full bg-[#D9D9D9]" aria-hidden="true" />
+          <span className="h-px w-full bg-slate-200" aria-hidden="true" />
 
           <nav aria-label="Account">
             <ul className="flex flex-col gap-2 xl:gap-4">
@@ -158,7 +158,7 @@ export default function AccountNav({ summary }: { summary: AccountSummary }) {
                       href={item.href}
                       aria-current={active ? "page" : undefined}
                       className={`flex min-w-0 flex-1 items-center gap-3 rounded-[20px] px-5 py-4 font-frank-ruhl text-[20px] leading-[1.14] tracking-[-0.01em] transition-colors xl:px-[30px] xl:py-[28px] xl:text-[24px] ${FOCUS} ${
-                        active ? `${GRADIENT} font-semibold text-white` : "font-normal text-black hover:bg-[#F9F6F3]"
+                        active ? `${GRADIENT} font-semibold text-white` : "font-normal text-black hover:bg-blue-50"
                       }`}
                     >
                       <Icon className="h-6 w-6 shrink-0" strokeWidth={active ? 2 : 1.5} aria-hidden="true" />

@@ -8,7 +8,7 @@ import { CATEGORY_SCOPE_HINTS, type CategoryScope } from "@/lib/category-scope";
  * Figma Frame 2147236297 — Categories পাতার Overview।
  *
  * খোলসটা Staff/Users/Suppliers/Inventory/Kitchen-এর Overview-এর হুবহু
- * নকল (কার্ড: column, padding 16, gap 20, radius 16, #F9F6F3; আইকনের
+ * নকল (কার্ড: column, padding 16, gap 20, radius 16, #EFF6FF; আইকনের
  * ঘর 40×40 সাদা গোল)।
  *
  * ── "Featured" কার্ডটা নেই, আর কেন ──────────────────────────────────
@@ -19,7 +19,7 @@ import { CATEGORY_SCOPE_HINTS, type CategoryScope } from "@/lib/category-scope";
  * উপায় থাকত না (form-এ toggle নেই, API-তে মাঠ নেই), অর্থাৎ কার্ডটা
  * চিরকাল "0" দেখাত। একটা মিথ্যা শূন্যের চেয়ে সত্যি সংখ্যা ভালো।
  *
- * তাই ওই ঘরে বসেছে "Menu Items" — সব শ্রেণি মিলিয়ে মোট কতগুলো পদ।
+ * তাই ওই ঘরে বসেছে "Dairy Products" — সব শ্রেণি মিলিয়ে মোট কতগুলো পদ।
  * সংখ্যাটা এমনিতেই আছে, আর প্রশ্নটাও কাছাকাছি: "মেনুতে জিনিস কতটা"।
  *
  * সত্যিকারের Featured চাইলে তিনটে জিনিস লাগবে — `isFeatured` কলাম +
@@ -72,7 +72,7 @@ export default function CategoriesOverviewCards({
       icon: CircleCheck,
     },
     {
-      label: "Menu Items",
+      label: "Dairy Products",
       value: menuItems,
       hint: hints[2],
       icon: Package,
@@ -100,7 +100,7 @@ export default function CategoriesOverviewCards({
       {/* Figma Frame 2147236226: row, gap 20, চারটে কার্ড সমান ভাগে। */}
       <div className="grid gap-5 min-[480px]:grid-cols-2 xl:grid-cols-4">
         {CARDS.map((card) => (
-          <div key={card.label} className="flex flex-col gap-5 rounded-[16px] bg-[#F9F6F3] p-4">
+          <div key={card.label} className="flex flex-col gap-5 rounded-[16px] bg-blue-50 p-4">
             <div className="flex items-center justify-between gap-3">
               <h3 className="min-w-0 truncate font-frank-ruhl text-[20px] font-medium leading-none text-black">
                 {card.label}

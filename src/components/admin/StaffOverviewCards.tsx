@@ -41,7 +41,7 @@ const STAFF_GROUPS = [
   {
     label: "Managers",
     roles: ["MANAGER"] as const,
-    hint: "Restaurant Management",
+    hint: "Store Management",
     icon: Briefcase,
   },
   { label: "Chefs", roles: ["KITCHEN"] as const, hint: "Kitchen Team", icon: ChefHat },
@@ -172,7 +172,7 @@ export default async function StaffOverviewCards({
         {groups.map((group, index) => (
           /**
            * Figma Card: column, padding 16, gap 20, radius 16,
-           * BG #F9F6F3, উচ্চতা 140।
+           * BG #EFF6FF, উচ্চতা 140।
            *
            * ১৪০-টা মিলিয়ে দেখার মতো, কারণ এটা hug — অর্থাৎ ভেতরের
            * জিনিস থেকেই আসে:
@@ -186,7 +186,7 @@ export default async function StaffOverviewCards({
                ব্যাখ্যা দ্রষ্টব্য। ক্লাসগুলো আস্ত লেখা, `md:col-span-${n}`
                নয়: Tailwind source-এ আক্ষরিক নাম না পেলে class-টা
                তৈরিই করে না। */
-            className={`flex flex-col gap-5 rounded-[16px] bg-[#F9F6F3] p-4 ${
+            className={`flex flex-col gap-5 rounded-[16px] bg-blue-50 p-4 ${
               only
                 ? ""
                 : `xl:col-span-1 ${index < 3 ? "md:col-span-2" : "md:col-span-3"}`

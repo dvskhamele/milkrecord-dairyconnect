@@ -61,7 +61,7 @@ export default function DineInClient() {
           </p>
           <Link
             href="/menu"
-            className="inline-block bg-[#FF4C15] text-white font-semibold px-5 py-2 rounded-sm hover:bg-orange-600 transition-colors"
+            className="inline-block bg-blue-600 text-white font-semibold px-5 py-2 rounded-sm hover:bg-blue-800 transition-colors"
           >
             Browse the menu
           </Link>

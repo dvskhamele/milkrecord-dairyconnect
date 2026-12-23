@@ -64,7 +64,7 @@ export default function AssignRiderPanel({
       ) : riders.length === 0 ? (
         <p className="text-sm text-gray-500">
           No active delivery staff yet. Add one from{" "}
-          <Link href="/admin/staff/new" className="text-[#FF4C15] hover:underline">
+          <Link href="/admin/staff/new" className="text-blue-600 hover:underline">
             Staff → Add staff
           </Link>{" "}
           with the &quot;DELIVERY&quot; role.

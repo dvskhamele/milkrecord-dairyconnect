@@ -38,7 +38,7 @@ export const metadata = { title: "Insights" };
  * column, gap 24):
  *
  *   Welcome header · date pill · Export Report
- *   Search by Food Name + All Statuses
+ *   Search by Product Name + All Statuses
  *   Overview (3 tiles)
  *   Top Selling Items (bars, 8 per page)
  *   Slowest Selling Items | Never Selling Items
@@ -68,14 +68,14 @@ const NEVER_SELLING_EMPTY: Record<DashboardPeriod, string> = {
   today: "Every item has sold at least once today.",
   week: "Every item has sold at least once this week.",
   month: "Every item has sold at least once this month.",
-  all: "Every menu item has sold at least once. 🎉",
+  all: "Every product has sold at least once. 🎉",
 };
 
 const FOOD_COST_STYLES: Record<FoodCostHealth, string> = {
   critical: "bg-[#FFE9EC] text-[#FF3F5C]",
-  watch: "bg-[#FFF2DA] text-[#FF9E00]",
+  watch: "bg-blue-100 text-[#FF9E00]",
   healthy: "bg-[#E8FFEC] text-[#0ECF00]",
-  unknown: "bg-[#F9F6F3] text-black/70",
+  unknown: "bg-blue-50 text-black/70",
 };
 
 function readPeriod(value: string | undefined): DashboardPeriod {
@@ -209,7 +209,7 @@ export default async function AdminInsightsPage({
       <div className="flex flex-col items-stretch justify-between gap-4 md:flex-row md:items-center">
         <h1 className="min-w-0 font-sora text-[22px] font-semibold leading-tight tracking-normal text-black/70 md:leading-none lg:text-[26px] xl:text-[30px]">
           Welcome Back,{" "}
-          <span className="bg-gradient-to-r from-[#FF7100] to-[#FF1CA4] bg-clip-text text-transparent">
+          <span className="bg-blue-600 hover:bg-blue-800 bg-clip-text text-transparent">
             {session.user.name ?? "there"}!
           </span>
         </h1>
@@ -224,7 +224,7 @@ export default async function AdminInsightsPage({
           <ExportReportButton
             endpoint="/api/admin/insights/menu-export"
             forwardParams={["q", "status", "top"]}
-            fallbackFilename="cuisine-menu-insights.csv"
+            fallbackFilename="dairyconnect-menu-insights.csv"
           />
         </div>
       </div>
@@ -240,7 +240,7 @@ export default async function AdminInsightsPage({
 
         <div className="grid gap-4 min-[640px]:grid-cols-3 md:gap-5">
           {overviewTiles.map((tile) => (
-            <div key={tile.label} className="flex flex-col gap-5 rounded-[16px] bg-[#F9F6F3] p-4">
+            <div key={tile.label} className="flex flex-col gap-5 rounded-[16px] bg-blue-50 p-4">
               <div className="flex items-center justify-between gap-3">
                 <h3 className="min-w-0 font-frank-ruhl text-[18px] font-medium leading-tight text-black lg:text-[20px] lg:leading-none">
                   {tile.label}
@@ -339,7 +339,7 @@ export default async function AdminInsightsPage({
 
         {withRecipe.length === 0 ? (
           <p className="font-sora text-[14px] leading-[1.3] text-black/70">
-            No menu item has a recipe yet — add ingredients to an item to see its food cost and
+            No product has a recipe yet — add ingredients to an item to see its food cost and
             margin here.
           </p>
         ) : (
@@ -358,7 +358,7 @@ export default async function AdminInsightsPage({
                   ].map(([label, align], i, all) => (
                     <th
                       key={label}
-                      className={`bg-[#F9F6F3] px-3 py-3 font-normal ${align} ${
+                      className={`bg-blue-50 px-3 py-3 font-normal ${align} ${
                         i === 0 ? "rounded-l-full pl-4" : ""
                       } ${i === all.length - 1 ? "rounded-r-full pr-4" : ""}`}
                     >
@@ -370,12 +370,12 @@ export default async function AdminInsightsPage({
               <tbody>
                 {withRecipe.map((item) => (
                   <tr key={item.id} className="text-black">
-                    <td className="max-w-[220px] truncate border-b border-[#F9F6F3] py-3 pl-4 pr-3">
+                    <td className="max-w-[220px] truncate border-b border-blue-50 py-3 pl-4 pr-3">
                       {item.title}
                     </td>
-                    <td className="border-b border-[#F9F6F3] px-3 py-3 text-right">{money(item.price)}</td>
-                    <td className="border-b border-[#F9F6F3] px-3 py-3 text-right">{money(item.foodCost)}</td>
-                    <td className="border-b border-[#F9F6F3] px-3 py-3 text-center">
+                    <td className="border-b border-blue-50 px-3 py-3 text-right">{money(item.price)}</td>
+                    <td className="border-b border-blue-50 px-3 py-3 text-right">{money(item.foodCost)}</td>
+                    <td className="border-b border-blue-50 px-3 py-3 text-center">
                       <span
                         className={`inline-flex rounded-full px-2.5 py-1.5 text-[12px] font-semibold leading-none ${
                           FOOD_COST_STYLES[item.foodCostHealth]
@@ -384,9 +384,9 @@ export default async function AdminInsightsPage({
                         {item.foodCostPercent?.toFixed(0)}%
                       </span>
                     </td>
-                    <td className="border-b border-[#F9F6F3] px-3 py-3 text-right">{money(item.grossMargin)}</td>
-                    <td className="border-b border-[#F9F6F3] px-3 py-3 text-right">{item.quantity}</td>
-                    <td className="border-b border-[#F9F6F3] py-3 pl-3 pr-4 text-right font-frank-ruhl text-[16px] font-semibold">
+                    <td className="border-b border-blue-50 px-3 py-3 text-right">{money(item.grossMargin)}</td>
+                    <td className="border-b border-blue-50 px-3 py-3 text-right">{item.quantity}</td>
+                    <td className="border-b border-blue-50 py-3 pl-3 pr-4 text-right font-frank-ruhl text-[16px] font-semibold">
                       {money(item.profitContribution)}
                     </td>
                   </tr>

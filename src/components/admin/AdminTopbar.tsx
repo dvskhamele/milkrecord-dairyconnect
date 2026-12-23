@@ -277,7 +277,7 @@ export default function AdminTopbar({
 
   /**
    * বাইরে click করলে menu বন্ধ। `mousedown`, `click` নয় — click-এ করলে
-   * menu item-এর নিজের onClick চলার আগেই DOM থেকে সরে যেতে পারে।
+   * product-এর নিজের onClick চলার আগেই DOM থেকে সরে যেতে পারে।
    */
   useEffect(() => {
     if (!menuOpen) return;
@@ -442,13 +442,13 @@ export default function AdminTopbar({
    */
   /**
    * ⚠️ ৩৯০px-এর নিচে পুরো bar-টা Figma-র মোবাইল frame-এর হুবহু মাপে,
-   * আর সেটা করতে হয়েছে কারণ ৩২০px-এ "CuisineFood" শব্দচিহ্নটা অন্যভাবে
+   * আর সেটা করতে হয়েছে কারণ ৩২০px-এ "DairyConnect" শব্দচিহ্নটা অন্যভাবে
    * আঁটেই না।
    *
    * Figma (Frame 2147236040): bar 288×56, padding 12, radius 100।
    * ভেতরে —
    *
-   *   বাঁ দল  121 = hamburger 32 + gap 8 + (logo 20 + gap 6 + "CuisineFood" 55)
+   *   বাঁ দল  121 = hamburger 32 + gap 8 + (logo 20 + gap 6 + "DairyConnect" 55)
    *   ডান দল  112 = search 32 + 8 + bell 32 + 8 + avatar 32
    *   মাঝের ফাঁক 31
    *   ────────────────────────────────────────────────────────
@@ -456,7 +456,7 @@ export default function AdminTopbar({
    *
    * আগে বোতামগুলো ৪৪px ছিল (Apple/Google-এর স্পর্শ-লক্ষ্যের সুপারিশ),
    * আর তাতেই শব্দচিহ্নটা লুকিয়ে রাখতে হচ্ছিল — ৩২০px-এ ওই মাপে
-   * "CuisineFood"-এর জন্য পড়ে থাকত মোটে ৮px।
+   * "DairyConnect"-এর জন্য পড়ে থাকত মোটে ৮px।
    *
    * ⚠️ কিন্তু ছোট স্পর্শ-লক্ষ্যের আপসটা **কেবল ৩৯০px-এর নিচেই**।
    * বাস্তবের প্রায় সব ফোন (iPhone 12/13/14/15, বেশির ভাগ Android)
@@ -489,7 +489,7 @@ export default function AdminTopbar({
           type="button"
           onClick={onMenuClick}
           aria-label="Open menu"
-          className="flex h-8 w-8 min-[390px]:h-11 min-[390px]:w-11 shrink-0 items-center justify-center rounded-full bg-[#F9F6F3] text-[#121212] transition-colors hover:bg-black/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6252]/30 md:hidden"
+          className="flex h-8 w-8 min-[390px]:h-11 min-[390px]:w-11 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[#121212] transition-colors hover:bg-black/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30 md:hidden"
         >
           <Menu
             className="h-4 w-4 min-[390px]:h-5 min-[390px]:w-5"
@@ -518,7 +518,7 @@ export default function AdminTopbar({
          *
          * aria-label লাগে কারণ link-টার ভেতরে কোনো accessible text নেই:
          * <Image>-এ `alt=""` (সচেতনভাবে — পাশের wordmark একই কথা বলে,
-         * দুটোই পড়লে screen reader "CuisineFood CuisineFood" বলত), আর
+         * দুটোই পড়লে screen reader "DairyConnect DairyConnect" বলত), আর
          * wordmark-টা `hidden md:inline`। ফলে ফোনে link-টা নামহীন হয়ে
          * যেত — screen reader শুধু "link" বলত, কোথায় যায় তার কোনো
          * ইঙ্গিত ছাড়াই। label-এ গন্তব্যটাও বলা আছে, কারণ admin panel-এ
@@ -526,8 +526,8 @@ export default function AdminTopbar({
          */}
         <Link
           href="/"
-          aria-label="CuisineFood — back to site"
-          className="flex items-center gap-1.5 min-[390px]:gap-2 shrink-0 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6252]/30"
+          aria-label="DairyConnect — back to site"
+          className="flex items-center gap-1.5 min-[390px]:gap-2 shrink-0 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30"
         >
           {/* Figma: মোবাইল frame-এ icon 20×20 (gap 6), ডেস্কটপে 34×34।
               `width/height` attribute-এ বড় মাপটাই থাকে — ওটা কেবল
@@ -557,8 +557,8 @@ export default function AdminTopbar({
               tracking-ও বদলায়: বড় মাপে −3% (অক্ষর টেনে আনা), ছোট
               মাপে −1% — বড় লেখায় আলগা লাগে বলে বেশি টানা হয়, ছোট
               লেখায় বেশি টানলে পড়তে কষ্ট হয়। */}
-          <span className="font-frank-ruhl font-semibold text-[16px] tracking-[-0.01em] min-[390px]:text-[24px] min-[390px]:tracking-[-0.03em] md:text-[30px] leading-none text-black">
-            CuisineFood
+          <span className="font-frank-ruhl font-semibold text-[13px] tracking-[-0.02em] min-[390px]:text-[18px] md:text-[25px] leading-none text-blue-800">
+            DairyConnect
           </span>
         </Link>
       </div>
@@ -636,7 +636,7 @@ export default function AdminTopbar({
             /* Figma: Sora 400, 16px, line-height 100%, letter-spacing 0%,
                placeholder #000 @70%। আগে 14px আর black/40 ছিল — ফিকে
                placeholder পড়া কঠিন, আর 70% স্পষ্টতই বেশি পাঠযোগ্য। */
-            className="w-full h-[50px] bg-[#F9F6F3] rounded-full pl-12 pr-4 font-sora text-[16px] leading-none tracking-normal text-black placeholder-black/70 focus:outline-none focus:ring-2 focus:ring-[#2C6252]/25 transition-shadow"
+            className="w-full h-[50px] bg-blue-50 rounded-full pl-12 pr-4 font-sora text-[16px] leading-none tracking-normal text-black placeholder-black/70 focus:outline-none focus:ring-2 focus:ring-blue-600/25 transition-shadow"
           />
 
           {showResults && (
@@ -664,7 +664,7 @@ export default function AdminTopbar({
                     onClick={() => goTo(item.href)}
                     className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-[14px] font-sora text-[15px] text-left transition-colors ${
                       index === activeSafe
-                        ? "bg-[#F9F6F3] text-black"
+                        ? "bg-blue-50 text-black"
                         : "text-black/80"
                     }`}
                   >
@@ -697,7 +697,7 @@ export default function AdminTopbar({
           type="button"
           onClick={closeMobileSearch}
           aria-label="Close search"
-          className={`h-8 w-8 min-[390px]:h-11 min-[390px]:w-11 shrink-0 items-center justify-center rounded-full bg-[#F9F6F3] text-[#121212] transition-colors hover:bg-black/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6252]/30 md:hidden ${
+          className={`h-8 w-8 min-[390px]:h-11 min-[390px]:w-11 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[#121212] transition-colors hover:bg-black/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30 md:hidden ${
             mobileSearchOpen ? "flex" : "hidden"
           }`}
         >
@@ -720,7 +720,7 @@ export default function AdminTopbar({
             onClick={() => setMobileSearchOpen(true)}
             aria-label="Search"
             aria-expanded={mobileSearchOpen}
-            className="flex h-8 w-8 min-[390px]:h-11 min-[390px]:w-11 shrink-0 items-center justify-center rounded-full bg-[#F9F6F3] text-[#121212] transition-colors hover:bg-black/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6252]/30 md:hidden"
+            className="flex h-8 w-8 min-[390px]:h-11 min-[390px]:w-11 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[#121212] transition-colors hover:bg-black/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30 md:hidden"
           >
             <Search
               className="h-4 w-4 min-[390px]:h-5 min-[390px]:w-5"
@@ -744,7 +744,7 @@ export default function AdminTopbar({
               aria-haspopup="menu"
               aria-expanded={menuOpen}
               /* Figma layout panel: Hug 266×50, radius 100px,
-               padding 6/12/6/6, gap 20px, BG #F9F6F3।
+               padding 6/12/6/6, gap 20px, BG #EFF6FF।
                উচ্চতা 50 − উপরে-নিচে 6 = ভেতরের সব কিছু 38px, তাই
                avatar-ও 38। */
               /* ⚠️ ৩৯০px-এর নিচে এটা নিছক একটা ৩২px গোল ছবি — কোনো
@@ -754,7 +754,7 @@ export default function AdminTopbar({
                মাপের ধাপগুলো bell-এর সাথে হুবহু এক (৩২ → ৪৪ → ৫০) —
                একই সারির গোল জিনিসগুলো সমান না হলে সেটা সাথে সাথে
                চোখে পড়ে। ব্যাখ্যা NotificationBell.tsx-এ। */
-              className="flex items-center gap-3 xl:gap-5 h-8 min-[390px]:h-11 md:h-[50px] bg-transparent min-[390px]:bg-[#F9F6F3] rounded-full p-0 min-[390px]:p-1.5 xl:pr-3 hover:bg-black/[0.06] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6252]/30"
+              className="flex items-center gap-3 xl:gap-5 h-8 min-[390px]:h-11 md:h-[50px] bg-transparent min-[390px]:bg-blue-50 rounded-full p-0 min-[390px]:p-1.5 xl:pr-3 hover:bg-black/[0.06] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30"
             >
               {image ? (
                 <Image
@@ -765,7 +765,7 @@ export default function AdminTopbar({
                   className="h-8 w-8 md:h-[38px] md:w-[38px] rounded-full object-cover shrink-0"
                 />
               ) : (
-                <span className="h-8 w-8 md:h-[38px] md:w-[38px] rounded-full bg-[#2C6252] text-white font-sora font-semibold text-[12px] md:text-[14px] flex items-center justify-center shrink-0">
+                <span className="h-8 w-8 md:h-[38px] md:w-[38px] rounded-full bg-[#1E40AF] text-white font-sora font-semibold text-[12px] md:text-[14px] flex items-center justify-center shrink-0">
                   {initial}
                 </span>
               )}
@@ -831,12 +831,11 @@ export default function AdminTopbar({
                 {(() => {
                   const profileClass = `flex items-center gap-3 px-3.5 py-3 rounded-[16px] font-sora text-[15px] text-black transition-colors ${
                     profileActive
-                      ? "bg-[#F9F6F3] hover:bg-black/[0.06]"
+                      ? "bg-blue-50 hover:bg-black/[0.06]"
                       : "hover:bg-black/[0.04]"
                   }`;
                   return profileHardNav ? (
                     // Plain <a> on purpose — see PanelLink.hardNav.
-                    // eslint-disable-next-line @next/next/no-html-link-for-pages
                     <a
                       href={profileHref}
                       role="menuitem"
@@ -870,12 +869,11 @@ export default function AdminTopbar({
                     !!panel.current && (profileIsHome || !onProfilePage);
                   const panelClass = `flex items-center gap-3 px-3.5 py-3 rounded-[16px] font-sora text-[15px] text-black transition-colors ${
                     panelActive
-                      ? "bg-[#F9F6F3] hover:bg-black/[0.06]"
+                      ? "bg-blue-50 hover:bg-black/[0.06]"
                       : "hover:bg-black/[0.04]"
                   }`;
                   return panel.hardNav ? (
                     // Plain <a> on purpose — see PanelLink.hardNav.
-                    // eslint-disable-next-line @next/next/no-html-link-for-pages
                     <a
                       key={panel.href}
                       href={panel.href}
@@ -906,7 +904,7 @@ export default function AdminTopbar({
                 {/* role badge — Figma-তে নেই, কিন্তু এই app-এ একজনের একাধিক
                   panel-এ access থাকতে পারে, তাই "আমি এখন কোন ভূমিকায়" —
                   সেটা দেখানোটা কাজে লাগে। */}
-                <p className="px-3.5 pt-2 pb-1 font-sora text-[11px] font-semibold uppercase tracking-wide text-[#2C6252]">
+                <p className="px-3.5 pt-2 pb-1 font-sora text-[11px] font-semibold uppercase tracking-wide text-[#1E40AF]">
                   {role}
                 </p>
 

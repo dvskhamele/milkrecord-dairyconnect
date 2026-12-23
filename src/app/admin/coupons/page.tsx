@@ -50,7 +50,7 @@ const MAX_ACTIVE_CARDS = 6;
 const EXPIRING_SOON_DAYS = 7;
 
 // Same three colours as the menu page's "Today's Offers" cards.
-const CARD_COLORS = ["#FF9540", "#6DCB66", "#AE80FF"];
+const CARD_COLORS = ["#2563EB", "#6DCB66", "#AE80FF"];
 
 const CARD = "flex min-w-0 flex-col gap-6 rounded-[20px] bg-white p-4 min-[480px]:p-5 md:p-[30px]";
 const CARD_TITLE =
@@ -68,7 +68,7 @@ const PERIOD_HINTS: Record<DashboardPeriod, string> = {
 
 const STATE_STYLES: Record<CouponState, string> = {
   active: "bg-[#E8FFEC] text-[#0ECF00]",
-  scheduled: "bg-[#FFF2DA] text-[#FF9E00]",
+  scheduled: "bg-blue-100 text-[#FF9E00]",
   expired: "bg-black/[0.06] text-black/60",
   used_up: "bg-black/[0.06] text-black/60",
   inactive: "bg-[#FFE9EC] text-[#FF3F5C]",
@@ -169,7 +169,7 @@ export default async function AdminCouponsPage({ searchParams }: { searchParams:
       <div className="flex flex-col items-stretch justify-between gap-4 md:flex-row md:items-center">
         <h1 className="min-w-0 font-sora text-[22px] font-semibold leading-tight tracking-normal text-black/70 md:leading-none lg:text-[26px] xl:text-[30px]">
           Welcome Back,{" "}
-          <span className="bg-gradient-to-r from-[#FF7100] to-[#FF1CA4] bg-clip-text text-transparent">
+          <span className="bg-blue-600 hover:bg-blue-800 bg-clip-text text-transparent">
             {session.user.name ?? "there"}!
           </span>
         </h1>
@@ -181,7 +181,7 @@ export default async function AdminCouponsPage({ searchParams }: { searchParams:
           <ExportReportButton
             endpoint="/api/admin/coupons/export"
             forwardParams={["q", "status", "type"]}
-            fallbackFilename="cuisine-coupons.csv"
+            fallbackFilename="dairyconnect-coupons.csv"
           />
         </div>
       </div>
@@ -196,7 +196,7 @@ export default async function AdminCouponsPage({ searchParams }: { searchParams:
         </div>
         <div className="grid gap-4 min-[480px]:grid-cols-2 md:grid-cols-3 md:gap-5">
           {tiles.map((tile) => (
-            <div key={tile.label} className="flex min-w-0 flex-col gap-5 rounded-[16px] bg-[#F9F6F3] p-4">
+            <div key={tile.label} className="flex min-w-0 flex-col gap-5 rounded-[16px] bg-blue-50 p-4">
               <div className="flex items-center justify-between gap-3">
                 <h3 className="min-w-0 font-frank-ruhl text-[18px] font-medium leading-tight text-black lg:text-[20px] lg:leading-none">
                   {tile.label}
@@ -345,7 +345,7 @@ export default async function AdminCouponsPage({ searchParams }: { searchParams:
                 <li
                   key={coupon.id}
                   className={[
-                    "grid min-w-0 items-center gap-4 rounded-[16px] bg-[#F9F6F3] p-4",
+                    "grid min-w-0 items-center gap-4 rounded-[16px] bg-blue-50 p-4",
                     "[grid-template-areas:'who'_'meta'_'actions']",
                     "md:grid-cols-[minmax(0,1fr)_auto] md:[grid-template-areas:'who_actions'_'meta_meta']",
                     "xl:grid-cols-[minmax(150px,1fr)_minmax(0,560px)_auto] xl:gap-6 xl:[grid-template-areas:'who_meta_actions']",
@@ -410,7 +410,7 @@ export default async function AdminCouponsPage({ searchParams }: { searchParams:
         {listTotal > 0 && (
           <div className="flex flex-col gap-3 min-[640px]:flex-row min-[640px]:items-center min-[640px]:justify-between">
             <p className="flex items-center gap-2 font-sora text-[12px] leading-[15px] text-black/70">
-              <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF9540]" />
+              <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
               <span>
                 Showing{" "}
                 <span className="font-semibold text-black">

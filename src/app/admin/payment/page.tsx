@@ -306,7 +306,7 @@ export default async function AdminPaymentPage({
       <div className="flex flex-col items-stretch justify-between gap-4 md:flex-row md:items-center">
         <h1 className="min-w-0 font-sora text-[22px] font-semibold leading-tight tracking-normal text-black/70 md:leading-none lg:text-[26px] xl:text-[30px]">
           Welcome Back,{" "}
-          <span className="bg-gradient-to-r from-[#FF7100] to-[#FF1CA4] bg-clip-text text-transparent">
+          <span className="bg-blue-600 hover:bg-blue-800 bg-clip-text text-transparent">
             {session.user.name ?? "there"}!
           </span>
         </h1>
@@ -327,7 +327,7 @@ export default async function AdminPaymentPage({
           <ExportReportButton
             endpoint="/api/admin/payments/export"
             forwardParams={["q", "status"]}
-            fallbackFilename="cuisine-payments.csv"
+            fallbackFilename="dairyconnect-payments.csv"
           />
         </div>
       </div>
@@ -410,7 +410,7 @@ export default async function AdminPaymentPage({
         </div>
 
         {transactions.length === 0 ? (
-          <p className="rounded-[16px] bg-[#F9F6F3] p-4 font-sora text-[14px] leading-[1.7] text-black/70">
+          <p className="rounded-[16px] bg-blue-50 p-4 font-sora text-[14px] leading-[1.7] text-black/70">
             No transactions match that search or filter.
           </p>
         ) : (
@@ -431,7 +431,7 @@ export default async function AdminPaymentPage({
                  * শেষ দুটো কলাম স্থির px-এ, তাই ব্যাজ যত চওড়াই হোক
                  * বাকি ছয়টা কলামের মাপ প্রতিটা সারিতে হুবহু এক।
                  */
-                className="rounded-[16px] bg-[#F9F6F3] p-4 xl:min-h-[94px]"
+                className="rounded-[16px] bg-blue-50 p-4 xl:min-h-[94px]"
               >
                 <div className="grid grid-cols-2 items-center gap-x-4 gap-y-3 min-[640px]:grid-cols-3 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1.2fr)_minmax(0,1.2fr)_minmax(0,0.8fr)_112px_84px] xl:gap-x-6">
                   <Field label="Customer" size="sm">
@@ -604,7 +604,7 @@ function StatCard({
   const up = trend !== null && trend >= 0;
 
   return (
-    <div className="flex min-h-[142px] flex-col gap-5 rounded-[16px] bg-[#F9F6F3] p-4">
+    <div className="flex min-h-[142px] flex-col gap-5 rounded-[16px] bg-blue-50 p-4">
       <div className="flex items-center justify-between gap-4">
         <span className="min-w-0 truncate font-frank-ruhl text-[18px] font-medium leading-none text-black xl:text-[20px]">
           {label}
@@ -692,7 +692,7 @@ function SummarySection({
       </div>
 
       {rows.length === 0 ? (
-        <p className="rounded-[16px] bg-[#F9F6F3] p-4 font-sora text-[14px] leading-[1.7] text-black/70">
+        <p className="rounded-[16px] bg-blue-50 p-4 font-sora text-[14px] leading-[1.7] text-black/70">
           No settled payments in this period yet.
         </p>
       ) : (
@@ -709,7 +709,7 @@ function SummarySection({
              */
             <div
               key={row.key}
-              className="flex min-h-[80px] flex-wrap items-center gap-x-6 gap-y-3 rounded-[16px] bg-[#F9F6F3] p-4"
+              className="flex min-h-[80px] flex-wrap items-center gap-x-6 gap-y-3 rounded-[16px] bg-blue-50 p-4"
             >
               <Field label={rowLabel}>
                 <span className={VALUE}>{row.label}</span>

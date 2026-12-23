@@ -46,7 +46,7 @@ export default function AcceptOrderButton({ token }: { token: string }) {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-[13px] leading-[1.7] text-black/70">
-        Press the button if you can deliver this order. CuisineFood is told
+        Press the button if you can deliver this order. DairyConnect is told
         straight away.
       </p>
 
@@ -63,7 +63,7 @@ export default function AcceptOrderButton({ token }: { token: string }) {
         type="button"
         onClick={accept}
         disabled={submitting}
-        className="flex h-[50px] w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-4 font-sora text-[16px] font-normal leading-none text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+        className="flex h-[50px] w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-4 font-sora text-[16px] font-normal leading-none text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
       >
         {submitting && (
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

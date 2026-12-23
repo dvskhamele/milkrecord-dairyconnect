@@ -12,13 +12,13 @@ import {
 import MenuItemFormModal from "./MenuItemFormModal";
 
 const FOCUS_RING =
-  "focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]";
+  "focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]";
 
 /**
  * src/app/admin/menu/MenuToolbar.tsx
  *
  * Figma Frame 2147236264 — search ঘর (733×50) + Frame 2147236296
- * (gap 10): "All Statuses ⌄" pill (156×50) + "+ Add Item" gradient
+ * (gap 10): "All Statuses ⌄" pill (156×50) + "+ Add Product" gradient
  * বোতাম (136×50)। বাইরের gap 24।
  *
  * search ঘরটার গড়ন Staff/Suppliers/Inventory/Kitchen/Categories-এর
@@ -88,11 +88,11 @@ export default function MenuToolbar({
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search by Item name"
-          aria-label="Search menu items by name"
+          placeholder="Search by product name"
+          aria-label="Search products by name"
           /* ইনপুট ১৬px, placeholder ১২ — iOS Safari ১৬px-এর কম
              font-size-এর ইনপুটে ট্যাপ করলে পুরো পাতা zoom করে দেয়। */
-          className={`h-[50px] w-full text-ellipsis rounded-full bg-white pl-10 pr-4 font-sora min-[480px]:pl-11 text-[16px] font-normal leading-none text-black/70 placeholder:text-[12px] placeholder:text-black/70 min-[480px]:placeholder:text-[14px] md:placeholder:text-[16px] focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px]`}
+          className={`h-[50px] w-full text-ellipsis rounded-full bg-white pl-10 pr-4 font-sora min-[480px]:pl-11 text-[16px] font-normal leading-none text-black/70 placeholder:text-[12px] placeholder:text-black/70 min-[480px]:placeholder:text-[14px] md:placeholder:text-[16px] focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px]`}
         />
       </div>
 
@@ -135,10 +135,10 @@ export default function MenuToolbar({
               ? "Add a category first — every item needs one."
               : undefined
           }
-          className={`flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-3 font-sora text-[12px] font-semibold leading-none text-white transition-opacity hover:opacity-90 disabled:opacity-50 min-[480px]:h-[50px] min-[480px]:px-4 min-[480px]:text-[16px] ${FOCUS_RING}`}
+          className={`flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-3 font-sora text-[12px] font-semibold leading-none text-white transition-opacity hover:opacity-90 disabled:opacity-50 min-[480px]:h-[50px] min-[480px]:px-4 min-[480px]:text-[16px] ${FOCUS_RING}`}
         >
           <Plus className="h-5 w-5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-          Add Item
+          Add Product
         </button>
       </div>
 

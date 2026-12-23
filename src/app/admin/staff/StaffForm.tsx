@@ -303,7 +303,7 @@ export default function StaffForm({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="bg-[#FF4C15] text-white text-sm font-semibold px-5 py-2.5 rounded-md hover:bg-orange-600 transition-colors disabled:opacity-60"
+        className="bg-blue-600 text-white text-sm font-semibold px-5 py-2.5 rounded-md hover:bg-blue-800 transition-colors disabled:opacity-60"
       >
         {isSubmitting ? "Saving…" : isEdit ? "Save changes" : "Add staff member"}
       </button>

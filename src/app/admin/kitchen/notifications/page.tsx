@@ -200,7 +200,7 @@ export default async function KitchenNotificationsPage({
             <p className="flex items-center gap-2 font-sora text-[12px] text-black/70">
               <span
                 aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-[#FF9540]"
+                className="h-1.5 w-1.5 rounded-full bg-blue-600"
               />
               Showing{" "}
               <strong className="font-semibold text-black">
@@ -239,7 +239,7 @@ function OverviewCard({
   icon: ReactNode;
 }) {
   return (
-    <div className="flex min-h-[140px] min-w-0 flex-col gap-5 rounded-[16px] bg-[#F9F6F3] p-4">
+    <div className="flex min-h-[140px] min-w-0 flex-col gap-5 rounded-[16px] bg-blue-50 p-4">
       <div className="flex items-center justify-between gap-2">
         <span className="min-w-0 truncate font-frank-ruhl text-[18px] font-medium leading-none text-black xl:text-[20px]">
           {label}

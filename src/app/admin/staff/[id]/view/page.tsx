@@ -135,7 +135,7 @@ export default async function StaffViewPage({
             </div>
           </div>
 
-          <span className="flex h-10 shrink-0 items-center rounded-full bg-[#F9F6F3] px-4 font-sora text-[13px] leading-none text-black">
+          <span className="flex h-10 shrink-0 items-center rounded-full bg-blue-50 px-4 font-sora text-[13px] leading-none text-black">
             {profile?.employeeId ?? "No employee ID"}
           </span>
         </div>

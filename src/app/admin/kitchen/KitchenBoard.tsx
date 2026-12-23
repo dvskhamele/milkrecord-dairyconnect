@@ -82,9 +82,9 @@ function elapsedLabel(createdAt: string, nowMs: number) {
  */
 
 const GRADIENT =
-  "bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)]";
+  "bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)]";
 const FOCUS_RING =
-  "focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]";
+  "focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]";
 
 /**
  * Figma Frame 2147236331 — অর্ডারের জিনিসের তালিকা।
@@ -121,7 +121,7 @@ function ItemList({ items }: { items: OrderItem[] }) {
 
   if (!collapsible) {
     return (
-      <div className="flex flex-col gap-1.5 rounded-full bg-[#F9F6F3] p-1.5">{rows}</div>
+      <div className="flex flex-col gap-1.5 rounded-full bg-blue-50 p-1.5">{rows}</div>
     );
   }
 
@@ -130,7 +130,7 @@ function ItemList({ items }: { items: OrderItem[] }) {
       type="button"
       onClick={() => setOpen((prev) => !prev)}
       aria-expanded={open}
-      className={`flex w-full items-start gap-3.5 bg-[#F9F6F3] p-1.5 text-left transition-colors hover:bg-black/[0.06] ${
+      className={`flex w-full items-start gap-3.5 bg-blue-50 p-1.5 text-left transition-colors hover:bg-black/[0.06] ${
         open ? "rounded-[6px]" : "rounded-full"
       } ${FOCUS_RING}`}
     >
@@ -182,7 +182,7 @@ function OrderCard({
           </div>
 
           {/**
-           * Frame 2147236324: padding 6px 10px, radius 100, BG #F9F6F3,
+           * Frame 2147236324: padding 6px 10px, radius 100, BG #EFF6FF,
            * লেখা Sora 400 12px।
            *
            * ⚠️ ১৫ মিনিটের পুরনো হলে লেখাটা লাল। Figma-তে এই অবস্থাটা
@@ -191,7 +191,7 @@ function OrderCard({
            * ছিল, তাই নকশা বদলানোর সময় ফেলে দেওয়া হয়নি।
            */}
           <span
-            className={`shrink-0 whitespace-nowrap rounded-full bg-[#F9F6F3] px-2.5 py-1.5 font-sora text-[12px] font-normal leading-none ${
+            className={`shrink-0 whitespace-nowrap rounded-full bg-blue-50 px-2.5 py-1.5 font-sora text-[12px] font-normal leading-none ${
               isUrgent ? "text-[#D72A37]" : "text-black/70"
             }`}
           >
@@ -427,10 +427,10 @@ export default function KitchenBoard({
       <div className="grid gap-3 lg:grid-cols-3">
       {columns.map((column) => (
         /* Frame 2147236335: column, padding 16, gap 20, radius 16,
-           BG #F9F6F3। */
+           BG #EFF6FF। */
         <section
           key={column.key}
-          className="flex min-w-0 flex-col gap-5 rounded-[16px] bg-[#F9F6F3] p-4"
+          className="flex min-w-0 flex-col gap-5 rounded-[16px] bg-blue-50 p-4"
         >
           <h3 className="font-frank-ruhl text-[20px] font-medium leading-none text-black">
             {column.title} ({column.orders.length})

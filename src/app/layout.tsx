@@ -23,7 +23,7 @@ const poppins = Poppins({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
 });
-// Serif display font used for the "CuisineFood" logo wordmark and other
+// Serif display font used for the "DairyConnect" logo wordmark and other
 // serif headings (see register page) — matches the Figma spec (700
 // weight, 30px, 126% line-height, -1% letter-spacing on the logo).
 // Self-hosted via next/font like the other fonts here, rather than a
@@ -58,20 +58,20 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
   ),
   title: {
-    default: "CuisineFood — Online Restaurant Ordering",
-    template: "%s | CuisineFood",
+    default: "DairyConnect — Fresh Dairy, Delivered to Your Doorstep.",
+    template: "%s | DairyConnect",
   },
   description:
-    "Order online for delivery or dine-in, browse our menu, and book a table — all from CuisineFood.",
+    "Shop milk, paneer, curd, butter and ghee online with DairyConnect. Browse offers and track your delivery.",
   openGraph: {
-    title: "CuisineFood — Online Restaurant Ordering",
+    title: "DairyConnect — Fresh Dairy, Delivered to Your Doorstep.",
     description:
-      "Order online for delivery or dine-in, browse our menu, and book a table — all from CuisineFood.",
-    siteName: "CuisineFood",
+      "Shop milk, paneer, curd, butter and ghee online with DairyConnect. Browse offers and track your delivery.",
+    siteName: "DairyConnect",
     type: "website",
     images: [
       {
-        url: "https://res.cloudinary.com/dxohwanal/image/upload/v1752045017/banner1_p7xkxk.webp",
+        url: "/dairy-share.png",
         width: 1200,
         height: 1200,
       },
@@ -79,9 +79,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "CuisineFood — Online Restaurant Ordering",
+    title: "DairyConnect — Fresh Dairy, Delivered to Your Doorstep.",
     description:
-      "Order online for delivery or dine-in, browse our menu, and book a table — all from CuisineFood.",
+      "Shop milk, paneer, curd, butter and ghee online with DairyConnect. Browse offers and track your delivery.",
   },
 };
 

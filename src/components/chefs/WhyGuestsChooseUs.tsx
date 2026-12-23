@@ -10,7 +10,7 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
  * src/components/chefs/WhyGuestsChooseUs.tsx
  *
  * Figma Frame 2147236011 — "Why Guests Choose Us":
- * column, padding 100px 80px, gap 60, BG #F9F6F3।
+ * column, padding 100px 80px, gap 60, BG #EFF6FF।
  *
  *   Frame 2147236171   দুই কলাম, gap 60, align-items **flex-end**
  *     বাঁয়ে 731px       pill + শিরোনাম (64px) + বর্ণনা, নিচে ২×২ কার্ড
@@ -37,13 +37,13 @@ export default function WhyGuestsChooseUs({
   });
 
   return (
-    <section className="bg-[#F9F6F3] px-4 py-16 md:px-10 md:py-20 xl:px-20 xl:py-[100px]">
+    <section className="bg-blue-50 px-4 py-16 md:px-10 md:py-20 xl:px-20 xl:py-[100px]">
       <div className="mx-auto flex max-w-[1280px] flex-col gap-8 lg:flex-row lg:items-end xl:gap-[60px]">
         {/* ── বাঁ দিক ─────────────────────────────────────────────── */}
         <div className="flex w-full flex-col gap-8 lg:w-[58%] xl:gap-[60px]">
           <motion.div {...rise()} className="flex flex-col gap-4 xl:gap-5">
             <span className="flex w-fit items-center gap-1.5 rounded-full bg-white px-4 py-2.5 font-sora text-[12px] font-normal leading-[1.3] text-black md:text-[14px]">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-[#FF9540]" aria-hidden="true" />
+              <span className="h-2 w-2 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
               {WHY_US.badge}
             </span>
 
@@ -71,9 +71,9 @@ export default function WhyGuestsChooseUs({
                   {card.title}
                 </h3>
 
-                {/* Line 235: 1.5px, রঙ #F9F6F3 — সাদা কার্ডের ভেতরে
+                {/* Line 235: 1.5px, রঙ #EFF6FF — সাদা কার্ডের ভেতরে
                     section-এর নিজের পটভূমির রঙেই একটা বিভাজক। */}
-                <span className="h-[1.5px] w-full shrink-0 bg-[#F9F6F3]" aria-hidden="true" />
+                <span className="h-[1.5px] w-full shrink-0 bg-blue-50" aria-hidden="true" />
 
                 <p className="font-sora text-[12px] font-normal leading-[1.7] text-black/70">
                   {card.description}

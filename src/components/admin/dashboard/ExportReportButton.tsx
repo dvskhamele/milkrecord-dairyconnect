@@ -28,7 +28,7 @@ import { LoaderCircle, Upload } from "lucide-react";
 export default function ExportReportButton({
   endpoint = "/api/admin/insights/export",
   forwardParams = ["q", "period"],
-  fallbackFilename = "cuisine-orders.csv",
+  fallbackFilename = "dairyconnect-orders.csv",
 }: {
   endpoint?: string;
   forwardParams?: string[];

@@ -31,13 +31,13 @@ import { AlertTriangle, Loader2 } from "lucide-react";
  * SweetAlert2 নিজের theme, নিজের animation, নিজের global CSS নিয়ে
  * আসে — অর্থাৎ ঠিক আগের সমস্যাটাই ফিরত, শুধু আরও সুন্দর মোড়কে:
  * প্রজেক্টের নয় এমন একটা চেহারা। এই component-টা ~৮০ লাইন, কোনো নতুন
- * dependency নেই, আর ঘরের নিজের token-ই ব্যবহার করে (cream #F9F6F3,
+ * dependency নেই, আর ঘরের নিজের token-ই ব্যবহার করে (cream #EFF6FF,
  * বিপদ-লাল #D72A37, radius 90/100 pill, Sora + Frank Ruhl)।
  *
  * ── ব্যবহার ──────────────────────────────────────────────────────────
  *
  * এটা staff-এর বাইরেও ব্যবহারযোগ্য — admin panel-এ আরও কয়েক জায়গায়
- * `confirm()` আছে (menu item মোছা, order বাতিল ইত্যাদি)। সেগুলোও
+ * `confirm()` আছে (product মোছা, order বাতিল ইত্যাদি)। সেগুলোও
  * ধীরে ধীরে এখানে আনা যায়, তাই component-টা staff ফোল্ডারে নয়,
  * components/admin-এ।
  */
@@ -120,7 +120,7 @@ export default function ConfirmDialog({
         <div className="flex flex-col items-center gap-4 text-center">
           <span
             className={`flex h-14 w-14 items-center justify-center rounded-full ${
-              tone === "danger" ? "bg-[#FAE7EC] text-[#D72A37]" : "bg-[#F9F6F3] text-black"
+              tone === "danger" ? "bg-[#FAE7EC] text-[#D72A37]" : "bg-blue-50 text-black"
             }`}
           >
             <AlertTriangle className="h-6 w-6" strokeWidth={1.6} aria-hidden="true" />
@@ -151,7 +151,7 @@ export default function ConfirmDialog({
             type="button"
             onClick={onCancel}
             disabled={pending}
-            className="flex h-[46px] flex-1 items-center justify-center rounded-[90px] border border-black px-5 font-sora text-[15px] font-semibold leading-[1.3] text-black transition-colors hover:bg-black hover:text-white disabled:opacity-50 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+            className="flex h-[46px] flex-1 items-center justify-center rounded-[90px] border border-black px-5 font-sora text-[15px] font-semibold leading-[1.3] text-black transition-colors hover:bg-black hover:text-white disabled:opacity-50 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
           >
             {cancelLabel}
           </button>
@@ -159,10 +159,10 @@ export default function ConfirmDialog({
             type="button"
             onClick={onConfirm}
             disabled={pending}
-            className={`flex h-[46px] flex-1 items-center justify-center gap-2 rounded-full px-5 font-sora text-[15px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 disabled:opacity-60 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] ${
+            className={`flex h-[46px] flex-1 items-center justify-center gap-2 rounded-full px-5 font-sora text-[15px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 disabled:opacity-60 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] ${
               tone === "danger"
                 ? "bg-[#D72A37]"
-                : "bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)]"
+                : "bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)]"
             }`}
           >
             {pending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}

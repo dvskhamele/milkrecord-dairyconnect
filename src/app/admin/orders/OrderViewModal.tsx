@@ -97,7 +97,7 @@ export default function OrderViewModal({
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/10 pt-4">
           <span className="flex min-w-0 items-center gap-2">
             <span
-              className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF9540]"
+              className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600"
               aria-hidden="true"
             />
             <span className="truncate font-sora text-[13px] leading-none text-black/70">
@@ -125,7 +125,7 @@ export default function OrderViewModal({
       </p>
 
       {/* Figma: cream বাক্স, padding 16, radius 20 — ভেতরে তিনটে ঘর। */}
-      <div className="grid grid-cols-1 gap-x-4 gap-y-4 rounded-[20px] bg-[#F9F6F3] p-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-x-4 gap-y-4 rounded-[20px] bg-blue-50 p-4 md:grid-cols-2">
         <div>
           <label htmlFor={`order-email-${order.id}`} className={LABEL}>
             Email Address
@@ -173,7 +173,7 @@ export default function OrderViewModal({
         {order.items.map((item, index) => (
           <div
             key={item.id}
-            className="flex items-center justify-between gap-4 rounded-[20px] bg-[#F9F6F3] p-3"
+            className="flex items-center justify-between gap-4 rounded-[20px] bg-blue-50 p-3"
           >
             <span className="flex min-w-0 items-center gap-3">
               <span

@@ -41,7 +41,7 @@ const Banner = () => {
                 <div className="md:block sm:block 3xl:hidden 2xl:hidden xl:hidden lg:hidden md:-ml-2 sm:-ml-2 sm:w-36 md:w-full">
                   <Link href="/offer" aria-label="Go to offers page">
                     <button
-                      className="bg-[#2C6252] text-white md:px-3 sm:px-2 md:py-1 sm:py-0 rounded-full flex items-center md:space-x-4 sm:space-x-1 border-2 border-orange-500 transition-transform duration-300 hover:scale-105 3xl:text-[20px] 2xl:text-[16px] xl:text-[13px] lg:text-[12px] md:text-[12px] sm:text-[10px]"
+                      className="bg-[#2C6252] text-white md:px-3 sm:px-2 md:py-1 sm:py-0 rounded-full flex items-center md:space-x-4 sm:space-x-1 border-2 border-blue-500 transition-transform duration-300 hover:scale-105 3xl:text-[20px] 2xl:text-[16px] xl:text-[13px] lg:text-[12px] md:text-[12px] sm:text-[10px]"
                       type="button"
                     >
                       <span>Up to 50% Off</span>
@@ -61,7 +61,7 @@ const Banner = () => {
                   Savor the
                   <div className="md:hidden sm:hidden 3xl:block 2xl:block xl:block lg:block">
                     <button
-                      className="bg-white text-black py-1 3xl:px-3 2xl:px-3 xl:px-3 lg:px-2 md:px-2 sm:px-2 rounded-full flex items-center space-x-2 ml-8 text-sm border border-black transition-transform duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-[#FF4C15]"
+                      className="bg-white text-black py-1 3xl:px-3 2xl:px-3 xl:px-3 lg:px-2 md:px-2 sm:px-2 rounded-full flex items-center space-x-2 ml-8 text-sm border border-black transition-transform duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-blue-600"
                       onClick={() => setIsModalOpen(true)}
                       aria-label="Watch Live Kitchen"
                       type="button"
@@ -70,7 +70,7 @@ const Banner = () => {
                         <span className="text-red-500 ml-2 mr-1">Live</span>
                         <span className="text-[#2C6252]">kitchen</span>
                       </span>
-                      <div className="bg-[#FF4C15] rounded-full p-2 ml-2 3xl:w-8 2xl:w-8 xl:w-8 lg:w-6 md:w-6 sm:w-6 3xl:h-8 2xl:h-8 xl:h-8 lg:h-6 md:h-6 sm:h-6 flex items-center justify-center">
+                      <div className="bg-blue-600 rounded-full p-2 ml-2 3xl:w-8 2xl:w-8 xl:w-8 lg:w-6 md:w-6 sm:w-6 3xl:h-8 2xl:h-8 xl:h-8 lg:h-6 md:h-6 sm:h-6 flex items-center justify-center">
                         <Image src="/Polygon 2.svg" alt="Play icon" width={11} height={12} className="h-2 w-5" />
                       </div>
                     </button>
@@ -93,13 +93,13 @@ const Banner = () => {
                 transition={{ duration: 1 }}
                 className="flex items-center space-x-4 ml-4 3xl:mt-3 2xl:mt-2 xl:mt-2 lg:mt-1 md:mt-1 sm:mt-1"
               >
-                <span className="text-[#FF4C15] 3xl:text-6xl 2xl:text-4xl xl:text-2xl lg:text-2xl md:text-2xl font-bold md:ml-12 sm:ml-12 3xl:ml-0 2xl:ml-0 xl:ml-0 lg:ml-0">
+                <span className="text-blue-600 3xl:text-6xl 2xl:text-4xl xl:text-2xl lg:text-2xl md:text-2xl font-bold md:ml-12 sm:ml-12 3xl:ml-0 2xl:ml-0 xl:ml-0 lg:ml-0">
                   Every Bite!
                 </span>
                 <div className="md:hidden sm:hidden 3xl:block 2xl:block xl:block lg:block">
                   <Link href="/offer" aria-label="Go to offers page">
                     <button
-                      className="bg-[#2C6252] text-white 3xl:py-2 2xl:py-2 xl:py-2 lg:py-1 3xl:px-3 2xl:px-3 xl:px-3 lg:px-2 md:px-2 sm:px-2 rounded-full flex items-center space-x-2 border-2 border-orange-500 transition-transform duration-300 hover:scale-105 3xl:text-[20px] 2xl:text-[16px] xl:text-[13px] lg:text-[12px] md:text-[12px] sm:text-[12px]"
+                      className="bg-[#2C6252] text-white 3xl:py-2 2xl:py-2 xl:py-2 lg:py-1 3xl:px-3 2xl:px-3 xl:px-3 lg:px-2 md:px-2 sm:px-2 rounded-full flex items-center space-x-2 border-2 border-blue-500 transition-transform duration-300 hover:scale-105 3xl:text-[20px] 2xl:text-[16px] xl:text-[13px] lg:text-[12px] md:text-[12px] sm:text-[12px]"
                       type="button"
                     >
                       <span>Up to 50% Off</span>
@@ -125,10 +125,10 @@ const Banner = () => {
                   }}
                 >
                   <span className="inline-flex">
-                    <span className="text-[#FF4C15] whitespace-nowrap md:ml-3 sm:ml-3 3xl:ml-0 2xl:ml-0 xl:ml-0 lg:ml-0 md:block sm:hidden 3xl:block 2xl:block xl:block lg:block">
+                    <span className="text-blue-600 whitespace-nowrap md:ml-3 sm:ml-3 3xl:ml-0 2xl:ml-0 xl:ml-0 lg:ml-0 md:block sm:hidden 3xl:block 2xl:block xl:block lg:block">
                       Experience the perfect blend of taste and joy—
                     </span>
-                    <span className="text-[#FF4C15] whitespace-nowrap md:ml-3 sm:ml-3 3xl:ml-0 2xl:ml-0 xl:ml-0 lg:ml-0 md:hidden sm:block 3xl:hidden 2xl:hidden xl:hidden lg:hidden">
+                    <span className="text-blue-600 whitespace-nowrap md:ml-3 sm:ml-3 3xl:ml-0 2xl:ml-0 xl:ml-0 lg:ml-0 md:hidden sm:block 3xl:hidden 2xl:hidden xl:hidden lg:hidden">
                       Experience the perfect blend of taste and joy
                     </span>
                     <span className="text-[#AAAAAA] ml-2 whitespace-nowrap md:block sm:hidden 3xl:block 2xl:block xl:block lg:block">
@@ -205,7 +205,7 @@ const Banner = () => {
               className="relative z-0 3xl:-mt-28 3xl:-ml-20 2xl:-ml-32 w-full 2xl:-mt-28 xl:-mt-20 xl:-ml-28 lg:-mt-[4.5rem] md:-mt-[5.4rem] lg:-ml-44 md:-ml-44 sm:-ml-52 sm:-mr-20 3xl:-mr-0 2xl:-mr-0 xl:-mr-0 lg:-mr-0 md:-mr-0 object-cover sm:w-full sm:-mt-8 3xl:w-full 2xl:w-full xl:w-full lg:w-full md:w-full"
             >
               <Image
-                src="https://res.cloudinary.com/dxohwanal/image/upload/v1752045017/banner1_p7xkxk.webp"
+                src="/dairy-share.png"
                 alt="Delicious Dish"
                 width={1200}
                 height={1200}
@@ -224,7 +224,7 @@ const Banner = () => {
             >
               <div className="bg-white p-4 rounded-lg relative max-w-[90vw] max-h-[80vh] overflow-auto">
                 <button
-                  className="absolute top-2 right-2 text-white rounded-full p-2 bg-[#FF4C15] transition duration-300 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-[#FF4C15]"
+                  className="absolute top-2 right-2 text-white rounded-full p-2 bg-blue-600 transition duration-300 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-blue-600"
                   onClick={() => setIsModalOpen(false)}
                   aria-label="Close modal"
                   type="button"

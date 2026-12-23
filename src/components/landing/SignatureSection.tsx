@@ -30,12 +30,12 @@ export default function SignatureSection({
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-4 py-16 md:px-10 md:py-20 xl:px-20 xl:py-[100px]">
+    <section className="bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-4 py-16 md:px-10 md:py-20 xl:px-20 xl:py-[100px]">
       <div className="mx-auto flex max-w-[1280px] flex-col gap-10 xl:gap-[60px]">
         {/* Frame 2147235253: column, align center, gap 16। */}
         <div className="flex flex-col items-center gap-4">
           {/* Level Button: 146×38, padding 10px 16px, gap 6, radius 100,
-              সাদা, বিন্দু 8px #FF9540। */}
+              সাদা, বিন্দু 8px #2563EB। */}
           <motion.span
             initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -43,7 +43,7 @@ export default function SignatureSection({
             transition={{ duration: 0.5, ease: EASE }}
             className="flex items-center gap-1.5 rounded-full bg-white px-4 py-2.5 font-sora text-[12px] font-normal leading-[1.3] text-black md:text-[14px]"
           >
-            <span className="h-2 w-2 shrink-0 rounded-full bg-[#FF9540]" aria-hidden="true" />
+            <span className="h-2 w-2 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
             Our Signature
           </motion.span>
 
@@ -86,8 +86,8 @@ export default function SignatureSection({
                    radius 30, সাদা। */
                 className="flex flex-col gap-4 rounded-[30px] bg-white p-3 pb-5"
               >
-                {/* Frame 2147225236: ছবির ঘর, radius 24, BG #F9F6F3। */}
-                <div className="relative aspect-[392/240] w-full overflow-hidden rounded-[24px] bg-[#F9F6F3]">
+                {/* Frame 2147225236: ছবির ঘর, radius 24, BG #EFF6FF। */}
+                <div className="relative aspect-[392/240] w-full overflow-hidden rounded-[24px] bg-blue-50">
                   {dish.image ? (
                     /* `unoptimized` — FoodCard-এর মতোই: ছবি Supabase বা
                        Cloudinary যেকোনো host থেকে আসতে পারে। */
@@ -122,7 +122,7 @@ export default function SignatureSection({
 
                   {/* Frame 2147235205: 114×30, padding 8px 12px, radius 100। */}
                   <span className="absolute right-3 top-3 rounded-full bg-white px-3 py-2 font-sora text-[12px] font-normal leading-none text-black">
-                    Food Available
+                    Available
                   </span>
                 </div>
 
@@ -137,11 +137,11 @@ export default function SignatureSection({
 
                       {dish.rating !== null && (
                         <span className="flex shrink-0 items-center gap-1 font-sora text-[14px] font-normal leading-none text-black xl:text-[16px]">
-                          {/* ⚠️ `fill` আর `stroke` দুটোই #FF9540 — শুধু
-                              `text-[#FF9540]` দিলে lucide-এর তারাটা ফাঁপা
+                          {/* ⚠️ `fill` আর `stroke` দুটোই #2563EB — শুধু
+                              `text-blue-600` দিলে lucide-এর তারাটা ফাঁপা
                               থাকত, Figma-তে ভরাট। */}
                           <Star
-                            className="h-4 w-4 fill-[#FF9540] text-[#FF9540]"
+                            className="h-4 w-4 fill-blue-600 text-blue-600"
                             strokeWidth={1.5}
                             aria-hidden="true"
                           />
@@ -152,7 +152,7 @@ export default function SignatureSection({
 
                     {/**
                      * Frame 2147225242: row, gap 6 — চারটে chip
-                     * (padding 4px 8px, radius 30, BG #F9F6F3, 12px)।
+                     * (padding 4px 8px, radius 30, BG #EFF6FF, 12px)।
                      *
                      * ⚠️ `flex-wrap` — Figma-তে চারটে এক সারিতে ধরে
                      * (368px জায়গায়), কিন্তু কার্ড সরু হলে ধরে না।
@@ -162,7 +162,7 @@ export default function SignatureSection({
                       {dish.chips.map((chip) => (
                         <li
                           key={chip}
-                          className="whitespace-nowrap rounded-[30px] bg-[#F9F6F3] px-2 py-1 font-sora text-[11px] font-normal leading-[1.5] text-black/70 xl:text-[12px]"
+                          className="whitespace-nowrap rounded-[30px] bg-blue-50 px-2 py-1 font-sora text-[11px] font-normal leading-[1.5] text-black/70 xl:text-[12px]"
                         >
                           {chip}
                         </li>
@@ -178,7 +178,7 @@ export default function SignatureSection({
                       লেখা Sora 600 16px সাদা। */}
                   <Link
                     href={dish.href}
-                    className="flex h-[46px] w-fit items-center justify-center rounded-full bg-black px-5 font-sora text-[14px] font-semibold leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] xl:h-[52px] xl:text-[16px]"
+                    className="flex h-[46px] w-fit items-center justify-center rounded-full bg-black px-5 font-sora text-[14px] font-semibold leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] xl:h-[52px] xl:text-[16px]"
                   >
                     Explore More
                   </Link>

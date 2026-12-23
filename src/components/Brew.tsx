@@ -28,7 +28,7 @@ const Brew = () => {
                 <span className="text-[#2C6252] block leading-snug tracking-wide">
                   Classic
                 </span>
-                <span className="text-[#FF4C15] block mt-2 tracking-wide">
+                <span className="text-blue-600 block mt-2 tracking-wide">
                   Roast Brew
                 </span>
               </Motion.h2>
@@ -46,7 +46,7 @@ const Brew = () => {
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.4, delay: 0.6 }}
-                  className="3xl:mt-40 2xl:mt-44 xl:mt-48 lg:mt-48 md:mt-24 sm:mt-28 px-6 py-2 bg-[#FF4C15] text-white font-semibold absolute 3xl:left-72 2xl:left-72 xl:left-72 lg:left-72 md:left-64 sm:left-10 3xl:block 2xl:block xl:block lg:block md:block sm:hidden"
+                  className="3xl:mt-40 2xl:mt-44 xl:mt-48 lg:mt-48 md:mt-24 sm:mt-28 px-6 py-2 bg-blue-600 text-white font-semibold absolute 3xl:left-72 2xl:left-72 xl:left-72 lg:left-72 md:left-64 sm:left-10 3xl:block 2xl:block xl:block lg:block md:block sm:hidden"
                 >
                   Claim Offer
                 </Motion.button>

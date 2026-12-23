@@ -32,8 +32,8 @@ import {
 
 const CARD_PADDING = "p-4 min-[480px]:p-5 md:p-[30px]";
 const SEARCH_INPUT =
-  "h-[50px] w-full text-ellipsis rounded-full bg-white pl-10 pr-4 font-sora min-[480px]:pl-11 text-[16px] font-normal leading-none text-black/70 placeholder:text-[12px] placeholder:text-black/70 min-[480px]:placeholder:text-[14px] md:placeholder:text-[16px] focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px]";
-const SAVE_BUTTON = `inline-flex h-[50px] w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full ${GRADIENT_BG} px-4 font-sora text-[16px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50 min-[560px]:w-auto`;
+  "h-[50px] w-full text-ellipsis rounded-full bg-white pl-10 pr-4 font-sora min-[480px]:pl-11 text-[16px] font-normal leading-none text-black/70 placeholder:text-[12px] placeholder:text-black/70 min-[480px]:placeholder:text-[14px] md:placeholder:text-[16px] focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px]";
+const SAVE_BUTTON = `inline-flex h-[50px] w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full ${GRADIENT_BG} px-4 font-sora text-[16px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50 min-[560px]:w-auto`;
 
 /** What the search looks at: the visible label plus a few words people try. */
 const SETTINGS_CARD_TITLE = "Settings";
@@ -185,7 +185,7 @@ export default function KitchenSettingsForm({ initial }: { initial: KitchenSetti
             {showTimezone && (
               <SelectField
                 id="kitchen-timezone"
-                label="Restaurant Time zone"
+                label="Store time zone"
                 value={values.timezone}
                 onChange={(value) => change({ timezone: value })}
                 options={timezoneOptions(saved.timezone)}
@@ -265,7 +265,7 @@ export default function KitchenSettingsForm({ initial }: { initial: KitchenSetti
 }
 
 /**
- * Figma notification row (Frame 2147236375): cream #F9F6F3, radius 20,
+ * Figma notification row (Frame 2147236375): cream #EFF6FF, radius 20,
  * padding 20/30; Frank Ruhl 20/600 title over a Sora 12 description
  * (black 70%); a 62×36 orange switch with a 24px white knob.
  *
@@ -289,7 +289,7 @@ function ToggleRow({
   onChange: (value: boolean) => void;
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-[20px] bg-[#F9F6F3] px-4 py-4 min-[480px]:px-[30px] min-[480px]:py-5">
+    <div className="flex items-center justify-between gap-4 rounded-[20px] bg-blue-50 px-4 py-4 min-[480px]:px-[30px] min-[480px]:py-5">
       <div className="flex min-w-0 flex-col gap-2.5">
         <span
           id={`${id}-label`}
@@ -308,8 +308,8 @@ function ToggleRow({
         aria-labelledby={`${id}-label`}
         aria-describedby={`${id}-desc`}
         onClick={() => onChange(!checked)}
-        className={`relative h-9 w-[62px] shrink-0 rounded-full transition-colors focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] ${
-          checked ? "bg-[#FF9540]" : "bg-[rgba(255,149,64,0.35)]"
+        className={`relative h-9 w-[62px] shrink-0 rounded-full transition-colors focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] ${
+          checked ? "bg-blue-600" : "bg-[rgba(37, 99, 235,0.35)]"
         }`}
       >
         <span

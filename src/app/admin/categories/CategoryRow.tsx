@@ -10,7 +10,7 @@ import CategoryFormModal from "./CategoryFormModal";
 import MenuItemFormModal from "@/app/admin/menu/MenuItemFormModal";
 
 const FOCUS_RING =
-  "focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]";
+  "focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]";
 
 export type CategoryRowItem = {
   id: string;
@@ -49,7 +49,7 @@ export type CategoryRowItem = {
  * src/app/admin/categories/CategoryRow.tsx
  *
  * Figma Frame 2147236340 — একটা শ্রেণির সারি: column, padding 16,
- * gap 20, radius 20, BG #F9F6F3; ভেতরে row — নাম (Frank Ruhl 500 20px)
+ * gap 20, radius 20, BG #EFF6FF; ভেতরে row — নাম (Frank Ruhl 500 20px)
  * বাঁয়ে, gradient pill (h 40, padding 12, radius 100, লেখা Sora 400
  * 14px) ডানে।
  *
@@ -65,7 +65,7 @@ export type CategoryRowItem = {
  *     ├ Frame 2147236287  row, gap 16
  *     │ ├ ছবি            78×78, BG #F8F8F8, radius 12
  *     │ └ Frame 2147236286  column, gap 8, w 204
- *     │   ├ নাম          Frank Ruhl 500 20px/120% #141921
+ *     │   ├ নাম          Frank Ruhl 500 20px/120% #0F172A
  *     │   └ বিবরণ        Sora 400 12px/170% rgba(0,0,0,.7), ২ লাইন
  *     └ Frame 2147236283  row, gap 12
  *       ├ Edit           86×50, border 1px #000, radius 100, Sora 16
@@ -75,7 +75,7 @@ export type CategoryRowItem = {
  * Figma-র frame-এর মাপ ঠিক এটাই, অর্থাৎ ছবির ভেতরের কার্ডগুলোই
  * তালিকা, আলাদা কোনো separator বা header ওখানে নেই।
  *
- * ⚠️ css-এ একটা `Frame 2147235205` ("Food Available", সাদা pill,
+ * ⚠️ css-এ একটা `Frame 2147235205` ("Available", সাদা pill,
  * position: absolute, left 264 top 16) আছে যেটা render-এ দেখা যায় না
  * — 264px ছবির (78px) অনেক বাইরে, বিবরণের উপরে গিয়ে পড়ত। ওটা অন্য
  * কার্ড থেকে রয়ে যাওয়া layer, তাই বসানো হয়নি। তার বদলে যে পদ এখন
@@ -178,7 +178,7 @@ export default function CategoryRow({
   }
 
   return (
-    <div className="flex flex-col gap-5 rounded-[20px] bg-[#F9F6F3] p-4">
+    <div className="flex flex-col gap-5 rounded-[20px] bg-blue-50 p-4">
       {/* Frame 2147236338: row, gap 20, নাম বাঁয়ে, pill ডানে। */}
       <div className="flex items-center justify-between gap-5">
         <h3 className="min-w-0 truncate font-frank-ruhl text-[20px] font-medium leading-none text-black">
@@ -189,7 +189,7 @@ export default function CategoryRow({
           type="button"
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}
-          className={`flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-3 font-sora text-[14px] font-normal leading-none text-white transition-opacity hover:opacity-90 ${FOCUS_RING}`}
+          className={`flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-3 font-sora text-[14px] font-normal leading-none text-white transition-opacity hover:opacity-90 ${FOCUS_RING}`}
         >
           {items.length} {items.length === 1 ? "Item" : "Items"}
           <ChevronDown
@@ -205,7 +205,7 @@ export default function CategoryRow({
         <div className="flex flex-col gap-4">
           {items.length === 0 ? (
             <p className="rounded-2xl bg-white p-4 font-sora text-[12px] leading-[1.7] text-black/70">
-              No menu items in this category yet.
+              No products in this category yet.
             </p>
           ) : (
             items.map((item) => (
@@ -267,7 +267,7 @@ export default function CategoryRow({
                           পর্দায় `truncate` মানে প্রায় প্রতিটা নামই
                           কাটা পড়া, আর নামটাই তো সারিটার মূল কথা।
                           ৭৬৮+ এ Figma-র এক-লাইন ফিরে আসে। */}
-                      <h4 className="min-w-0 font-frank-ruhl text-[17px] font-medium leading-[1.25] text-[#141921] max-md:line-clamp-2 md:truncate md:text-[20px] md:leading-[1.2]">
+                      <h4 className="min-w-0 font-frank-ruhl text-[17px] font-medium leading-[1.25] text-slate-900 max-md:line-clamp-2 md:truncate md:text-[20px] md:leading-[1.2]">
                         {item.title}
                       </h4>
                       {!item.isAvailable && (
@@ -413,7 +413,7 @@ export default function CategoryRow({
           confirming?.kind === "item"
             ? "This removes the item from the menu. This cannot be undone."
             : items.length > 0
-              ? `This category has ${items.length} menu item${items.length === 1 ? "" : "s"}. You'll need to move or remove them first.`
+              ? `This category has ${items.length} product${items.length === 1 ? "" : "s"}. You'll need to move or remove them first.`
               : "This cannot be undone."
         }
         confirmLabel="Delete"

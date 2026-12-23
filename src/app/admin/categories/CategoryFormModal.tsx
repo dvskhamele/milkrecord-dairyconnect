@@ -20,9 +20,9 @@ import {
  *
  *   কার্ড     padding 30, gap 40, radius 30, চওড়া 735
  *   ├ মাথা    "Add Categories" (Frank Ruhl 600 28px/114%, −0.01em)
- *   │         + বন্ধ-বোতাম 40×40, BG #F9F6F3, radius 100
+ *   │         + বন্ধ-বোতাম 40×40, BG #EFF6FF, radius 100
  *   ├ ঘর      label Frank Ruhl 500 14px/160% + Fill (h 43, padding 12,
- *   │         radius 12, BG #F9F6F3, লেখা Sora 400 12px/160%)
+ *   │         radius 12, BG #EFF6FF, লেখা Sora 400 12px/160%)
  *   └ পাদ     row gap 8 — Cancel (border 1px #000, radius 90) আর
  *             Save Change (gradient, radius 100), দুটোই flex-grow 1
  *

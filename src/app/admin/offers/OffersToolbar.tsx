@@ -13,7 +13,7 @@ import OfferModal from "./OfferModal";
 import type { MoneyFormat, OfferProduct } from "./types";
 
 /**
- * Figma Frame 2147236298: "Search by Item name" (white, 50px, grows) +
+ * Figma Frame 2147236298: "Search by product name" (white, 50px, grows) +
  * "All Statuses ⌄" (white pill) + "Create Offer" (gradient, 50px), gap 24.
  * Same build as the Reviews and Menu toolbars.
  *
@@ -21,7 +21,7 @@ import type { MoneyFormat, OfferProduct } from "./types";
  * Changing search or status drops both page numbers.
  */
 const FOCUS_RING =
-  "focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]";
+  "focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]";
 
 export default function OffersToolbar({
   status,
@@ -85,9 +85,9 @@ export default function OffersToolbar({
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search by Item name"
+          placeholder="Search by product name"
           aria-label="Search offers by item name"
-          className="h-[50px] w-full text-ellipsis rounded-full bg-white pl-10 pr-4 font-sora text-[16px] font-normal leading-none text-black/70 placeholder:text-[14px] placeholder:text-black/70 min-[480px]:pl-11 md:placeholder:text-[16px] focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px]"
+          className="h-[50px] w-full text-ellipsis rounded-full bg-white pl-10 pr-4 font-sora text-[16px] font-normal leading-none text-black/70 placeholder:text-[14px] placeholder:text-black/70 min-[480px]:pl-11 md:placeholder:text-[16px] focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px]"
         />
       </div>
 
@@ -102,11 +102,11 @@ export default function OffersToolbar({
         />
 
         {/* Figma: gradient pill, 50px, padding 16, "+ Create Offer" Sora
-            600 16px. Same class as the Menu page's "Add Item". */}
+            600 16px. Same class as the Menu page's "Add Product". */}
         <button
           type="button"
           onClick={() => setCreating(true)}
-          className={`flex h-10 min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-3 font-sora text-[13px] font-semibold leading-none text-white transition-opacity hover:opacity-90 min-[380px]:gap-2 min-[380px]:px-4 min-[380px]:text-[14px] min-[480px]:h-[50px] min-[480px]:text-[16px] md:flex-none ${FOCUS_RING}`}
+          className={`flex h-10 min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-3 font-sora text-[13px] font-semibold leading-none text-white transition-opacity hover:opacity-90 min-[380px]:gap-2 min-[380px]:px-4 min-[380px]:text-[14px] min-[480px]:h-[50px] min-[480px]:text-[16px] md:flex-none ${FOCUS_RING}`}
         >
           <Plus className="h-4 w-4 shrink-0 min-[380px]:h-5 min-[380px]:w-5" strokeWidth={1.5} aria-hidden="true" />
           Create Offer

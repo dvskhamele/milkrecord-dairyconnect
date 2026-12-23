@@ -61,7 +61,7 @@ function riderDivIcon() {
 function originDivIcon() {
   return L.divIcon({
     className: "",
-    html: `<div style="width:30px;height:30px;border-radius:9999px 9999px 9999px 0;transform:rotate(-45deg);background:#FF9540;border:3px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.35);"></div>`,
+    html: `<div style="width:30px;height:30px;border-radius:9999px 9999px 9999px 0;transform:rotate(-45deg);background:#2563EB;border:3px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.35);"></div>`,
     iconSize: [30, 30],
     iconAnchor: [15, 30],
   });
@@ -241,7 +241,7 @@ export default function LiveDeliveryMap({
             type="button"
             onClick={() => setFitKey((key) => key + 1)}
             aria-label="Re-center map"
-            className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full bg-black text-white transition-opacity hover:opacity-80 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] md:h-[60px] md:w-[60px]"
+            className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full bg-black text-white transition-opacity hover:opacity-80 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] md:h-[60px] md:w-[60px]"
           >
             {/* vuesax/linear/gps */}
             <svg
@@ -277,7 +277,7 @@ export default function LiveDeliveryMap({
                       ? `Chat with ${riderName} — ${unreadCount} unread message${unreadCount === 1 ? "" : "s"}`
                       : `Chat with ${riderName}`
                   }
-                  className="pointer-events-auto relative flex h-12 w-12 items-center justify-center rounded-full bg-[#E5EDFF] text-[#0090FF] transition-opacity hover:opacity-80 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] md:h-[72px] md:w-[72px]"
+                  className="pointer-events-auto relative flex h-12 w-12 items-center justify-center rounded-full bg-[#E5EDFF] text-[#0090FF] transition-opacity hover:opacity-80 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] md:h-[72px] md:w-[72px]"
                 >
                   {unreadCount > 0 && <UnreadBadge count={unreadCount} />}
                   {/* vuesax/linear/message */}
@@ -299,7 +299,7 @@ export default function LiveDeliveryMap({
 
               {/* Figma "Frame 2147229466": cream pill, radius 90, বাঁয়ে
                   48px গোল ছবি, তারপর নাম আর ভূমিকা। */}
-              <div className="flex min-w-0 items-center gap-3 rounded-full bg-[#F9F6F3] py-[6px] pl-[6px] pr-5 md:py-3 md:pl-3 md:pr-[30px]">
+              <div className="flex min-w-0 items-center gap-3 rounded-full bg-blue-50 py-[6px] pl-[6px] pr-5 md:py-3 md:pl-3 md:pr-[30px]">
                 {riderImage ? (
                   <Image
                     src={riderImage}
@@ -314,7 +314,7 @@ export default function LiveDeliveryMap({
                      চেয়ে ভালো, আর মাপটা একই থাকে বলে pill লাফায় না। */
                   <span
                     aria-hidden="true"
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FF9540] font-sora text-[14px] font-semibold text-white md:h-12 md:w-12 md:text-[16px]"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-600 font-sora text-[14px] font-semibold text-white md:h-12 md:w-12 md:text-[16px]"
                   >
                     {riderName.charAt(0).toUpperCase()}
                   </span>

@@ -44,7 +44,7 @@ export type ReservationRow = {
 };
 
 const LOCATION = {
-  name: "CuisineFood Main Branch",
+  name: "DairyConnect Main Branch",
   address: "24/6 Park Street, Dhaka, Bangladesh",
 };
 
@@ -141,7 +141,7 @@ export default function ReservationList({
                 aria-pressed={tab === key}
                 className={`h-10 rounded-full px-4 font-sora text-[13px] font-semibold leading-none transition-colors ${
                   tab === key
-                    ? "bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] text-white"
+                    ? "bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] text-white"
                     : "border border-black/15 text-black hover:border-black"
                 }`}
               >
@@ -153,7 +153,7 @@ export default function ReservationList({
         </div>
 
         {visible.length === 0 ? (
-          <p className="rounded-[20px] bg-[#F9F6F3] px-4 py-12 text-center font-sora text-[14px] text-black/50">
+          <p className="rounded-[20px] bg-blue-50 px-4 py-12 text-center font-sora text-[14px] text-black/50">
             {tab === "upcoming"
               ? "No upcoming reservations. Book a table and it'll show up here."
               : "No past reservations yet."}
@@ -167,7 +167,7 @@ export default function ReservationList({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.5, ease: EASE, delay: index * 0.05 }}
-                className="flex flex-col gap-5 rounded-[20px] bg-[#F9F6F3] p-4 md:p-5 lg:flex-row"
+                className="flex flex-col gap-5 rounded-[20px] bg-blue-50 p-4 md:p-5 lg:flex-row"
               >
                 {/**
                  * ⚠️ Figma-তে ছবির উপরে তীর (◀ ▶) আছে — একাধিক ছবির
@@ -298,7 +298,7 @@ export default function ReservationList({
 
         {/* বাতিলের নীতি — Figma-র লাল আইকনসহ বাক্স। */}
         {tab === "upcoming" && upcoming.length > 0 && (
-          <div className="flex gap-3 rounded-[16px] bg-[#F9F6F3] p-4">
+          <div className="flex gap-3 rounded-[16px] bg-blue-50 p-4">
             <span
               aria-hidden="true"
               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#D72A37] text-white"
@@ -366,7 +366,7 @@ export default function ReservationList({
                 className="h-[70px] w-[70px] md:h-[96px] md:w-[96px]"
                 viewBox="0 0 100 100"
                 fill="none"
-                stroke="#FA7F12"
+                stroke="#1E40AF"
                 strokeWidth="9"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -382,7 +382,7 @@ export default function ReservationList({
               </h2>
               <p className="font-sora text-[14px] leading-[1.6] text-black/70 md:text-[16px]">
                 Your reservation has been cancelled successfully. We hope to
-                welcome you again soon. Thank you for choosing CuisineFood.
+                welcome you again soon. Thank you for choosing DairyConnect.
                 {cancelled.refundNote && (
                   <span className="mt-2 block text-black">
                     {cancelled.refundNote}
@@ -400,7 +400,7 @@ export default function ReservationList({
               </Link>
               <Link
                 href="/reservation"
-                className="flex h-[46px] shrink-0 min-[420px]:flex-1 items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] font-sora text-[16px] font-semibold text-white transition-opacity hover:opacity-90"
+                className="flex h-[46px] shrink-0 min-[420px]:flex-1 items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] font-sora text-[16px] font-semibold text-white transition-opacity hover:opacity-90"
               >
                 Book Another Table
               </Link>
@@ -453,7 +453,7 @@ function DetailRow({
     <div className="flex items-start gap-3 rounded-[12px] bg-white p-3">
       <span
         aria-hidden="true"
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#F9F6F3] text-black/60"
+        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-blue-50 text-black/60"
       >
         {icon}
       </span>
@@ -477,7 +477,7 @@ function MetaRow({
   children: React.ReactNode;
 }) {
   return (
-    <span className="flex flex-col gap-1 rounded-[10px] bg-[#F9F6F3] px-3 py-2">
+    <span className="flex flex-col gap-1 rounded-[10px] bg-blue-50 px-3 py-2">
       <span className="font-sora text-[11px] leading-none text-black/50">
         {label}
       </span>

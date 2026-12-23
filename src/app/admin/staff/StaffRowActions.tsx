@@ -99,7 +99,7 @@ export default function StaffRowActions({
             type="button"
             onClick={() => setMode("edit")}
             aria-label={`Edit ${name}`}
-            className="flex h-10 items-center justify-center rounded-full border border-black px-3 font-sora text-[14px] font-normal leading-none text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+            className="flex h-10 items-center justify-center rounded-full border border-black px-3 font-sora text-[14px] font-normal leading-none text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
           >
             Edit
           </button>
@@ -107,7 +107,7 @@ export default function StaffRowActions({
 
         {/**
          * Figma: 59×40, পাড় নেই, সাদা লেখা,
-         * `linear-gradient(93.36deg, #FF9540 0%, #FF70C6 145.78%)`।
+         * `linear-gradient(93.36deg, #2563EB 0%, #1E40AF 145.78%)`।
          *
          * ⚠️ `bg-gradient-to-r` দিয়ে এটা হয় না, আর পার্থক্যটা চোখে পড়ে।
          * ওই utility মানে ঠিক 90deg আর দ্বিতীয় রঙটা 100%-এ — অর্থাৎ
@@ -119,7 +119,7 @@ export default function StaffRowActions({
           type="button"
           onClick={() => setMode("view")}
           aria-label={`View ${name}`}
-          className="flex h-10 items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-3 font-sora text-[14px] font-normal leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+          className="flex h-10 items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-3 font-sora text-[14px] font-normal leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
         >
           View
         </button>

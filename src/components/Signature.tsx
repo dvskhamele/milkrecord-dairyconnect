@@ -114,7 +114,7 @@ const Signature = () => {
           {/* Rotated label */}
           <div className="absolute rotate-[-80deg] 3xl:top-[7rem] 2xl:top-[8rem] xl:top-[6rem] lg:top-[5rem] md:top-[5rem] sm:top-[5rem] sm:hidden md:block lg:block xl:block 2xl:block 3xl:block">
             <div
-              className="bg-[#FF4C15] text-white text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-2 shadow-md
+              className="bg-blue-600 text-white text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-2 shadow-md
               3xl:-ml-66 2xl:-ml-60 xl:-ml-56 lg:-ml-60 md:-ml-60 sm:-ml-72"
               aria-hidden="true"
             >
@@ -179,7 +179,7 @@ const Signature = () => {
                     {item.available && (
                       <span
                         className="absolute top-2 right-2 bg-[#FFCA46] text-xs px-2 py-1 text-[#F6F6F6] font-medium flex items-center"
-                        aria-label="Food Available"
+                        aria-label="Available"
                       >
                         <Image
                           src="/svg.svg"
@@ -189,7 +189,7 @@ const Signature = () => {
                           alt="Available Icon"
                           aria-hidden="true"
                         />
-                        Food Available
+                        Available
                       </span>
                     )}
                   </div>
@@ -263,7 +263,7 @@ const Signature = () => {
                         className={`mt-2 py-1 px-3 md:py-2 ml-2 md:px-4 w-auto whitespace-nowrap border-none rounded-sm flex items-center justify-center
                    ${
                      isKitchenOpen
-                       ? "bg-[#FF4C15] hover:bg-orange-600 text-white text-sm md:text-base cursor-pointer"
+                       ? "bg-blue-600 hover:bg-blue-800 text-white text-sm md:text-base cursor-pointer"
                        : "bg-gray-400 text-gray-200 text-base md:text-lg cursor-not-allowed font-semibold"
                    }`}
                         aria-label={`Order ${item.title}`}
@@ -292,7 +292,7 @@ const Signature = () => {
                 <button
                   onClick={() => scroll("left")}
                   aria-label="Scroll Left"
-                  className="bg-white text-teal-900 p-2 shadow-md cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-[#FF4C15]"
+                  className="bg-white text-teal-900 p-2 shadow-md cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-blue-600"
                   type="button"
                 >
                   <FaChevronLeft />
@@ -300,7 +300,7 @@ const Signature = () => {
                 <button
                   onClick={() => scroll("right")}
                   aria-label="Scroll Right"
-                  className="bg-white text-teal-900 p-2 shadow-md cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-[#FF4C15]"
+                  className="bg-white text-teal-900 p-2 shadow-md cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-blue-600"
                   type="button"
                 >
                   <FaChevronRight />

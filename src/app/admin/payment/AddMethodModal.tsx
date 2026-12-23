@@ -90,7 +90,7 @@ export default function AddMethodModal({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex h-10 shrink-0 items-center gap-2 rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-4 font-sora text-[13px] font-semibold leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] min-[480px]:h-11 min-[480px]:text-[14px]"
+        className="flex h-10 shrink-0 items-center gap-2 rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-4 font-sora text-[13px] font-semibold leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] min-[480px]:h-11 min-[480px]:text-[14px]"
       >
         Add Method
         <svg
@@ -127,7 +127,7 @@ export default function AddMethodModal({
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F9F6F3] text-black transition-colors hover:bg-black/10 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-black transition-colors hover:bg-black/10 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
               >
                 <svg
                   className="h-6 w-6"
@@ -164,7 +164,7 @@ export default function AddMethodModal({
                 placeholder={kind === "PAYMENT" ? "Banking" : "Our Own Delivery"}
                 /* ১৬px — iOS Safari তার কম font-size-এর ঘরে ট্যাপ করলে
                    পুরো পাতা zoom করে দেয়। */
-                className="h-[43px] w-full rounded-[12px] bg-[#F9F6F3] px-3 font-sora text-[16px] leading-none text-black placeholder:text-[12px] placeholder:text-black/70 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px]"
+                className="h-[43px] w-full rounded-[12px] bg-blue-50 px-3 font-sora text-[16px] leading-none text-black placeholder:text-[12px] placeholder:text-black/70 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px]"
               />
             </div>
           </div>
@@ -173,7 +173,7 @@ export default function AddMethodModal({
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="flex h-[46px] shrink-0 min-[420px]:flex-1 items-center justify-center rounded-full border border-black px-5 font-sora text-[15px] font-semibold leading-none text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] md:text-[16px]"
+              className="flex h-[46px] shrink-0 min-[420px]:flex-1 items-center justify-center rounded-full border border-black px-5 font-sora text-[15px] font-semibold leading-none text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] md:text-[16px]"
             >
               Cancel
             </button>
@@ -183,7 +183,7 @@ export default function AddMethodModal({
               /* ফাঁকা নামে নিষ্ক্রিয় — server-ও সেটা নেবে না, তাই এখানে
                  আটকানো মানে একটা অকারণ round trip আর একটা error কম। */
               disabled={saving || name.trim().length === 0}
-              className="flex h-[46px] shrink-0 min-[420px]:flex-1 items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-5 font-sora text-[15px] font-semibold leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] disabled:opacity-50 md:text-[16px]"
+              className="flex h-[46px] shrink-0 min-[420px]:flex-1 items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-5 font-sora text-[15px] font-semibold leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] disabled:opacity-50 md:text-[16px]"
             >
               {saving ? "Saving…" : "Save Change"}
             </button>

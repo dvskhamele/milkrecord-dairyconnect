@@ -460,7 +460,7 @@ export default function ReservationBooking({
                     /* ⚠️ উচ্চতাটা নিচের আসল টাইলের সাথে হুবহু মিলতে
                        হবে — নাহলে ছবি লোড হওয়ার মুহূর্তে পুরো গ্রিডটা
                        এক ঝটকায় লাফায়। */
-                    className="h-[88px] animate-pulse rounded-[14px] bg-[#F9F6F3] md:h-[116px]"
+                    className="h-[88px] animate-pulse rounded-[14px] bg-blue-50 md:h-[116px]"
                   />
                 ))
               : tables.map((table, index) => {
@@ -516,10 +516,10 @@ export default function ReservationBooking({
                        */
                       className={`flex h-[88px] w-full items-center justify-center rounded-[14px] font-frank-ruhl text-[22px] font-semibold transition-colors md:h-[116px] md:text-[26px] ${
                         booked
-                          ? "cursor-not-allowed bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] text-white opacity-90"
+                          ? "cursor-not-allowed bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] text-white opacity-90"
                           : selected
                             ? "bg-black text-white"
-                            : "bg-[#F9F6F3] text-black hover:bg-black/[0.06]"
+                            : "bg-blue-50 text-black hover:bg-black/[0.06]"
                       }`}
                     >
                       {table.label}
@@ -580,10 +580,10 @@ export default function ReservationBooking({
             * দৃশ্যমান ফলই থাকত না।
             */}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Indicator className="bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)]">
+            <Indicator className="bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)]">
               Booked Table Indicator
             </Indicator>
-            <Indicator className="bg-[#F9F6F3] ring-1 ring-inset ring-black/10">
+            <Indicator className="bg-blue-50 ring-1 ring-inset ring-black/10">
               Free Table Indicator
             </Indicator>
             <Indicator className="bg-black">Your Selection</Indicator>
@@ -604,7 +604,7 @@ export default function ReservationBooking({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.6, ease: EASE }}
-          className="mx-auto flex w-full max-w-[600px] flex-col gap-5 rounded-[20px] bg-[#F9F6F3] p-5 md:p-8"
+          className="mx-auto flex w-full max-w-[600px] flex-col gap-5 rounded-[20px] bg-blue-50 p-5 md:p-8"
         >
           <div className="flex flex-col gap-1">
             <h2 className="font-frank-ruhl text-[22px] font-semibold leading-none text-black md:text-[26px]">
@@ -653,11 +653,11 @@ export default function ReservationBooking({
                 * মিলত না। padding ভেতরে নিলে মোড়কটা ঠিক ঘরের কিনারা
                 * থেকেই শুরু হয়, তাই `left-0` মানেই সারিবদ্ধ।
                 */}
-              <div className="flex h-[46px] items-stretch rounded-[12px] border border-black/10 bg-white focus-within:[outline:2px_solid_#FF9540] focus-within:[outline-offset:-2px]">
+              <div className="flex h-[46px] items-stretch rounded-[12px] border border-black/10 bg-white focus-within:[outline:2px_solid_#2563EB] focus-within:[outline-offset:-2px]">
                 <div className="flex shrink-0 items-stretch [&_button]:border-r-0 [&_button]:pl-3 [&_button]:pr-0 [&_button]:text-[13px]">
                   <CountryCodeSelect value={country} onChange={setCountry} />
                 </div>
-                <span className="my-auto ml-3 h-7 w-px shrink-0 bg-[#D9D9D9]" aria-hidden="true" />
+                <span className="my-auto ml-3 h-7 w-px shrink-0 bg-slate-200" aria-hidden="true" />
                 <input
                   id="res-phone"
                   type="tel"
@@ -830,7 +830,7 @@ export default function ReservationBooking({
             type="button"
             onClick={submit}
             disabled={submitting || !canSubmit}
-            className="flex h-[50px] w-full items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] font-sora text-[15px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] md:text-[16px]"
+            className="flex h-[50px] w-full items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] font-sora text-[15px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] md:text-[16px]"
           >
             {submitting
               ? needsDeposit
@@ -928,7 +928,7 @@ function SuccessModal({
             className="h-[70px] w-[70px] md:h-[96px] md:w-[96px]"
             viewBox="0 0 100 100"
             fill="none"
-            stroke="#FA7F12"
+            stroke="#1E40AF"
             strokeWidth="9"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -972,7 +972,7 @@ function SuccessModal({
           </Link>
           <Link
             href={reservationId ? `/my-reservations?ref=${reservationId}` : "/my-reservations"}
-            className="flex h-[46px] shrink-0 min-[420px]:flex-1 items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] font-sora text-[16px] font-semibold text-white transition-opacity hover:opacity-90"
+            className="flex h-[46px] shrink-0 min-[420px]:flex-1 items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] font-sora text-[16px] font-semibold text-white transition-opacity hover:opacity-90"
           >
             Reservation Details
           </Link>
@@ -984,7 +984,7 @@ function SuccessModal({
 
 /** ফর্মের ঘরগুলোর অভিন্ন চেহারা — cream নয়, সাদা, কারণ কার্ডটাই cream। */
 const INPUT =
-  "h-[46px] w-full rounded-[12px] border border-black/10 bg-white px-3.5 font-sora text-[14px] leading-none text-black placeholder:text-black/35 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px]";
+  "h-[46px] w-full rounded-[12px] border border-black/10 bg-white px-3.5 font-sora text-[14px] leading-none text-black placeholder:text-black/35 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px]";
 
 function Field({
   label,

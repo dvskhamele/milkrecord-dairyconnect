@@ -10,15 +10,15 @@ import { ArrowUp, Calendar } from "lucide-react";
  *                "+4% week" pill, Sora 12 hint (black 70%)
  *   quick card   the same card without the value (110px)
  *   big card     white, radius 30, padding 30 — "Recent Deliveries"
- *   list row     cream #F9F6F3, radius 16, padding 16
+ *   list row     cream #EFF6FF, radius 16, padding 16
  *   status chip  Sora 14, padding 11/12, fully round — green "Delivered"
  *
  * Server components (no state), shared by every page under
  * /admin/my-deliveries so they look like one app.
  */
 
-export const GRADIENT_TEXT = "bg-gradient-to-r from-[#FF7100] to-[#FF1CA4] bg-clip-text text-transparent";
-export const GRADIENT_BG = "bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)]";
+export const GRADIENT_TEXT = "bg-blue-600 hover:bg-blue-800 bg-clip-text text-transparent";
+export const GRADIENT_BG = "bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)]";
 
 /** "Welcome Back, Ridoy Ahmed!" or a page title, with the date and actions. */
 export function RiderPageHeader({
@@ -65,7 +65,7 @@ export function IconCircle({ children, tone = "cream" }: { children: ReactNode; 
   return (
     <span
       className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-black ${
-        tone === "cream" ? "bg-[#F9F6F3]" : "bg-white"
+        tone === "cream" ? "bg-blue-50" : "bg-white"
       }`}
     >
       {children}
@@ -95,7 +95,7 @@ export function RiderStatCard({
   const up = (delta ?? 0) >= 0;
   return (
     <div
-      className={`flex min-h-[142px] min-w-0 flex-col gap-5 rounded-[16px] p-4 ${tone === "white" ? "bg-white" : "bg-[#F9F6F3]"}`}
+      className={`flex min-h-[142px] min-w-0 flex-col gap-5 rounded-[16px] p-4 ${tone === "white" ? "bg-white" : "bg-blue-50"}`}
     >
       {/* 18px, not Figma's 20: in the real font "Avg. Delivery Time" at 20px
           is wider than Figma's text box and got cut to "Avg. Delivery Ti…". */}
@@ -132,7 +132,7 @@ export function RiderQuickCard({ href, label, hint, icon }: { href: string; labe
   return (
     <Link
       href={href}
-      className="flex min-h-[110px] min-w-0 flex-col gap-5 rounded-[16px] bg-white p-4 transition-shadow hover:shadow-[0_6px_24px_rgba(0,0,0,0.06)] focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+      className="flex min-h-[110px] min-w-0 flex-col gap-5 rounded-[16px] bg-white p-4 transition-shadow hover:shadow-[0_6px_24px_rgba(0,0,0,0.06)] focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
     >
       <span className="flex items-center justify-between gap-3">
         <span className="min-w-0 truncate font-frank-ruhl text-[18px] font-medium leading-none text-black xl:text-[20px]">
@@ -171,16 +171,16 @@ export function RiderSection({
 const CHIP: Record<string, string> = {
   DELIVERED: "bg-[#F1FEF3] text-[#0ECF00]",
   CANCELLED: "bg-[#FFE9EC] text-[#FF3F5C]",
-  OUT_FOR_DELIVERY: "bg-[#FFEDE0] text-[#FF7100]",
-  READY: "bg-[#FFF2DA] text-[#C77C00]",
-  PREPARING: "bg-[#FFF2DA] text-[#C77C00]",
+  OUT_FOR_DELIVERY: "bg-[#FFEDE0] text-blue-600",
+  READY: "bg-blue-100 text-[#C77C00]",
+  PREPARING: "bg-blue-100 text-[#C77C00]",
   PLACED: "bg-[#E5EDFF] text-[#0090FF]",
-  COD: "bg-[#FFF2DA] text-[#C77C00]",
+  COD: "bg-blue-100 text-[#C77C00]",
   ONLINE: "bg-[#E5EDFF] text-[#0090FF]",
   // Cash Collected: has this order's cash been handed in? (lib/cash-ledger.ts)
   HANDED_IN: "bg-[#F1FEF3] text-[#0ECF00]",
-  PARTIAL: "bg-[#FFF2DA] text-[#C77C00]",
-  AWAITING: "bg-[#FFEDE0] text-[#FF7100]",
+  PARTIAL: "bg-blue-100 text-[#C77C00]",
+  AWAITING: "bg-[#FFEDE0] text-blue-600",
   DUE: "bg-[#FFE9EC] text-[#FF3F5C]",
 };
 
@@ -217,7 +217,7 @@ export function StatusChip({
     <span
       className={`inline-flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3 font-sora text-[12px] leading-none min-[480px]:text-[14px] ${
         fixedWidth ? "w-[150px] min-[480px]:w-[190px]" : ""
-      } ${CHIP[status] ?? "bg-[#F9F6F3] text-black"}`}
+      } ${CHIP[status] ?? "bg-blue-50 text-black"}`}
     >
       {label ?? CHIP_LABEL[status] ?? status}
     </span>
@@ -226,7 +226,7 @@ export function StatusChip({
 
 export function EmptyNote({ children }: { children: ReactNode }) {
   return (
-    <p className="rounded-[16px] bg-[#F9F6F3] p-4 font-sora text-[14px] leading-[1.7] text-black/70">{children}</p>
+    <p className="rounded-[16px] bg-blue-50 p-4 font-sora text-[14px] leading-[1.7] text-black/70">{children}</p>
   );
 }
 
@@ -264,11 +264,11 @@ export function RiderListRow({
     </>
   );
   const className =
-    "flex flex-col gap-3 rounded-[16px] bg-[#F9F6F3] p-4 min-[560px]:min-h-20 min-[560px]:flex-row min-[560px]:items-center min-[560px]:justify-between";
+    "flex flex-col gap-3 rounded-[16px] bg-blue-50 p-4 min-[560px]:min-h-20 min-[560px]:flex-row min-[560px]:items-center min-[560px]:justify-between";
   return href ? (
     <Link
       href={href}
-      className={`${className} transition-colors hover:bg-black/[0.04] focus:outline-none focus-visible:[outline:2px_solid_#FF9540]`}
+      className={`${className} transition-colors hover:bg-black/[0.04] focus:outline-none focus-visible:[outline:2px_solid_#2563EB]`}
     >
       {body}
     </Link>
@@ -282,7 +282,7 @@ export function Stars({ value, className = "" }: { value: number; className?: st
   return (
     <span className={`inline-flex items-center gap-0.5 ${className}`} role="img" aria-label={`Rated ${value} out of 5`}>
       {[1, 2, 3, 4, 5].map((star) => (
-        <svg key={star} viewBox="0 0 24 24" className="h-3.5 w-3.5" fill={star <= value ? "#FF9540" : "none"} stroke="#FF9540" strokeWidth={1.8} aria-hidden="true">
+        <svg key={star} viewBox="0 0 24 24" className="h-3.5 w-3.5" fill={star <= value ? "#2563EB" : "none"} stroke="#2563EB" strokeWidth={1.8} aria-hidden="true">
           <path d="M12 2.5l2.9 5.88 6.49.95-4.7 4.58 1.11 6.46L12 17.33l-5.8 3.05 1.1-6.46-4.69-4.58 6.49-.95L12 2.5Z" />
         </svg>
       ))}
@@ -303,7 +303,7 @@ export function RiderOverviewCard({
   icon: ReactNode;
 }) {
   return (
-    <div className="flex min-h-[120px] min-w-0 flex-col gap-5 rounded-[16px] bg-[#F9F6F3] p-4 md:min-h-[142px]">
+    <div className="flex min-h-[120px] min-w-0 flex-col gap-5 rounded-[16px] bg-blue-50 p-4 md:min-h-[142px]">
       <div className="flex items-center justify-between gap-2">
         <span className="min-w-0 truncate font-frank-ruhl text-[18px] font-medium leading-none text-black">{label}</span>
         <IconCircle tone="white">{icon}</IconCircle>
@@ -318,7 +318,7 @@ export function RiderOverviewCard({
 
 const PAYOUT_CHIP: Record<string, { label: string; className: string }> = {
   PAID: { label: "Paid", className: "bg-[#F1FEF3] text-[#0ECF00]" },
-  PENDING: { label: "Pending", className: "bg-[#FFEDE0] text-[#FF7100]" },
+  PENDING: { label: "Pending", className: "bg-[#FFEDE0] text-blue-600" },
   REJECTED: { label: "Rejected", className: "bg-[#FFE9EC] text-[#FF3F5C]" },
   // Cash hand-ins (CashRemittance) share the same pill.
   CONFIRMED: { label: "Confirmed", className: "bg-[#F1FEF3] text-[#0ECF00]" },

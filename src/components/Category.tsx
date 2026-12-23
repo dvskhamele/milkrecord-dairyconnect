@@ -320,7 +320,7 @@ const Category = () => {
                 onClick={() => setActiveTab(tab.name)}
                 className={`flex items-center gap-2 px-6 py-2 border font-medium text-sm transition-all ${
                   activeTab === tab.name
-                    ? "bg-[#FF4C15] border-[#FF4C15] text-white"
+                    ? "bg-blue-600 border-blue-600 text-white"
                     : "bg-gray-100 border-gray-300 text-gray-500"
                 }`}
                 whileHover={{ scale: 1.05 }}
@@ -474,7 +474,7 @@ const FoodCard = ({ item, addToCart, cartItems, index }: FoodCardProps) => {
           <div className="relative inline-block group">
             {isKitchenOpen() ? (
               <button
-                className="bg-[#2C6252] text-white p-2 focus:outline-none focus:ring-2 focus:ring-[#2C6252] focus:ring-opacity-50"
+                className="bg-[#2C6252] text-white p-2 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-opacity-50"
                 onClick={handleClick}
                 aria-label={`Add ${item.title} to cart`}
               >

@@ -168,10 +168,10 @@ function MethodForm({
                     type="button"
                     aria-pressed={provider === name}
                     onClick={() => setProvider(name)}
-                    className={`h-[43px] rounded-[12px] font-sora text-[13px] transition-colors focus:outline-none focus-visible:[outline:2px_solid_#FF9540] ${
+                    className={`h-[43px] rounded-[12px] font-sora text-[13px] transition-colors focus:outline-none focus-visible:[outline:2px_solid_#2563EB] ${
                       provider === name
-                        ? "bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] font-semibold text-white"
-                        : "bg-[#F9F6F3] text-black/70 hover:bg-black/[0.05]"
+                        ? "bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] font-semibold text-white"
+                        : "bg-blue-50 text-black/70 hover:bg-black/[0.05]"
                     }`}
                   >
                     {name}
@@ -198,7 +198,7 @@ function MethodForm({
           </>
         )}
 
-        <p className="flex items-start gap-2 rounded-[12px] bg-[#F9F6F3] p-3 font-sora text-[12px] leading-[1.6] text-black/70">
+        <p className="flex items-start gap-2 rounded-[12px] bg-blue-50 p-3 font-sora text-[12px] leading-[1.6] text-black/70">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0ECF00]" strokeWidth={1.8} aria-hidden="true" />
           Only the restaurant owner sees the full number, to send your money. On screen it shows as •••• and the last four
           digits.

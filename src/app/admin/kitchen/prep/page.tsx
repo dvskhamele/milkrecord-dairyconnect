@@ -86,7 +86,7 @@ export default async function KitchenPrepListPage({
       <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
         <h1 className="min-w-0 font-sora text-[22px] font-semibold leading-tight tracking-normal text-black/70 md:leading-none lg:text-[26px] xl:text-[30px]">
           Welcome Back,{" "}
-          <span className="bg-gradient-to-r from-[#FF7100] to-[#FF1CA4] bg-clip-text text-transparent">
+          <span className="bg-blue-600 hover:bg-blue-800 bg-clip-text text-transparent">
             {session.user.name ?? "there"}!
           </span>
         </h1>
@@ -105,7 +105,7 @@ export default async function KitchenPrepListPage({
           <ExportReportButton
             endpoint="/api/admin/kitchen/prep-tasks/export"
             forwardParams={["q", "status"]}
-            fallbackFilename="cuisine-prep-list.csv"
+            fallbackFilename="dairyconnect-prep-list.csv"
           />
         </div>
       </div>
@@ -127,7 +127,7 @@ export default async function KitchenPrepListPage({
       {rows.length > 0 && (
         <div className="flex flex-col items-start justify-between gap-3 md:flex-row md:items-center">
           <span className="flex items-center gap-1.5 font-sora text-[12px] leading-[15px] text-black/70">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF9540]" aria-hidden="true" />
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
             Showing{" "}
             <strong className="font-semibold text-black">
               {firstOnPage}–{lastOnPage}

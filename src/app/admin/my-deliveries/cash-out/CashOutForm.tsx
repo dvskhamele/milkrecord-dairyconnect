@@ -12,7 +12,7 @@ import CashOutSuccessModal from "./CashOutSuccessModal";
 type BankState = { setUp: boolean; summary: string; bankName: string; accountName: string };
 type WalletState = { setUp: boolean; summary: string; provider: string };
 
-const GRADIENT = "bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)]";
+const GRADIENT = "bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)]";
 const CARD = "flex flex-col gap-5 rounded-[20px] bg-white p-4 min-[480px]:p-5";
 const CARD_TITLE = "font-frank-ruhl text-[16px] font-medium leading-[1.4] text-black";
 const CARD_HINT = "font-sora text-[12px] leading-[1.4] text-black/70";
@@ -209,8 +209,8 @@ export default function CashOutForm({
                   setMode(value);
                   setError("");
                 }}
-                className={`h-[46px] whitespace-nowrap rounded-full px-2 font-sora text-[12px] leading-none transition-colors focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] min-[480px]:text-[14px] ${
-                  on ? `${GRADIENT} font-semibold text-white` : "bg-[#F9F6F3] text-black/70 hover:bg-black/[0.05]"
+                className={`h-[46px] whitespace-nowrap rounded-full px-2 font-sora text-[12px] leading-none transition-colors focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] min-[480px]:text-[14px] ${
+                  on ? `${GRADIENT} font-semibold text-white` : "bg-blue-50 text-black/70 hover:bg-black/[0.05]"
                 }`}
               >
                 {value === "FULL" ? "Full Balance" : "Custom Amount"}
@@ -239,7 +239,7 @@ export default function CashOutForm({
             }}
             placeholder={(0).toFixed(minorUnits)}
             aria-describedby="cash-out-max"
-            className="h-[46px] w-full rounded-[12px] border-0 bg-[#F9F6F3] px-3 font-sora text-[14px] text-black placeholder:text-black/50 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px] read-only:text-black/70"
+            className="h-[46px] w-full rounded-[12px] border-0 bg-blue-50 px-3 font-sora text-[14px] text-black placeholder:text-black/50 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px] read-only:text-black/70"
           />
           <span id="cash-out-max" className="font-sora text-[12px] leading-none text-black/70">
             Maximum {money(available)}
@@ -306,7 +306,7 @@ export default function CashOutForm({
           type="button"
           onClick={confirm}
           disabled={Boolean(problem) || submitting}
-          className={`flex h-[46px] w-full items-center justify-center gap-2 rounded-full px-5 font-sora text-[14px] font-semibold text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50 min-[480px]:text-[16px] ${GRADIENT}`}
+          className={`flex h-[46px] w-full items-center justify-center gap-2 rounded-full px-5 font-sora text-[14px] font-semibold text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50 min-[480px]:text-[16px] ${GRADIENT}`}
         >
           {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
           Confirm Cash Out
@@ -352,7 +352,7 @@ function MethodRow({
   return (
     <div
       className={`flex items-center gap-2 rounded-[12px] p-2.5 min-[480px]:gap-3 transition-colors min-[480px]:p-3 ${
-        selected ? "bg-[#FFF3EA] ring-1 ring-[#FF9540]/40" : "bg-[#F9F6F3]"
+        selected ? "bg-[#FFF3EA] ring-1 ring-blue-600/40" : "bg-blue-50"
       }`}
     >
       <button
@@ -360,9 +360,9 @@ function MethodRow({
         role="radio"
         aria-checked={selected}
         onClick={setUp ? onSelect : onEdit}
-        className="flex min-w-0 flex-1 items-center gap-2 text-left min-[480px]:gap-3 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+        className="flex min-w-0 flex-1 items-center gap-2 text-left min-[480px]:gap-3 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
       >
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[linear-gradient(135deg,#FFE4CC_0%,#FFD6EE_100%)] text-[#FF7100] min-[480px]:h-[52px] min-[480px]:w-[52px]">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[linear-gradient(135deg,#FFE4CC_0%,#FFD6EE_100%)] text-blue-600 min-[480px]:h-[52px] min-[480px]:w-[52px]">
           {icon}
         </span>
         <span className="flex min-w-0 flex-col gap-1.5">
@@ -378,7 +378,7 @@ function MethodRow({
           type="button"
           onClick={onEdit}
           aria-label={setUp ? `Edit ${METHOD_LABEL[kind]}` : `Set up ${METHOD_LABEL[kind]}`}
-          className={`flex h-8 items-center justify-center rounded-full font-sora text-[12px] leading-none transition-colors focus:outline-none focus-visible:[outline:2px_solid_#FF9540] ${
+          className={`flex h-8 items-center justify-center rounded-full font-sora text-[12px] leading-none transition-colors focus:outline-none focus-visible:[outline:2px_solid_#2563EB] ${
             setUp
               ? "w-8 bg-white text-black/70 hover:text-black min-[480px]:w-auto min-[480px]:bg-transparent min-[480px]:px-3 min-[480px]:underline-offset-2 min-[480px]:hover:underline"
               : "whitespace-nowrap border border-black px-3 text-black hover:bg-black hover:text-white"

@@ -3,9 +3,8 @@
 import { useEffect, useState } from "react";
 // ⚠️ `Clock` নয়, `AlarmClock` — প্রজেক্টে `Clock` কোথাও ব্যবহার হয়নি,
 // তাই এই lucide সংস্করণে আছে কি না যাচাই করা নেই। `AlarmClock`,
-// `MapPin`, `ChefHat` — তিনটেই আগে থেকে ব্যবহৃত, তাই প্রমাণিত।
-import { AlarmClock, MapPin, ChefHat } from "lucide-react";
-import { RESTAURANT_ADDRESS } from "@/lib/landing-content";
+// `Milk`, `Store` — তিনটেই আগে থেকে ব্যবহৃত, তাই প্রমাণিত।
+import { AlarmClock, Milk, Store } from "lucide-react";
 
 const DEFAULT_TIMEZONE = "Asia/Dhaka";
 const DEFAULT_OPEN_HOUR = 10;
@@ -45,7 +44,7 @@ function formatHour(hour: number) {
  * সেকেন্ডে একবার state বদলানো মানে অকারণে মিনিটে ৬০টা render।
  */
 export default function SiteTopBar({
-  address = RESTAURANT_ADDRESS,
+  address = "Fresh Dairy, Delivered to Your Doorstep.",
 }: {
   address?: string;
 }) {
@@ -93,7 +92,7 @@ export default function SiteTopBar({
   }, [timezone, openHour, closeHour]);
 
   return (
-    <div className="w-full bg-black">
+    <div className="w-full bg-blue-900">
       {/**
        * ⚠️ ছোট পর্দায় `justify-start` + আড়াআড়ি scroll, ভাঁজ নয়।
        * তিনটে তথ্য ভাঁজ হয়ে তিন সারিতে নামলে কালো পটিটা প্রায় ১০০px
@@ -118,28 +117,28 @@ export default function SiteTopBar({
             <span
               className={`h-2 w-2 shrink-0 rounded-full md:hidden ${isOpen ? "bg-[#0ECF00]" : "bg-[#FF3F5C]"}`}
               role="img"
-              aria-label={isOpen ? "Kitchen available" : "Kitchen closed"}
+              aria-label={isOpen ? "Store available" : "Store closed"}
             />
           )}
         </span>
 
-        <span className="hidden shrink-0 items-center gap-2 whitespace-nowrap font-sora text-[12px] font-medium leading-[1.7] text-white md:flex md:text-[14px]">
-          <MapPin className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+        <span className="hidden shrink-0 items-center gap-2 whitespace-nowrap font-sora text-[12px] font-medium leading-[1.7] text-white lg:flex lg:text-[14px]">
+          <Milk className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
           {address}
         </span>
 
         <span className="hidden shrink-0 items-center gap-2 whitespace-nowrap font-sora text-[12px] font-medium leading-[1.7] text-white md:flex md:text-[14px]">
-          <ChefHat className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+          <Store className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
           {/**
            * ⚠️ `isOpen === null` মানে এখনো মাপা হয়নি (প্রথম render)।
-           * তখন "Kitchen Available" লিখলে সেটা একটা আন্দাজ, আর
+           * তখন "Store Available" লিখলে সেটা একটা আন্দাজ, আর
            * বন্ধ থাকলে এক পলকের জন্য ভুল তথ্য দেখাত। তাই নিরপেক্ষ লেখা।
            */}
           {isOpen === null
-            ? "Kitchen Hours"
+            ? "Store Hours"
             : isOpen
-              ? "Kitchen Available"
-              : "Kitchen Closed"}
+              ? "Store Available"
+              : "Store Closed"}
         </span>
       </div>
     </div>

@@ -25,14 +25,14 @@ const CHIP: Record<DocumentState, { label: string; className: string; opensUploa
   MISSING: { label: "Upload", className: `${GRADIENT_BG} text-white hover:opacity-90`, opensUpload: true },
   PENDING: { label: "In Review", className: "bg-[#E5EDFF] text-[#0090FF]", opensUpload: false },
   VERIFIED: { label: "Verified", className: "bg-[#E8FFEC] text-[#0ECF00]", opensUpload: false },
-  RENEW_SOON: { label: "Renew Soon", className: "bg-[#FFF2DA] text-[#FF9E00] hover:bg-[#FFE8BF]", opensUpload: true },
+  RENEW_SOON: { label: "Renew Soon", className: "bg-blue-100 text-[#FF9E00] hover:bg-[#FFE8BF]", opensUpload: true },
   EXPIRED: { label: "Renew", className: "bg-[#FFE9EC] text-[#FF3F5C] hover:bg-[#FFD9DF]", opensUpload: true },
   REJECTED: { label: "Re-upload", className: "bg-[#FFE9EC] text-[#FF3F5C] hover:bg-[#FFD9DF]", opensUpload: true },
 };
 
 const PILL = "inline-flex h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3 font-sora text-[13px] leading-none min-[480px]:text-[14px]";
 const LINK_BUTTON =
-  "inline-flex items-center gap-1 whitespace-nowrap font-sora text-[12px] text-black/70 underline-offset-2 hover:text-black hover:underline focus:outline-none focus-visible:[outline:2px_solid_#FF9540]";
+  "inline-flex items-center gap-1 whitespace-nowrap font-sora text-[12px] text-black/70 underline-offset-2 hover:text-black hover:underline focus:outline-none focus-visible:[outline:2px_solid_#2563EB]";
 
 export default function RiderDocuments({ initial, today }: { initial: RiderDocumentView[]; today: string }) {
   const router = useRouter();
@@ -64,7 +64,7 @@ export default function RiderDocuments({ initial, today }: { initial: RiderDocum
           return (
             <li
               key={doc.type}
-              className="flex flex-col gap-3 rounded-[16px] bg-[#F9F6F3] p-4 min-[560px]:min-h-20 min-[560px]:flex-row min-[560px]:items-center min-[560px]:justify-between"
+              className="flex flex-col gap-3 rounded-[16px] bg-blue-50 p-4 min-[560px]:min-h-20 min-[560px]:flex-row min-[560px]:items-center min-[560px]:justify-between"
             >
               <span className="flex min-w-0 items-center gap-3">
                 <span className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white min-[400px]:flex">
@@ -97,7 +97,7 @@ export default function RiderDocuments({ initial, today }: { initial: RiderDocum
                   <button
                     type="button"
                     onClick={() => setEditing(doc.type)}
-                    className={`${PILL} transition-colors focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] ${chip.className}`}
+                    className={`${PILL} transition-colors focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] ${chip.className}`}
                   >
                     {chip.label}
                   </button>

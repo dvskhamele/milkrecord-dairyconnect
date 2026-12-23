@@ -30,7 +30,7 @@ export default function LiveClock({ className = "" }: { className?: string }) {
 
   return (
     <span
-      className={`h-[50px] shrink-0 items-center gap-2 rounded-full bg-[#F9F6F3] px-4 font-sora text-[16px] leading-none text-black ${className}`}
+      className={`h-[50px] shrink-0 items-center gap-2 rounded-full bg-blue-50 px-4 font-sora text-[16px] leading-none text-black ${className}`}
     >
       <Clock3 className="h-5 w-5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
       <time suppressHydrationWarning className="min-w-[62px] tabular-nums">

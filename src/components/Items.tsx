@@ -214,7 +214,7 @@ const Items = () => {
   return (
     <Container>
       <section
-        aria-label="Food Categories Navigation and Menu Items"
+        aria-label="Product Categories Navigation and Dairy Products"
         className="3xl:mt-32 2xl:mt-28 xl:mt-20 lg:mt-6 md:mt-6 sm:mt-4 3xl:ml-[4rem] 3xl:mr-12 2xl:ml-4 2xl:mr-10 xl:ml-14 xl:mr-12 lg:-ml-3 lg:mr-16 md:-ml-12 md:mr-4 sm:-ml-[7rem] sm:mr-0 overflow-hidden"
       >
         {/* Category Navigation */}
@@ -324,7 +324,7 @@ const Items = () => {
           </div>
         </nav>
 
-        {/* Main Content — Menu Items (Today's Special hero dropped; it had
+        {/* Main Content — Dairy Products (Today's Special hero dropped; it had
             no DB backing and was decorative-only, see file header note) */}
         <div className="bg-white py-12 px-4 3xl:px-0 2xl:px-14 xl:px-14 lg:px-14 md:px-14 sm:px-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mt-10">
           {displayedItems.map((item) => (
@@ -366,7 +366,7 @@ const Items = () => {
                       disabled={!isKitchenOpen}
                       className={`text-white text-xs sm:text-sm font-bold px-3 py-2 whitespace-nowrap rounded-sm w-full ${
                         isKitchenOpen
-                          ? "bg-[#FF4C15] cursor-pointer hover:bg-orange-600"
+                          ? "bg-blue-600 cursor-pointer hover:bg-blue-800"
                           : "bg-gray-400 cursor-not-allowed text-gray-200 text-sm sm:text-base"
                       }`}
                       whileTap={isKitchenOpen ? { scale: 0.95 } : {}}
@@ -400,8 +400,8 @@ const Items = () => {
                 className="bg-white text-[#2C6252] p-3 rounded-full shadow-lg"
                 aria-label={
                   showAllItemsSm
-                    ? "Show less menu items"
-                    : "Show more menu items"
+                    ? "Show less products"
+                    : "Show more products"
                 }
                 type="button"
               >

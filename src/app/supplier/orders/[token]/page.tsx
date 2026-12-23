@@ -91,10 +91,10 @@ export default async function SupplierOrderPage({
   const ref = purchaseOrderRef(po.id);
 
   return (
-    <main className="min-h-screen bg-[#F9F6F3] px-4 py-10 font-sora text-black md:py-16">
+    <main className="min-h-screen bg-blue-50 px-4 py-10 font-sora text-black md:py-16">
       <div className="mx-auto flex w-full max-w-[560px] flex-col gap-6">
         <p className="font-frank-ruhl text-[28px] font-bold leading-none text-black">
-          CuisineFood
+          DairyConnect
         </p>
 
         <div className="flex flex-col gap-6 rounded-[20px] bg-white p-5 md:p-[30px]">
@@ -115,7 +115,7 @@ export default async function SupplierOrderPage({
             {po.items.map((line) => (
               <li
                 key={line.id}
-                className="flex items-center justify-between gap-4 rounded-[12px] bg-[#F9F6F3] px-4 py-3"
+                className="flex items-center justify-between gap-4 rounded-[12px] bg-blue-50 px-4 py-3"
               >
                 <span className="min-w-0 truncate font-frank-ruhl text-[18px] font-medium text-black">
                   {line.inventoryItem.name}
@@ -140,7 +140,7 @@ export default async function SupplierOrderPage({
 
           {po.status === "ON_THE_WAY" && po.acceptedAt && (
             <StatusNote tone="purple" title="You accepted this order">
-              Accepted on {formatWhen(po.acceptedAt, tz)}. CuisineFood is
+              Accepted on {formatWhen(po.acceptedAt, tz)}. DairyConnect is
               expecting the delivery — thank you!
             </StatusNote>
           )}
@@ -148,7 +148,7 @@ export default async function SupplierOrderPage({
           {po.status === "RECEIVED" && (
             <StatusNote tone="green" title="Delivered">
               {po.receivedAt
-                ? `CuisineFood confirmed the delivery on ${formatWhen(po.receivedAt, tz)}. `
+                ? `DairyConnect confirmed the delivery on ${formatWhen(po.receivedAt, tz)}. `
                 : ""}
               Thank you — nothing more to do.
             </StatusNote>
@@ -156,7 +156,7 @@ export default async function SupplierOrderPage({
 
           {po.status === "CANCELLED" && (
             <StatusNote tone="red" title="This order was cancelled">
-              CuisineFood cancelled this order, so there is nothing to deliver.
+              DairyConnect cancelled this order, so there is nothing to deliver.
               No action needed.
             </StatusNote>
           )}

@@ -50,8 +50,8 @@ export default async function AvailableOrdersPage() {
           activeCount,
           maxActive: MAX_ACTIVE_DELIVERIES,
         }}
-        kitchenLabel="CuisineFood — Main Kitchen"
-        pickupLabel={`CuisineFood Kitchen, ${RESTAURANT_LOCATION.label}`}
+        kitchenLabel="DairyConnect — Main Kitchen"
+        pickupLabel={`DairyConnect Kitchen, ${RESTAURANT_LOCATION.label}`}
       />
     </div>
   );

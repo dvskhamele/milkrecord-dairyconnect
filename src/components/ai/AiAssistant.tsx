@@ -26,7 +26,7 @@ import type {
 } from "@/lib/ai-assistant/core";
 
 /**
- * "Ask CuisineFood AI" — the customer food assistant.
+ * "Ask DairyConnect AI" — the customer food assistant.
  *
  * A floating button on every customer page opens a chat that can:
  *   • recommend dishes by taste, diet, budget or group size — as cards
@@ -56,7 +56,7 @@ type UiMessage = {
 
 const STORAGE_KEY = "cuisine-ai-chat";
 const MAX_INPUT = 500;
-const GRADIENT = "bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)]";
+const GRADIENT = "bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)]";
 
 const STARTERS = [
   { en: "What's popular today?", bn: "আজ সবচেয়ে জনপ্রিয় কী?" },
@@ -374,9 +374,9 @@ export default function AiAssistant() {
             initial={{ opacity: 0, scale: 0.8, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8 }}
-            aria-label="Ask CuisineFood AI — your food assistant"
+            aria-label="Ask DairyConnect AI — your food assistant"
             style={{ "--lift": `${lift}px` } as React.CSSProperties}
-            className={`group fixed bottom-[calc(1rem+var(--lift))] right-4 z-[60] flex h-14 items-center gap-2 rounded-full ${GRADIENT} px-3 font-sora text-[14px] font-semibold text-white shadow-[0_10px_30px_rgba(255,112,80,0.35)] transition-transform hover:scale-[1.03] focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:3px] min-[640px]:bottom-[calc(1.5rem+var(--lift))] min-[640px]:right-6`}
+            className={`group fixed bottom-[calc(1rem+var(--lift))] right-4 z-[60] flex h-14 items-center gap-2 rounded-full ${GRADIENT} px-3 font-sora text-[14px] font-semibold text-white shadow-[0_10px_30px_rgba(255,112,80,0.35)] transition-transform hover:scale-[1.03] focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:3px] min-[640px]:bottom-[calc(1.5rem+var(--lift))] min-[640px]:right-6`}
           >
             <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-white/20">
               <Sparkles
@@ -387,7 +387,7 @@ export default function AiAssistant() {
               <span className="absolute inset-0 animate-ping rounded-full bg-white/25 [animation-duration:2.4s]" />
             </span>
             <span className="hidden min-[400px]:inline min-[400px]:pr-2">
-              Ask CuisineFood AI
+              Ask DairyConnect AI
             </span>
           </motion.button>
         )}
@@ -400,7 +400,7 @@ export default function AiAssistant() {
             key="panel"
             role="dialog"
             aria-modal="false"
-            aria-label="CuisineFood AI chat"
+            aria-label="DairyConnect AI chat"
             initial={{ opacity: 0, y: 24, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.98 }}
@@ -420,7 +420,7 @@ export default function AiAssistant() {
               </span>
               <div className="min-w-0 flex-1">
                 <p className="font-frank-ruhl text-[18px] font-semibold leading-tight">
-                  CuisineFood AI
+                  DairyConnect AI
                 </p>
                 <p className="flex min-w-0 items-center gap-1.5 whitespace-nowrap font-sora text-[11px] leading-none text-white/85">
                   <span
@@ -428,7 +428,7 @@ export default function AiAssistant() {
                     aria-hidden="true"
                   />
                   <span className="truncate">
-                    Food assistant · English & বাংলা
+                    Shopping assistant · English & বাংলা
                   </span>
                 </p>
               </div>
@@ -460,7 +460,7 @@ export default function AiAssistant() {
             {/* Messages */}
             <div
               ref={scrollRef}
-              className="flex-1 overflow-y-auto bg-[#F9F6F3] px-4 py-4"
+              className="flex-1 overflow-y-auto bg-blue-50 px-4 py-4"
               aria-live="polite"
             >
               {messages.length === 0 ? (
@@ -499,12 +499,12 @@ export default function AiAssistant() {
                     <li>
                       <div
                         className="flex w-fit items-center gap-1 rounded-[18px] rounded-bl-[6px] bg-white px-4 py-3.5"
-                        aria-label="CuisineFood AI is typing"
+                        aria-label="DairyConnect AI is typing"
                       >
                         {[0, 1, 2].map((dot) => (
                           <span
                             key={dot}
-                            className="h-2 w-2 animate-bounce rounded-full bg-[#FF9540]"
+                            className="h-2 w-2 animate-bounce rounded-full bg-blue-600"
                             style={{ animationDelay: `${dot * 0.15}s` }}
                           />
                         ))}
@@ -524,7 +524,7 @@ export default function AiAssistant() {
                         key={suggestion}
                         type="button"
                         onClick={() => send(suggestion)}
-                        className="rounded-full border border-[#FF9540]/40 bg-white px-3 py-1.5 font-sora text-[12px] leading-none text-[#E0661B] transition-colors hover:bg-[#FFF1E5]"
+                        className="rounded-full border border-blue-600/40 bg-white px-3 py-1.5 font-sora text-[12px] leading-none text-[#E0661B] transition-colors hover:bg-[#FFF1E5]"
                       >
                         {suggestion}
                       </button>
@@ -541,7 +541,7 @@ export default function AiAssistant() {
                 void send(input);
               }}
             >
-              <div className="flex items-end gap-2 rounded-[20px] bg-[#F9F6F3] p-1.5 pl-3.5 focus-within:[outline:2px_solid_#FF9540] focus-within:[outline-offset:-2px]">
+              <div className="flex items-end gap-2 rounded-[20px] bg-blue-50 p-1.5 pl-3.5 focus-within:[outline:2px_solid_#2563EB] focus-within:[outline-offset:-2px]">
                 <textarea
                   ref={inputRef}
                   value={input}
@@ -564,7 +564,7 @@ export default function AiAssistant() {
                       ? "খাবার, অফার বা অর্ডার নিয়ে জিজ্ঞেস করুন…"
                       : "Ask about dishes, offers or your order…"
                   }
-                  aria-label="Message CuisineFood AI"
+                  aria-label="Message DairyConnect AI"
                   className="max-h-28 min-h-[36px] flex-1 resize-none bg-transparent py-2 font-sora text-[16px] leading-[1.4] text-black placeholder:text-[13px] placeholder:text-black/45 focus:outline-none min-[640px]:text-[13px]"
                   style={{ fieldSizing: "content" } as React.CSSProperties}
                 />
@@ -657,8 +657,8 @@ function Welcome({
       <div className="rounded-[18px] rounded-bl-[6px] bg-white p-4">
         <p className="font-frank-ruhl text-[17px] font-semibold leading-tight text-black">
           {lang === "bn"
-            ? "হ্যালো! 👋 আমি CuisineFood AI"
-            : "Hi there! 👋 I'm CuisineFood AI"}
+            ? "হ্যালো! 👋 আমি DairyConnect AI"
+            : "Hi there! 👋 I'm DairyConnect AI"}
         </p>
         <p className="mt-1.5 font-sora text-[13px] leading-[1.6] text-black/70">
           {lang === "bn"
@@ -672,7 +672,7 @@ function Welcome({
             key={starter.en}
             type="button"
             onClick={() => onPick(starter[lang])}
-            className="rounded-full border border-black/10 bg-white px-3 py-2 font-sora text-[12px] leading-none text-black transition-colors hover:border-[#FF9540] hover:text-[#E0661B]"
+            className="rounded-full border border-black/10 bg-white px-3 py-2 font-sora text-[12px] leading-none text-black transition-colors hover:border-blue-600 hover:text-[#E0661B]"
           >
             {starter[lang]}
           </button>
@@ -733,7 +733,7 @@ function AssistantBubble({
               href={order.href}
               className="flex items-center gap-3 rounded-[16px] bg-white p-3 transition-colors hover:bg-[#FFF8F2]"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFF1E5] text-[#FF7100]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFF1E5] text-blue-600">
                 <UtensilsCrossed
                   className="h-[18px] w-[18px]"
                   strokeWidth={1.8}
@@ -753,7 +753,7 @@ function AssistantBubble({
                           ? "bg-[#FAE7EC] text-[#D72A37]"
                           : /way|ready/i.test(order.status)
                             ? "bg-[#FDE7F3] text-[#C2258A]"
-                            : "bg-[#FFF1E5] text-[#FF7100]"
+                            : "bg-[#FFF1E5] text-blue-600"
                     }`}
                   >
                     {order.status}

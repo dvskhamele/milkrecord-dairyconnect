@@ -17,7 +17,7 @@ import {
  * ("Email Subscribers" on the Offers page).
  *
  * Same colours as the admin and the site: the orange → pink gradient
- * (#FF9540 → #FF70C6), cream cards (#F9F6F3), black text, serif headings.
+ * (#2563EB → #1E40AF), cream cards (#EFF6FF), black text, serif headings.
  * Email clients don't load web fonts reliably, so headings fall back to
  * Georgia — the nearest safe serif to Frank Ruhl Libre.
  *
@@ -58,9 +58,9 @@ interface OfferBroadcastEmailProps {
   unsubscribeUrl?: string | null;
 }
 
-const ORANGE = "#FF9540";
-const GRADIENT = "linear-gradient(93.36deg, #FF9540 0%, #FF70C6 145.78%)";
-const CREAM = "#F9F6F3";
+const ORANGE = "#2563EB";
+const GRADIENT = "linear-gradient(93.36deg, #2563EB 0%, #1E40AF 145.78%)";
+const CREAM = "#EFF6FF";
 const SERIF = "Georgia, 'Times New Roman', serif";
 const SANS = "Arial, Helvetica, sans-serif";
 
@@ -115,7 +115,7 @@ export default function OfferBroadcastEmail({
                 margin: "0 0 16px 0",
               }}
             >
-              CuisineFood
+              DairyConnect
             </Text>
             <Text
               style={{
@@ -267,7 +267,7 @@ export default function OfferBroadcastEmail({
               }}
             >
               You&apos;re receiving this email because you opted in to offers
-              and updates from CuisineFood.{" "}
+              and updates from DairyConnect.{" "}
               {unsubscribeUrl ? (
                 <Link
                   href={unsubscribeUrl}
@@ -287,7 +287,7 @@ export default function OfferBroadcastEmail({
             <Text
               style={{ fontSize: "12px", color: "rgba(0,0,0,0.5)", margin: 0 }}
             >
-              &copy; {new Date().getFullYear()} CuisineFood. All rights
+              &copy; {new Date().getFullYear()} DairyConnect. All rights
               reserved.
             </Text>
           </Section>

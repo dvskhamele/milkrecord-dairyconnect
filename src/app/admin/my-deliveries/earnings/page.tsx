@@ -147,7 +147,7 @@ export default async function EarningsPage({
               balance.available > 0 ? (
                 <Link
                   href="/admin/my-deliveries/cash-out"
-                  className="inline-flex items-center gap-1 font-semibold text-[#FF7100] underline-offset-2 hover:underline"
+                  className="inline-flex items-center gap-1 font-semibold text-blue-600 underline-offset-2 hover:underline"
                 >
                   Ready to cash out <ArrowRight className="h-3 w-3" strokeWidth={2} aria-hidden="true" />
                 </Link>
@@ -224,7 +224,7 @@ export default async function EarningsPage({
               {payouts.map((p) => (
                 <li
                   key={p.id}
-                  className="flex flex-col gap-3 rounded-[16px] bg-[#F9F6F3] p-4 min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between"
+                  className="flex flex-col gap-3 rounded-[16px] bg-blue-50 p-4 min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between"
                 >
                   <span className="flex min-w-0 flex-col gap-1.5">
                     <span className="font-frank-ruhl text-[16px] font-medium leading-none text-black md:text-[18px]">

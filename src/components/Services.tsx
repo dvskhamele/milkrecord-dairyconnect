@@ -84,7 +84,7 @@ const Services = () => {
           >
             <h2 className="text-gray-500 text-xs font-semibold tracking-wide mb-2">
               <span
-                className="bg-[#FF4C15] text-white py-1 px-4 rounded-full flex items-center justify-center rotate-[5deg] w-fit mx-auto"
+                className="bg-blue-600 text-white py-1 px-4 rounded-full flex items-center justify-center rotate-[5deg] w-fit mx-auto"
                 aria-label="Your Services and Benefits"
               >
                 <span className="bg-white rounded-full w-5 h-5 flex items-center justify-center mr-2">
@@ -156,7 +156,7 @@ const Services = () => {
                       </p>
                       <button
                         type="button"
-                        className="text-[11px] text-[#2C6252] font-medium hover:underline focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-[#2C6252]"
+                        className="text-[11px] text-[#2C6252] font-medium hover:underline focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-blue-600"
                         aria-label={`Discover more about ${service.title}`}
                       >
                         Discover More
@@ -218,7 +218,7 @@ const Services = () => {
                       </p>
                       <button
                         type="button"
-                        className="text-[11px] text-[#2C6252] font-medium hover:underline focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-[#2C6252]"
+                        className="text-[11px] text-[#2C6252] font-medium hover:underline focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-blue-600"
                         aria-label={`Discover more about ${service.title}`}
                       >
                         Discover More
@@ -236,7 +236,7 @@ const Services = () => {
               <button
                 type="button"
                 onClick={() => setShowAll((prev) => !prev)}
-                className="text-[#2C6252] flex flex-col items-center text-xl focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-[#2C6252]"
+                className="text-[#2C6252] flex flex-col items-center text-xl focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-blue-600"
                 aria-expanded={showAll}
                 aria-controls="services-list"
                 aria-label={showAll ? "Show less services" : "Show more services"}

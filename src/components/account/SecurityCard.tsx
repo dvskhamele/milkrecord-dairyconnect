@@ -22,13 +22,13 @@ import { GRADIENT } from "./ui";
  */
 
 const BUTTON =
-  "inline-flex h-[46px] flex-1 items-center justify-center gap-2 rounded-full px-5 font-sora text-[15px] font-semibold leading-[1.3] transition focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50 md:text-[16px]";
+  "inline-flex h-[46px] flex-1 items-center justify-center gap-2 rounded-full px-5 font-sora text-[15px] font-semibold leading-[1.3] transition focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50 md:text-[16px]";
 const INPUT =
-  "h-[43px] w-full rounded-[12px] bg-[#F9F6F3] px-3 font-sora text-[14px] leading-[1.6] text-black placeholder:text-black/50 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px]";
+  "h-[43px] w-full rounded-[12px] bg-blue-50 px-3 font-sora text-[14px] leading-[1.6] text-black placeholder:text-black/50 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px]";
 
 function Row({ title, children, action }: { title: string; children: React.ReactNode; action?: React.ReactNode }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-[20px] bg-[#F9F6F3] px-4 py-4 md:px-[30px] md:py-5">
+    <div className="flex items-center justify-between gap-4 rounded-[20px] bg-blue-50 px-4 py-4 md:px-[30px] md:py-5">
       <div className="flex min-w-0 flex-col gap-2.5">
         <p className="font-frank-ruhl text-[20px] font-semibold leading-[1.14] tracking-[-0.01em] text-black md:text-[24px]">
           {title}
@@ -163,8 +163,8 @@ export default function SecurityCard({
             aria-label="Two-factor authentication"
             disabled={!hasPassword || busy !== null}
             onClick={() => (enabled ? setDialog("disable") : sendCode(true))}
-            className={`relative h-[42px] w-[72px] shrink-0 rounded-full transition-colors focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-60 ${
-              enabled ? "bg-[#FF9540]" : "bg-[rgba(255,149,64,0.4)]"
+            className={`relative h-[42px] w-[72px] shrink-0 rounded-full transition-colors focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-60 ${
+              enabled ? "bg-blue-600" : "bg-[rgba(37, 99, 235,0.4)]"
             }`}
           >
             {busy === "send" && !dialog ? (
@@ -214,7 +214,7 @@ export default function SecurityCard({
                 onClick={closeDialog}
                 disabled={busy !== null}
                 aria-label="Close"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F9F6F3] text-black transition-colors hover:bg-black hover:text-white disabled:opacity-50"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-black transition-colors hover:bg-black hover:text-white disabled:opacity-50"
               >
                 <X className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
               </button>
@@ -245,7 +245,7 @@ export default function SecurityCard({
                   type="button"
                   onClick={() => sendCode(false)}
                   disabled={busy !== null}
-                  className="self-start font-sora text-[13px] font-semibold text-[#FF7100] hover:underline disabled:opacity-50"
+                  className="self-start font-sora text-[13px] font-semibold text-blue-600 hover:underline disabled:opacity-50"
                 >
                   {busy === "send" ? "Sending…" : "Send a new code"}
                 </button>

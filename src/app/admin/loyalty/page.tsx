@@ -171,7 +171,7 @@ export default async function AdminLoyaltyPage({ searchParams }: { searchParams:
       <div className="flex flex-col items-stretch justify-between gap-4 md:flex-row md:items-center">
         <h1 className="min-w-0 font-sora text-[22px] font-semibold leading-tight tracking-normal text-black/70 md:leading-none lg:text-[26px] xl:text-[30px]">
           Welcome Back,{" "}
-          <span className="bg-gradient-to-r from-[#FF7100] to-[#FF1CA4] bg-clip-text text-transparent">
+          <span className="bg-blue-600 hover:bg-blue-800 bg-clip-text text-transparent">
             {session.user?.name ?? "there"}!
           </span>
         </h1>
@@ -183,7 +183,7 @@ export default async function AdminLoyaltyPage({ searchParams }: { searchParams:
           <ExportReportButton
             endpoint="/api/admin/loyalty/export"
             forwardParams={["q", "tier"]}
-            fallbackFilename="cuisine-loyalty-members.csv"
+            fallbackFilename="dairyconnect-loyalty-members.csv"
           />
         </div>
       </div>
@@ -204,7 +204,7 @@ export default async function AdminLoyaltyPage({ searchParams }: { searchParams:
         </div>
         <div className="grid gap-4 min-[480px]:grid-cols-2 md:grid-cols-3 md:gap-5">
           {tiles.map((tile) => (
-            <div key={tile.label} className="flex min-w-0 flex-col gap-5 rounded-[16px] bg-[#F9F6F3] p-4">
+            <div key={tile.label} className="flex min-w-0 flex-col gap-5 rounded-[16px] bg-blue-50 p-4">
               <div className="flex items-center justify-between gap-3">
                 <h3 className="min-w-0 font-frank-ruhl text-[18px] font-medium leading-tight text-black lg:text-[20px] lg:leading-none">
                   {tile.label}
@@ -240,7 +240,7 @@ export default async function AdminLoyaltyPage({ searchParams }: { searchParams:
               return (
                 <li
                   key={member.id}
-                  className="flex min-w-0 flex-col gap-3 rounded-[16px] bg-[#F9F6F3] p-4 min-[480px]:flex-row min-[480px]:items-center min-[480px]:gap-4"
+                  className="flex min-w-0 flex-col gap-3 rounded-[16px] bg-blue-50 p-4 min-[480px]:flex-row min-[480px]:items-center min-[480px]:gap-4"
                 >
                   <div className="flex min-w-0 flex-1 items-center gap-3">
                     <UserAvatar src={member.image} name={displayName} />
@@ -273,7 +273,7 @@ export default async function AdminLoyaltyPage({ searchParams }: { searchParams:
         {listTotal > 0 && (
           <div className="flex flex-col gap-3 min-[640px]:flex-row min-[640px]:items-center min-[640px]:justify-between">
             <p className="flex items-center gap-2 font-sora text-[12px] leading-[15px] text-black/70">
-              <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF9540]" />
+              <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
               <span>
                 Showing{" "}
                 <span className="font-semibold text-black">

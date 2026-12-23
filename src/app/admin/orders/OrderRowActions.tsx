@@ -8,7 +8,7 @@ import OrderViewModal, { type OrderViewData } from "./OrderViewModal";
 import OrderDeliveryModal from "./OrderDeliveryModal";
 
 const FOCUS_RING =
-  "focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]";
+  "focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]";
 
 /**
  * দুটো বোতামের **অভিন্ন** class — যেগুলো breakpoint-ভেদে বদলায়।
@@ -224,7 +224,7 @@ export default function OrderRowActions({
         className={`${BUTTON_BASE} transition-opacity disabled:cursor-not-allowed xl:w-[150px] ${
           step.kind === "done" || step.kind === "locked"
             ? "bg-black/[0.06] text-black/40"
-            : "bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] text-white hover:opacity-90 disabled:opacity-50"
+            : "bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] text-white hover:opacity-90 disabled:opacity-50"
         } ${FOCUS_RING}`}
       >
         {isPending && <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" aria-hidden="true" />}

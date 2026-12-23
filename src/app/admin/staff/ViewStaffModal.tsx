@@ -244,7 +244,7 @@ function ViewStaffModalContent({ open, onClose, staffId, canManage, isSelf, onEd
           {/* তালিকার সারির হুবহু একই পরিচয়-ব্লক (avatar + নাম + ইমেইল
               + employee ID), যাতে View খুললে "এটাই তো ওই সারিটা" বোঝা
               যায়। */}
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-[16px] bg-[#F9F6F3] p-4">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-[16px] bg-blue-50 p-4">
             <div className="flex min-w-0 items-center gap-4">
               <UserAvatar src={staff.image} name={staff.name ?? staff.email} />
               <div className="flex min-w-0 flex-col gap-1">

@@ -114,7 +114,7 @@ export default function ChatModal({
             type="button"
             onClick={onClose}
             aria-label="Close chat"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F9F6F3] text-black transition-colors hover:bg-black/10 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-black transition-colors hover:bg-black/10 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
           >
             <svg
               className="h-6 w-6"

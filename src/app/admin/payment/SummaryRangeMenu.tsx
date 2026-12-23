@@ -41,7 +41,7 @@ export default function SummaryRangeMenu({
 
   return (
     <FilterMenu
-      /* ⚠️ cream pill (#F9F6F3), সাদা নয় — Figma-র "Frame 2147236234"।
+      /* ⚠️ cream pill (#EFF6FF), সাদা নয় — Figma-র "Frame 2147236234"।
          কার্ডটা নিজেই সাদা, তাই সাদা pill-এর কোনো কিনারাই দেখা যেত না। */
       surface="cream"
       value={value}

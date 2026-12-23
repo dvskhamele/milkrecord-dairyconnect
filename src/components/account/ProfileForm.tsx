@@ -30,9 +30,9 @@ import { CARD, CARD_TITLE, GRADIENT } from "./ui";
 /** Figma field label: Frank Ruhl Libre 500, 14px, line-height 160%. */
 const LABEL = "block font-frank-ruhl text-[14px] font-medium leading-[1.6] text-black";
 
-/** Figma field: 43px, cream #F9F6F3, radius 12, padding 12, Sora 12px. */
+/** Figma field: 43px, cream #EFF6FF, radius 12, padding 12, Sora 12px. */
 const INPUT =
-  "h-[43px] w-full rounded-[12px] bg-[#F9F6F3] px-3 font-sora text-[13px] leading-[1.6] text-black placeholder:text-black/70 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px] md:text-[12px]";
+  "h-[43px] w-full rounded-[12px] bg-blue-50 px-3 font-sora text-[13px] leading-[1.6] text-black placeholder:text-black/70 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px] md:text-[12px]";
 
 const ERROR = "font-sora text-[12px] text-[#D72A37]";
 
@@ -143,7 +143,7 @@ export default function ProfileForm({ initial, today }: { initial: Initial; toda
         <div className="flex flex-col gap-6">
           {/* Photo */}
           <div className="flex items-center gap-5">
-            <span className="relative flex h-[72px] w-[72px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#D9D9D9] md:h-[82px] md:w-[82px]">
+            <span className="relative flex h-[72px] w-[72px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-200 md:h-[82px] md:w-[82px]">
               {initial.image ? (
                 // eslint-disable-next-line @next/next/no-img-element -- Google or Supabase URL, already sized
                 <img
@@ -161,13 +161,13 @@ export default function ProfileForm({ initial, today }: { initial: Initial; toda
             <button
               type="button"
               onClick={() => setPhotoOpen(true)}
-              className={`inline-flex h-[46px] items-center justify-center rounded-full ${GRADIENT} px-5 font-sora text-[15px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] md:text-[16px]`}
+              className={`inline-flex h-[46px] items-center justify-center rounded-full ${GRADIENT} px-5 font-sora text-[15px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] md:text-[16px]`}
             >
               Change Photo
             </button>
           </div>
 
-          <div className="h-px w-full bg-[#D9D9D9]" aria-hidden="true" />
+          <div className="h-px w-full bg-slate-200" aria-hidden="true" />
 
           <div className="flex flex-col gap-[30px]">
             <div className="flex flex-col gap-5">
@@ -198,11 +198,11 @@ export default function ProfileForm({ initial, today }: { initial: Initial; toda
                   <label htmlFor="profile-phone" className={LABEL}>
                     Phone Number
                   </label>
-                  <div className="flex h-[43px] items-center rounded-[12px] bg-[#F9F6F3] focus-within:[outline:2px_solid_#FF9540] focus-within:[outline-offset:-2px]">
+                  <div className="flex h-[43px] items-center rounded-[12px] bg-blue-50 focus-within:[outline:2px_solid_#2563EB] focus-within:[outline-offset:-2px]">
                     <div className="flex h-full shrink-0 items-stretch [&_button]:border-r-0 [&_button]:bg-transparent [&_button]:pl-3 [&_button]:pr-0 [&_button]:text-[12px] [&_button]:text-black/70">
                       <CountryCodeSelect value={country} onChange={setCountry} />
                     </div>
-                    <span className="ml-3 h-7 w-px shrink-0 bg-[#D9D9D9]" aria-hidden="true" />
+                    <span className="ml-3 h-7 w-px shrink-0 bg-slate-200" aria-hidden="true" />
                     <input
                       id="profile-phone"
                       type="tel"
@@ -294,7 +294,7 @@ export default function ProfileForm({ initial, today }: { initial: Initial; toda
               <button
                 type="submit"
                 disabled={saving || !dirty}
-                className={`inline-flex h-[46px] items-center justify-center gap-2 rounded-full ${GRADIENT} px-5 font-sora text-[15px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50 md:text-[16px]`}
+                className={`inline-flex h-[46px] items-center justify-center gap-2 rounded-full ${GRADIENT} px-5 font-sora text-[15px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50 md:text-[16px]`}
               >
                 {saving && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                 {saving ? "Saving…" : "Save Change"}
@@ -303,7 +303,7 @@ export default function ProfileForm({ initial, today }: { initial: Initial; toda
                 type="button"
                 onClick={reset}
                 disabled={saving || !dirty}
-                className="inline-flex h-[46px] items-center justify-center rounded-[90px] border border-black px-5 font-sora text-[15px] font-semibold leading-[1.3] text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-black md:text-[16px]"
+                className="inline-flex h-[46px] items-center justify-center rounded-[90px] border border-black px-5 font-sora text-[15px] font-semibold leading-[1.3] text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-black md:text-[16px]"
               >
                 Cancel
               </button>

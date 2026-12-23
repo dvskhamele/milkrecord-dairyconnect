@@ -161,7 +161,7 @@ export default function DashboardFilters({ period }: { period: DashboardPeriod }
   return (
     // Figma: row, justify flex-end, gap 10, উচ্চতা 40।
     <div className="flex items-center gap-2.5">
-      {/* Figma: 122×40 pill, radius 100, BG #F9F6F3, padding 12, gap 8।
+      {/* Figma: 122×40 pill, radius 100, BG #EFF6FF, padding 12, gap 8।
           Icon 16×16 কালো, placeholder Sora 400 14px Black/70। */}
       <div className="relative">
         <Search
@@ -186,7 +186,7 @@ export default function DashboardFilters({ period }: { period: DashboardPeriod }
            * তাই। outline-ভিত্তিক হওয়ায় cream pill-এর কিনারায় সাদা
            * ফাঁক আর তৈরি হয় না; ব্যাখ্যাটা FilterMenu.tsx-এ।
            */
-          className={`h-10 w-[122px] rounded-full bg-[#F9F6F3] pl-9 pr-3 font-sora text-[14px] leading-none text-black transition-[width] duration-200 placeholder:text-black/70 focus:w-[220px] ${FILTER_FOCUS_RING}`}
+          className={`h-10 w-[122px] rounded-full bg-blue-50 pl-9 pr-3 font-sora text-[14px] leading-none text-black transition-[width] duration-200 placeholder:text-black/70 focus:w-[220px] ${FILTER_FOCUS_RING}`}
         />
       </div>
 

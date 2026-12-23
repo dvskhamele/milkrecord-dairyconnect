@@ -1,16 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import ProductImage from "./ProductImage";
 import { motion, useReducedMotion } from "framer-motion";
-import { Dumbbell, Star, Timer, UtensilsCrossed, type LucideIcon } from "lucide-react";
+import { Dumbbell, Star, Timer, type LucideIcon } from "lucide-react";
 import type { HighlightGroup, HighlightKey } from "@/lib/menu-highlights";
-import { menuImageProps } from "@/lib/menu-image";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const FOCUS_RING =
-  "focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]";
+  "focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]";
 
 /** তিনটে তালিকার শিরোনাম, উপশিরোনাম আর আইকন — লেখা এখানেই, ডেটা lib থেকে। */
 const GROUP_COPY: Record<
@@ -66,7 +65,7 @@ export default function MenuHighlights({ groups }: { groups: HighlightGroup[] })
   if (groups.length === 0) return null;
 
   return (
-    <section className="bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-4 py-16 md:px-10 md:py-20 xl:px-20 xl:py-[100px]">
+    <section className="bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-4 py-16 md:px-10 md:py-20 xl:px-20 xl:py-[100px]">
       <div className="mx-auto flex max-w-[1280px] flex-col gap-10 xl:gap-[60px]">
         <div className="flex flex-col items-center gap-4">
           <motion.span
@@ -76,8 +75,8 @@ export default function MenuHighlights({ groups }: { groups: HighlightGroup[] })
             transition={{ duration: 0.5, ease: EASE }}
             className="flex items-center gap-1.5 rounded-full bg-white px-4 py-2.5 font-sora text-[12px] font-normal leading-[1.3] text-black md:text-[14px]"
           >
-            <span className="h-2 w-2 shrink-0 rounded-full bg-[#FF9540]" aria-hidden="true" />
-            Chef&apos;s Picks
+            <span className="h-2 w-2 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
+            Product Highlights
           </motion.span>
 
           <motion.div
@@ -87,12 +86,11 @@ export default function MenuHighlights({ groups }: { groups: HighlightGroup[] })
             transition={{ duration: 0.6, ease: EASE, delay: 0.1 }}
             className="flex max-w-[1008px] flex-col items-center gap-4 xl:gap-5"
           >
-            <h2 className="text-center font-frank-ruhl text-[28px] font-semibold leading-[1.14] tracking-[-0.01em] text-white md:text-[40px] lg:text-[52px] xl:text-[64px]">
+            <h2 className="text-center font-frank-ruhl text-[28px] font-semibold leading-[1.14] tracking-[-0.01em] text-white md:text-[40px] lg:text-[36px] xl:text-[40px]">
               Not Sure What to Order? Start with Our Top Picks
             </h2>
             <p className="max-w-[636px] text-center font-sora text-[14px] font-normal leading-[1.6] text-white/80 md:text-[16px]">
-              A quick shortlist from our own menu — the dishes guests rate highest, the ones
-              ready fastest, and the most protein-packed plates.
+              Compare customer ratings, preparation times and nutrition details.
             </p>
           </motion.div>
         </div>
@@ -125,7 +123,7 @@ export default function MenuHighlights({ groups }: { groups: HighlightGroup[] })
               >
                 <header className="flex items-start gap-3.5">
                   <span
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] text-white"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] text-white"
                     aria-hidden="true"
                   >
                     <Icon className="h-5 w-5" strokeWidth={1.8} />
@@ -145,7 +143,7 @@ export default function MenuHighlights({ groups }: { groups: HighlightGroup[] })
                     <li key={dish.id}>
                       <Link
                         href={dish.href}
-                        className={`group flex items-center gap-3 rounded-[20px] bg-[#F9F6F3] p-2.5 pr-4 transition-colors duration-200 hover:bg-[#F3ECE6] ${FOCUS_RING}`}
+                        className={`group flex items-center gap-3 rounded-[20px] bg-blue-50 p-2.5 pr-4 transition-colors duration-200 hover:bg-[#F3ECE6] ${FOCUS_RING}`}
                       >
                         <span
                           className="w-4 shrink-0 text-center font-frank-ruhl text-[20px] font-semibold leading-none text-black/25"
@@ -155,26 +153,7 @@ export default function MenuHighlights({ groups }: { groups: HighlightGroup[] })
                         </span>
 
                         <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[16px] bg-white">
-                          {dish.imageUrl ? (
-                            /* ৬৪px থাম্বনেইলের জন্য ২০০KB-র আসল ছবি নামানো অপচয় — optimizer
-                               ছোট করে দেয়; অচেনা host হলে `unoptimized` (lib/menu-image.ts)। */
-                            <Image
-                              src={dish.imageUrl}
-                              alt=""
-                              fill
-                              {...menuImageProps(dish.imageUrl)}
-                              sizes="64px"
-                              className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                            />
-                          ) : (
-                            <span className="flex h-full w-full items-center justify-center">
-                              <UtensilsCrossed
-                                className="h-6 w-6 text-black/15"
-                                strokeWidth={1.2}
-                                aria-hidden="true"
-                              />
-                            </span>
-                          )}
+                          <ProductImage url={dish.imageUrl} title={dish.name} sizes="64px" />
                         </span>
 
                         <span className="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -183,7 +162,7 @@ export default function MenuHighlights({ groups }: { groups: HighlightGroup[] })
                           </span>
                           <span className="flex w-fit items-center gap-1 rounded-full bg-white px-2 py-1 font-sora text-[11px] font-normal leading-none text-black/70 xl:text-[12px]">
                             <Icon
-                              className={`h-3 w-3 text-[#FF9540] ${group.key === "favorites" ? "fill-[#FF9540]" : ""}`}
+                              className={`h-3 w-3 text-blue-600 ${group.key === "favorites" ? "fill-blue-600" : ""}`}
                               strokeWidth={1.8}
                               aria-hidden="true"
                             />

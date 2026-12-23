@@ -19,12 +19,12 @@ import { dishStockOf, getDishStockMap } from "@/lib/stock-availability-db";
 import MenuToolbar from "./MenuToolbar";
 import MenuCategorySection, { type MenuSectionItem } from "./MenuCategorySection";
 
-export const metadata = { title: "Menu" };
+export const metadata = { title: "Products" };
 
 /**
  * src/app/admin/menu/page.tsx
  *
- * Figma Frame 2147236227 — Welcome header → search + status + Add Item
+ * Figma Frame 2147236227 — Welcome header → search + status + Add Product
  * → Overview → প্রতিটা শ্রেণির নিজের কার্ড।
  *
  * ⚠️ এই পাতাটা আগে অ্যাপের নকশা-ব্যবস্থার সম্পূর্ণ বাইরে ছিল:
@@ -189,7 +189,7 @@ export default async function AdminMenuPage({
       <div className="flex flex-col items-stretch justify-between gap-4 md:flex-row md:items-center">
         <h1 className="min-w-0 font-sora text-[22px] font-semibold leading-tight tracking-normal text-black/70 md:leading-none lg:text-[26px] xl:text-[30px]">
           Welcome Back,{" "}
-          <span className="bg-gradient-to-r from-[#FF7100] to-[#FF1CA4] bg-clip-text text-transparent">
+          <span className="bg-blue-600 hover:bg-blue-800 bg-clip-text text-transparent">
             {session.user.name ?? "there"}!
           </span>
         </h1>
@@ -215,7 +215,7 @@ export default async function AdminMenuPage({
           <ExportReportButton
             endpoint="/api/admin/menu/export"
             forwardParams={["q", "status"]}
-            fallbackFilename="cuisine-menu.csv"
+            fallbackFilename="dairyconnect-menu.csv"
           />
         </div>
       </div>
@@ -232,13 +232,13 @@ export default async function AdminMenuPage({
         <div className="rounded-[20px] bg-white p-4 min-[480px]:p-5 md:p-[30px]">
           <p className="font-sora text-[14px] leading-[1.7] text-black/70">
             No categories yet. Add a category from the Categories page first — every
-            menu item belongs to one.
+            product belongs to one.
           </p>
         </div>
       ) : visibleSections.length === 0 ? (
         <div className="rounded-[20px] bg-white p-4 min-[480px]:p-5 md:p-[30px]">
           <p className="font-sora text-[14px] leading-[1.7] text-black/70">
-            No menu items match that search or filter.
+            No products match that search or filter.
           </p>
         </div>
       ) : (

@@ -2,7 +2,7 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0F172A;
 }
 
 @theme inline {
@@ -48,14 +48,14 @@
   writing-mode: vertical-lr;
 }
 
-/* Frank Ruhl Libre utility — apply to the "CuisineFood" logo wordmark and any
+/* Frank Ruhl Libre utility — apply to the "DairyConnect" logo wordmark and any
    other serif headings that should match the Figma type spec, instead of
    Tailwind's generic `font-serif` (which falls back to the browser's
    default serif, not this specific typeface). Sourced from the
    --font-frank-ruhl CSS variable set by next/font/google in layout.tsx
    (self-hosted, no external request) — not a plain-string font-family. */
 .font-frank-ruhl {
-  font-family: var(--font-frank-ruhl), serif;
+  font-family: var(--font-sora), sans-serif;
 }
 
 /* Sora — hero subtext under the "Great Food, Delivered With Care"
@@ -81,7 +81,7 @@ body {
 
 /* ---------------------------------------------------------------------
    react-toastify theming — সাইটের নিজস্ব রং: সাদা কার্ড, কালো লেখা,
-   কমলা (#FF9540) আইকন — পণ্যের পাতার কার্ড/ডায়ালগের সাথে মেলানো।
+   কমলা (#2563EB) আইকন — পণ্যের পাতার কার্ড/ডায়ালগের সাথে মেলানো।
 
    ⚠️ কেন `:root { --toastify-color-success: … }` আর নেই: আগে এখানে
    গাঢ় সবুজ (#2c6252) দেওয়া ছিল, কিন্তু layout.tsx-এ library-র CSS
@@ -97,8 +97,8 @@ body {
    ------------------------------------------------------------------- */
 .Toastify__toast.cuisine-toast {
   /* আইকনের রং — প্রকারভেদে। success/info কমলা, error লালচে-কমলা। */
-  --toastify-icon-color-success: #ff9540;
-  --toastify-icon-color-info: #ff9540;
+  --toastify-icon-color-success: #15803d;
+  --toastify-icon-color-info: #2563EB;
   --toastify-icon-color-warning: #f5a524;
   --toastify-icon-color-error: #ff4c15;
 
@@ -144,7 +144,21 @@ body {
   }
 }
 
+@theme {
+  --color-blue-50: #EFF6FF;
+  --color-blue-100: #DBEAFE;
+  --color-blue-400: #60A5FA;
+  --color-blue-600: #2563EB;
+  --color-blue-800: #1E40AF;
+  --color-slate-900: #0F172A;
+  --color-slate-500: #64748B;
+  --color-slate-200: #E2E8F0;
+}
 
+:focus-visible {
+  outline: 3px solid var(--color-blue-600);
+  outline-offset: 3px;
+}
 
 .dc-store {
   color: var(--color-slate-900);

@@ -48,7 +48,7 @@ export default function PrepOverviewCards({
 
       <div className="grid gap-5 min-[480px]:grid-cols-2 xl:grid-cols-3">
         {cards.map(({ label, value, hint, Icon }) => (
-          <div key={label} className="flex flex-col gap-5 rounded-[16px] bg-[#F9F6F3] p-4">
+          <div key={label} className="flex flex-col gap-5 rounded-[16px] bg-blue-50 p-4">
             <div className="flex items-center justify-between gap-3">
               <h3 className="min-w-0 truncate font-frank-ruhl text-[20px] font-medium leading-none text-black">
                 {label}

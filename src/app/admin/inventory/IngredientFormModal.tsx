@@ -28,7 +28,7 @@ import { toast } from "react-toastify";
  *
  *   [ছবির drop-zone]
  *   Item Name        |  Category
- *   Used In Menu Items (পড়া-মাত্র)
+ *   Used In Dairy Products (পড়া-মাত্র)
  *   Supplier
  *   Starting Quantity |  Unit  |  Max Capacity
  *   Cost Per Unit     |  Total Cost (পড়া-মাত্র)
@@ -36,10 +36,10 @@ import { toast } from "react-toastify";
  *
  * ── Figma-র সাথে দুটো তফাত, দুটোই ইচ্ছাকৃত ──────────────────────────
  *
- * ⚠️ ১. "Used In Menu Items" নকশায় একটা **সম্পাদনাযোগ্য** ঘর ("5")।
+ * ⚠️ ১. "Used In Dairy Products" নকশায় একটা **সম্পাদনাযোগ্য** ঘর ("5")।
  * এখানে সেটা পড়া-মাত্র, কারণ সংখ্যাটা হাতে লেখার জিনিস নয় — এটা
  * recipe থেকে গোনা হয় (MenuItemIngredient)। হাতে লেখার সুযোগ দিলে
- * সারিতে "Used in 5 menu items" লেখা থাকত অথচ বাস্তবে ৩টে — আর
+ * সারিতে "Used in 5 products" লেখা থাকত অথচ বাস্তবে ৩টে — আর
  * তখন কোনটা সত্যি বোঝার উপায় থাকত না।
  *
  * ⚠️ ২. "Total Cost" ঘরটাও পড়া-মাত্র, আর সেটা হিসাব করা: পরিমাণ ×
@@ -348,7 +348,7 @@ function IngredientFormModalContent({
         {isEdit && (
           <div className="md:col-span-2">
             <span className={LABEL}>
-              Used In Menu Items{" "}
+              Used In Dairy Products{" "}
               <span className="font-sora text-[11px] font-normal text-black/40">
                 (from recipes)
               </span>
@@ -383,7 +383,7 @@ function IngredientFormModalContent({
                 type="checkbox"
                 checked={orderNow}
                 onChange={(event) => setOrderNow(event.target.checked)}
-                className="h-4 w-4 accent-[#FF9540]"
+                className="h-4 w-4 accent-blue-600"
               />
               Also order this from {selectedSupplier?.name ?? "the supplier"} now
             </label>

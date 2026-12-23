@@ -148,8 +148,8 @@ function UploadForm({
           pick(event.dataTransfer.files?.[0]);
         }}
         disabled={busy}
-        className={`flex min-h-[189px] w-full flex-col items-center justify-center gap-5 rounded-[20px] bg-[#F9F6F3] px-4 py-[18px] text-center transition-shadow focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px] ${
-          dragging ? "shadow-[inset_0_0_0_2px_#FF9540]" : ""
+        className={`flex min-h-[189px] w-full flex-col items-center justify-center gap-5 rounded-[20px] bg-blue-50 px-4 py-[18px] text-center transition-shadow focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px] ${
+          dragging ? "shadow-[inset_0_0_0_2px_#2563EB]" : ""
         }`}
       >
         {preview ? (

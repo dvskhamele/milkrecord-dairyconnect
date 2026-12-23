@@ -16,7 +16,7 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
  * src/components/landing/FaqSection.tsx
  *
  * Figma Frame 2147230702 — "FAQ": row, padding 100px 80px, gap 60,
- * BG #F9F6F3। বাঁয়ে শিরোনাম + খোঁজার ঘর (501px), ডানে প্রশ্নের
+ * BG #EFF6FF। বাঁয়ে শিরোনাম + খোঁজার ঘর (501px), ডানে প্রশ্নের
  * তালিকা (658px)।
  */
 export default function FaqSection({ items = FAQ_ITEMS }: { items?: FaqItem[] }) {
@@ -41,12 +41,12 @@ export default function FaqSection({ items = FAQ_ITEMS }: { items?: FaqItem[] })
     : items;
 
   return (
-    <section className="bg-[#F9F6F3] px-4 py-16 md:px-10 md:py-20 xl:px-20 xl:py-[100px]">
+    <section className="bg-blue-50 px-4 py-16 md:px-10 md:py-20 xl:px-20 xl:py-[100px]">
       <div className="mx-auto flex max-w-[1280px] flex-col gap-10 lg:flex-row lg:gap-[81px]">
         {/* Frame 2147235866: column, gap 40, চওড়া 501। */}
         <div className="flex flex-col gap-6 lg:w-[501px] lg:shrink-0 xl:gap-10">
           <div className="flex flex-col gap-4 xl:gap-5">
-            {/* Level Button: 89×38, সাদা, বিন্দু 8px #FF9540। */}
+            {/* Level Button: 89×38, সাদা, বিন্দু 8px #2563EB। */}
             <motion.span
               initial={reduceMotion ? false : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -54,7 +54,7 @@ export default function FaqSection({ items = FAQ_ITEMS }: { items?: FaqItem[] })
               transition={{ duration: 0.5, ease: EASE }}
               className="flex w-fit items-center gap-1.5 rounded-full bg-white px-4 py-2.5 font-sora text-[12px] font-normal leading-[1.3] text-black md:text-[14px]"
             >
-              <span className="h-2 w-2 shrink-0 rounded-full bg-[#FF9540]" aria-hidden="true" />
+              <span className="h-2 w-2 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
               FAQ&apos;S
             </motion.span>
 
@@ -75,7 +75,7 @@ export default function FaqSection({ items = FAQ_ITEMS }: { items?: FaqItem[] })
            * বলে, আর iOS-এর zoom-এর নিয়মটাও ১৬px-এই সন্তুষ্ট। তাই
            * admin-এর `placeholder:text-[12px]` কৌশলটা লাগেনি।
            */}
-          <label className="flex h-[52px] w-full max-w-[343px] items-center gap-1.5 rounded-[90px] border border-black/20 bg-transparent px-6 focus-within:[outline:2px_solid_#FF9540] focus-within:[outline-offset:-2px]">
+          <label className="flex h-[52px] w-full max-w-[343px] items-center gap-1.5 rounded-[90px] border border-black/20 bg-transparent px-6 focus-within:[outline:2px_solid_#2563EB] focus-within:[outline-offset:-2px]">
             <input
               type="search"
               value={query}
@@ -118,7 +118,7 @@ export default function FaqSection({ items = FAQ_ITEMS }: { items?: FaqItem[] })
                       type="button"
                       onClick={() => setOpenIndex(open ? -1 : realIndex)}
                       aria-expanded={open}
-                      className="flex w-full items-start gap-4 text-left focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:4px] xl:gap-[33px]"
+                      className="flex w-full items-start gap-4 text-left focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:4px] xl:gap-[33px]"
                     >
                       <span className="shrink-0 font-sora text-[16px] font-normal leading-[1.4] text-black/50 xl:text-[18px]">
                         {String(realIndex + 1).padStart(2, "0")}
@@ -130,13 +130,13 @@ export default function FaqSection({ items = FAQ_ITEMS }: { items?: FaqItem[] })
 
                       {/**
                        * Frame 2147235511: 40×40, radius 100 — খোলা
-                       * থাকলে ভরাট #FF9540 আর মাইনাস, বন্ধ থাকলে
+                       * থাকলে ভরাট #2563EB আর মাইনাস, বন্ধ থাকলে
                        * রেখা-টানা আর প্লাস।
                        */}
                       <span
                         aria-hidden="true"
                         className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors ${
-                          open ? "bg-[#FF9540] text-white" : "border border-black/20 text-black"
+                          open ? "bg-blue-600 text-white" : "border border-black/20 text-black"
                         }`}
                       >
                         {open ? (

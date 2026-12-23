@@ -181,7 +181,7 @@ export default async function AdminReviewsPage({
       <div className="flex flex-col items-stretch justify-between gap-4 md:flex-row md:items-center">
         <h1 className="min-w-0 font-sora text-[22px] font-semibold leading-tight tracking-normal text-black/70 md:leading-none lg:text-[26px] xl:text-[30px]">
           Welcome Back,{" "}
-          <span className="bg-gradient-to-r from-[#FF7100] to-[#FF1CA4] bg-clip-text text-transparent">
+          <span className="bg-blue-600 hover:bg-blue-800 bg-clip-text text-transparent">
             {session.user.name ?? "there"}!
           </span>
         </h1>
@@ -201,7 +201,7 @@ export default async function AdminReviewsPage({
           <ExportReportButton
             endpoint="/api/admin/reviews/export"
             forwardParams={["q", "status", "period"]}
-            fallbackFilename="cuisine-reviews.csv"
+            fallbackFilename="dairyconnect-reviews.csv"
           />
         </div>
       </div>
@@ -220,7 +220,7 @@ export default async function AdminReviewsPage({
             its icon. One per row below 480px. */}
         <div className="grid gap-4 min-[480px]:grid-cols-2 md:gap-5 xl:grid-cols-4">
           {overviewTiles.map((tile) => (
-            <div key={tile.label} className="flex min-w-0 flex-col gap-5 rounded-[16px] bg-[#F9F6F3] p-4">
+            <div key={tile.label} className="flex min-w-0 flex-col gap-5 rounded-[16px] bg-blue-50 p-4">
               <div className="flex items-center justify-between gap-3">
                 <h3 className="min-w-0 font-frank-ruhl text-[18px] font-medium leading-tight text-black lg:text-[20px] lg:leading-none">
                   {tile.label}
@@ -254,7 +254,7 @@ export default async function AdminReviewsPage({
               : "No reviews in this period yet."}
           </p>
         ) : (
-          /* Figma: column, gap 16; each row #F9F6F3, radius 16, padding 16. */
+          /* Figma: column, gap 16; each row #EFF6FF, radius 16, padding 16. */
           <ul className="flex flex-col gap-4">
             {reviews.map((review) => {
               const name = review.user.name?.trim() || review.user.email || "Customer";
@@ -262,7 +262,7 @@ export default async function AdminReviewsPage({
                 <li
                   key={review.id}
                   className={[
-                    "grid min-w-0 items-center gap-4 rounded-[16px] bg-[#F9F6F3] p-4",
+                    "grid min-w-0 items-center gap-4 rounded-[16px] bg-blue-50 p-4",
                     // Phone: stacked. Tablet: two rows. Desktop: one row,
                     // like the Figma.
                     "[grid-template-areas:'who'_'what'_'meta'_'actions']",
@@ -292,7 +292,7 @@ export default async function AdminReviewsPage({
                     </div>
                   </div>
 
-                  {/* Rating + dish. Figma: 5 stars 20px #FF9540, the number
+                  {/* Rating + dish. Figma: 5 stars 20px #2563EB, the number
                       in Frank Ruhl 14, dish Frank Ruhl 16. The comment is
                       not in the Figma but it is what staff are moderating,
                       so it sits underneath, two lines max. */}
@@ -304,7 +304,7 @@ export default async function AdminReviewsPage({
                             key={i}
                             aria-hidden="true"
                             className={`h-4 w-4 min-[480px]:h-5 min-[480px]:w-5 ${
-                              i < review.rating ? "text-[#FF9540]" : "text-[#FF9540]/30"
+                              i < review.rating ? "text-blue-600" : "text-blue-600/30"
                             }`}
                             fill={i < review.rating ? "currentColor" : "none"}
                             strokeWidth={1.5}
@@ -361,7 +361,7 @@ export default async function AdminReviewsPage({
           <div className="flex flex-col gap-3 min-[640px]:flex-row min-[640px]:items-center min-[640px]:justify-between">
             {/* Figma: "● Showing 1-5 of 20 …" — orange dot, Sora 12. */}
             <p className="flex items-center gap-2 font-sora text-[12px] leading-[15px] text-black/70">
-              <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF9540]" />
+              <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
               <span>
                 Showing{" "}
                 <span className="font-semibold text-black">

@@ -9,7 +9,7 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
  * src/components/reservation/DeliveryCTA.tsx
  *
  * Figma Frame 2147236006 — পাতার শেষ ডাক:
- * column, padding 100px 80px, gap 60, BG #F9F6F3, সব মাঝবরাবর।
+ * column, padding 100px 80px, gap 60, BG #EFF6FF, সব মাঝবরাবর।
  *
  *   শিরোনাম   Frank Ruhl 600, 64px, চওড়া 1008
  *   বর্ণনা     Sora 400, 16px, চওড়া 636
@@ -25,7 +25,7 @@ export default function DeliveryCTA() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="bg-[#F9F6F3] px-4 py-16 md:px-10 md:py-20 xl:px-20 xl:py-[100px]">
+    <section className="bg-blue-50 px-4 py-16 md:px-10 md:py-20 xl:px-20 xl:py-[100px]">
       <motion.div
         initial={reduceMotion ? false : { opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -46,7 +46,7 @@ export default function DeliveryCTA() {
 
         <Link
           href="/menu"
-          className="flex items-center gap-3 rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] py-2 pl-6 pr-2 transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:4px]"
+          className="flex items-center gap-3 rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] py-2 pl-6 pr-2 transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:4px]"
         >
           <span className="font-sora text-[14px] font-semibold leading-[1.6] text-white md:text-[16px]">
             Order Now

@@ -149,7 +149,7 @@ export default async function AdminReservationsPage({
       <div className="flex flex-col items-stretch justify-between gap-4 md:flex-row md:items-center">
         <h1 className="min-w-0 font-sora text-[22px] font-semibold leading-tight tracking-normal text-black/70 md:leading-none lg:text-[26px] xl:text-[30px]">
           Welcome Back,{" "}
-          <span className="bg-gradient-to-r from-[#FF7100] to-[#FF1CA4] bg-clip-text text-transparent">
+          <span className="bg-blue-600 hover:bg-blue-800 bg-clip-text text-transparent">
             {session.user.name ?? "there"}!
           </span>
         </h1>
@@ -169,7 +169,7 @@ export default async function AdminReservationsPage({
           <ExportReportButton
             endpoint="/api/admin/reservations/export"
             forwardParams={["q", "status", "list"]}
-            fallbackFilename="cuisine-reservations.csv"
+            fallbackFilename="dairyconnect-reservations.csv"
           />
         </div>
       </div>
@@ -219,7 +219,7 @@ export default async function AdminReservationsPage({
         </div>
 
         {reservations.length === 0 ? (
-          <p className="rounded-[16px] bg-[#F9F6F3] p-4 font-sora text-[14px] leading-[1.7] text-black/70">
+          <p className="rounded-[16px] bg-blue-50 p-4 font-sora text-[14px] leading-[1.7] text-black/70">
             No reservations match that search or filter.
           </p>
         ) : (
@@ -227,7 +227,7 @@ export default async function AdminReservationsPage({
             {reservations.map((reservation) => (
               <div
                 key={reservation.id}
-                className="grid grid-cols-2 items-center gap-x-4 gap-y-3 rounded-[16px] bg-[#F9F6F3] p-4 min-[640px]:grid-cols-3 xl:min-h-[94px] xl:grid-cols-[minmax(0,1.6fr)_132px_112px_minmax(0,160px)_150px] xl:gap-x-6"
+                className="grid grid-cols-2 items-center gap-x-4 gap-y-3 rounded-[16px] bg-blue-50 p-4 min-[640px]:grid-cols-3 xl:min-h-[94px] xl:grid-cols-[minmax(0,1.6fr)_132px_112px_minmax(0,160px)_150px] xl:gap-x-6"
               >
                 {/* Figma: বাঁয়ে অবতার, পাশে নাম আর ফোন। */}
                 <div className="col-span-2 flex min-w-0 items-center gap-3 min-[640px]:col-span-1">
@@ -317,7 +317,7 @@ function StatCard({
   icon: ReactNode;
 }) {
   return (
-    <div className="flex min-h-[142px] flex-col gap-5 rounded-[16px] bg-[#F9F6F3] p-4">
+    <div className="flex min-h-[142px] flex-col gap-5 rounded-[16px] bg-blue-50 p-4">
       <div className="flex items-center justify-between gap-4">
         <span className="min-w-0 truncate font-frank-ruhl text-[18px] font-medium leading-none text-black xl:text-[20px]">
           {label}
@@ -361,7 +361,7 @@ function Avatar({ name, image }: { name: string; image?: string | null }) {
       <span
         aria-hidden="true"
         style={{ backgroundImage: `url(${image})` }}
-        className="h-11 w-11 shrink-0 rounded-full bg-[#FF9540] bg-cover bg-center"
+        className="h-11 w-11 shrink-0 rounded-full bg-blue-600 bg-cover bg-center"
       />
     );
   }
@@ -369,7 +369,7 @@ function Avatar({ name, image }: { name: string; image?: string | null }) {
   return (
     <span
       aria-hidden="true"
-      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FF9540] font-sora text-[16px] font-semibold text-white"
+      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue-600 font-sora text-[16px] font-semibold text-white"
     >
       {name.charAt(0).toUpperCase()}
     </span>

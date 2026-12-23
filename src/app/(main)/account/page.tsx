@@ -255,7 +255,7 @@ export default async function MyOrdersPage({
           <h2 id="target-progress" className={CARD_TITLE}>
             Target Progress
           </h2>
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F9F6F3]">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50">
             <Flag className="h-[18px] w-[18px] text-black" strokeWidth={1.5} aria-hidden="true" />
           </span>
         </div>
@@ -270,16 +270,16 @@ export default async function MyOrdersPage({
                 <span className="text-black/40"> points</span>
               )}
             </p>
-            {/* Figma: 26px cream track with white diagonal stripes, #FF9540 fill. */}
+            {/* Figma: 26px cream track with white diagonal stripes, #2563EB fill. */}
             <div
-              className="h-[26px] w-full overflow-hidden rounded-full bg-[repeating-linear-gradient(115deg,#F9F6F3_0px,#F9F6F3_10px,#FFFFFF_10px,#FFFFFF_12px)]"
+              className="h-[26px] w-full overflow-hidden rounded-full bg-[repeating-linear-gradient(115deg,#EFF6FF_0px,#EFF6FF_10px,#FFFFFF_10px,#FFFFFF_12px)]"
               role="progressbar"
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={target.percent}
               aria-label={target.nextLabel ? `Progress to ${target.nextLabel}` : "Top level reached"}
             >
-              <div className="h-full rounded-full bg-[#FF9540]" style={{ width: `${Math.max(target.percent, 4)}%` }} />
+              <div className="h-full rounded-full bg-blue-600" style={{ width: `${Math.max(target.percent, 4)}%` }} />
             </div>
           </div>
           <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 font-sora text-[14px] leading-[1.3] md:text-[16px]">
@@ -305,7 +305,7 @@ export default async function MyOrdersPage({
         </h2>
         <ul className="grid grid-cols-1 gap-4 min-[560px]:grid-cols-3 xl:gap-5">
           {stats.map(({ label, value, chip, icon: Icon }) => (
-            <li key={label} className="flex min-w-0 flex-col gap-5 rounded-[16px] bg-[#F9F6F3] p-4">
+            <li key={label} className="flex min-w-0 flex-col gap-5 rounded-[16px] bg-blue-50 p-4">
               <div className="flex items-center justify-between gap-3">
                 <span className="min-w-0 font-frank-ruhl text-[18px] font-medium leading-[1.1] text-black xl:text-[20px]">
                   {label}
@@ -337,7 +337,7 @@ export default async function MyOrdersPage({
         </div>
 
         {history.length === 0 ? (
-          <div className="flex flex-col items-center gap-4 rounded-[20px] bg-[#F9F6F3] px-4 py-12 text-center">
+          <div className="flex flex-col items-center gap-4 rounded-[20px] bg-blue-50 px-4 py-12 text-center">
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white">
               <UtensilsCrossed className="h-6 w-6 text-black/60" strokeWidth={1.5} aria-hidden="true" />
             </span>
@@ -355,13 +355,13 @@ export default async function MyOrdersPage({
               return (
                 <li
                   key={order.id}
-                  className="relative flex flex-col gap-4 rounded-[20px] bg-[#F9F6F3] px-5 py-5 transition-shadow hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] md:flex-row md:items-center md:justify-between md:px-[30px]"
+                  className="relative flex flex-col gap-4 rounded-[20px] bg-blue-50 px-5 py-5 transition-shadow hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] md:flex-row md:items-center md:justify-between md:px-[30px]"
                 >
                   <div className="flex min-w-0 flex-col gap-2.5">
                     {/* The whole row opens the order (receipt + tracking). */}
                     <Link
                       href={`/track/${order.id}`}
-                      className="font-frank-ruhl text-[20px] font-semibold leading-[1.14] tracking-[-0.01em] text-black after:absolute after:inset-0 after:rounded-[20px] focus:outline-none focus-visible:after:[outline:2px_solid_#FF9540] md:text-[24px]"
+                      className="font-frank-ruhl text-[20px] font-semibold leading-[1.14] tracking-[-0.01em] text-black after:absolute after:inset-0 after:rounded-[20px] focus:outline-none focus-visible:after:[outline:2px_solid_#2563EB] md:text-[24px]"
                     >
                       {formatOrderId(order.id)}
                     </Link>
@@ -390,7 +390,7 @@ export default async function MyOrdersPage({
         {totalOrders > 0 && (
           <nav aria-label="Order pages" className="flex flex-wrap items-center justify-between gap-3">
             <span className="flex items-center gap-1.5 px-2.5 font-sora text-[12px] leading-[15px] text-black/70">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#FF9540]" aria-hidden="true" />
+              <span className="h-1.5 w-1.5 rounded-full bg-blue-600" aria-hidden="true" />
               Showing <strong className="font-semibold text-black">{from}-{to}</strong> of {totalOrders} Orders
             </span>
             {pageCount > 1 && (
@@ -433,7 +433,7 @@ export default async function MyOrdersPage({
           </div>
           <ul className="grid grid-cols-1 gap-4 min-[560px]:grid-cols-2">
             {favourites.map((dish) => (
-              <li key={dish.id} className="flex min-w-0 gap-3 rounded-[20px] bg-[#F9F6F3] p-3">
+              <li key={dish.id} className="flex min-w-0 gap-3 rounded-[20px] bg-blue-50 p-3">
                 <Link href={`/menu/${dish.id}`} className="relative h-20 w-20 shrink-0 overflow-hidden rounded-[14px] bg-white">
                   {dish.imageUrl ? (
                     <Image src={dish.imageUrl} alt={dish.title} fill sizes="80px" className="object-cover" />

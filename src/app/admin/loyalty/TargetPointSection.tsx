@@ -21,7 +21,7 @@ import { earnSentence, formatSpend } from "@/lib/loyalty-tiers";
  * Each row: "Spend $1,000 on food and earn 10 points as a reward." with
  * Edit and Apply. Only one target is in use at a time — Apply switches to
  * it, and that row shows "Applied" instead. Points are worked out on the
- * food subtotal when an order is delivered, proportionally and rounded
+ * product subtotal when an order is delivered, proportionally and rounded
  * down (so $1,000 → 10 means 1 point per $100).
  *
  * Only owner/manager ("settings" scope) see the buttons — the API checks
@@ -32,11 +32,11 @@ export type EarnRuleView = { id: string; spend: number; points: number; isActive
 const CARD_TITLE =
   "min-w-0 font-frank-ruhl text-[22px] font-semibold leading-tight text-black min-[480px]:text-[24px] min-[480px]:leading-none xl:text-[30px]";
 const ADD_BUTTON =
-  "flex h-8 shrink-0 items-center gap-1 rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-3 font-sora text-[12px] font-semibold leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]";
+  "flex h-8 shrink-0 items-center gap-1 rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-3 font-sora text-[12px] font-semibold leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]";
 const SMALL_OUTLINE =
-  "flex h-8 shrink-0 items-center justify-center rounded-full border border-black px-3 font-sora text-[12px] font-semibold leading-none text-black transition-colors hover:bg-black hover:text-white disabled:opacity-50 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]";
+  "flex h-8 shrink-0 items-center justify-center rounded-full border border-black px-3 font-sora text-[12px] font-semibold leading-none text-black transition-colors hover:bg-black hover:text-white disabled:opacity-50 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]";
 const SMALL_PRIMARY =
-  "flex h-8 shrink-0 items-center justify-center gap-1 rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-3 font-sora text-[12px] font-semibold leading-none text-white transition-opacity hover:opacity-90 disabled:opacity-60 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]";
+  "flex h-8 shrink-0 items-center justify-center gap-1 rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-3 font-sora text-[12px] font-semibold leading-none text-white transition-opacity hover:opacity-90 disabled:opacity-60 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]";
 
 /** "1 point per $100" — the same rule said the other way round. */
 function perPointHint(spend: number, points: number, currency: string): string {
@@ -101,7 +101,7 @@ export default function TargetPointSection({
           {rules.map((rule) => (
             <li
               key={rule.id}
-              className="flex min-w-0 flex-col gap-3 rounded-[16px] bg-[#F9F6F3] p-4 min-[640px]:flex-row min-[640px]:items-center min-[640px]:justify-between"
+              className="flex min-w-0 flex-col gap-3 rounded-[16px] bg-blue-50 p-4 min-[640px]:flex-row min-[640px]:items-center min-[640px]:justify-between"
             >
               <div className="min-w-0">
                 <p className="font-sora text-[14px] leading-[1.5] text-black">

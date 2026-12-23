@@ -66,7 +66,7 @@ export default async function LoyaltyPage() {
         </div>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)]">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)]">
               <Award className="h-6 w-6 text-white" strokeWidth={1.8} aria-hidden="true" />
             </span>
             <div className="min-w-0">
@@ -85,7 +85,7 @@ export default async function LoyaltyPage() {
         {progress.nextTier ? (
           <div>
             <div
-              className="h-[26px] w-full overflow-hidden rounded-full bg-[repeating-linear-gradient(115deg,#F9F6F3_0px,#F9F6F3_10px,#FFFFFF_10px,#FFFFFF_12px)]"
+              className="h-[26px] w-full overflow-hidden rounded-full bg-[repeating-linear-gradient(115deg,#EFF6FF_0px,#EFF6FF_10px,#FFFFFF_10px,#FFFFFF_12px)]"
               role="progressbar"
               aria-valuemin={0}
               aria-valuemax={100}
@@ -93,7 +93,7 @@ export default async function LoyaltyPage() {
               aria-label={`Progress to ${progress.nextTier.label}`}
             >
               <div
-                className="h-full rounded-full bg-[#FF9540]"
+                className="h-full rounded-full bg-blue-600"
                 style={{ width: `${Math.max(progress.progressPercent, 4)}%` }}
               />
             </div>
@@ -120,7 +120,7 @@ export default async function LoyaltyPage() {
           </h2>
           <ul className="mt-4 flex flex-col gap-2">
             {perks.map((perk) => (
-              <li key={perk} className="flex items-start gap-2.5 rounded-[16px] bg-[#F9F6F3] px-4 py-3.5 font-sora text-[14px] text-black">
+              <li key={perk} className="flex items-start gap-2.5 rounded-[16px] bg-blue-50 px-4 py-3.5 font-sora text-[14px] text-black">
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0E9F00]" aria-hidden="true" />
                 {perk}
               </li>
@@ -137,16 +137,16 @@ export default async function LoyaltyPage() {
             <p className={CARD_SUBTITLE}>Turn points into money off any order.</p>
           </div>
           <ul className="flex flex-col gap-2">
-            <li className="flex items-start gap-3 rounded-[16px] bg-[#F9F6F3] px-4 py-3.5">
-              <Gift className="mt-0.5 h-4 w-4 shrink-0 text-[#FF7100]" aria-hidden="true" />
+            <li className="flex items-start gap-3 rounded-[16px] bg-blue-50 px-4 py-3.5">
+              <Gift className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" aria-hidden="true" />
               <span className="font-sora text-[14px] text-black">
                 <strong className="font-semibold">{pointsPerUnit} points = {formatSpend(1, settings.currency)} off</strong>, from{" "}
                 {MIN_REDEEMABLE_POINTS} points. Use the points slider on the cart page.
               </span>
             </li>
             {earnText && (
-              <li className="flex items-start gap-3 rounded-[16px] bg-[#F9F6F3] px-4 py-3.5">
-                <TrendingUp className="mt-0.5 h-4 w-4 shrink-0 text-[#FF7100]" aria-hidden="true" />
+              <li className="flex items-start gap-3 rounded-[16px] bg-blue-50 px-4 py-3.5">
+                <TrendingUp className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" aria-hidden="true" />
                 <span className="font-sora text-[14px] text-black">
                   {earnText}. Points arrive when your order is delivered.
                 </span>
@@ -170,7 +170,7 @@ export default async function LoyaltyPage() {
             return (
               <li
                 key={tier.id}
-                className={`flex flex-col gap-2 rounded-[16px] bg-[#F9F6F3] p-4 ${isCurrent ? "ring-2 ring-[#FF9540]" : ""}`}
+                className={`flex flex-col gap-2 rounded-[16px] bg-blue-50 p-4 ${isCurrent ? "ring-2 ring-blue-600" : ""}`}
               >
                 <span className={`self-start rounded-full px-2.5 py-0.5 font-sora text-[11px] font-semibold ${tier.badgeClassName}`}>
                   {tier.label}
@@ -186,7 +186,7 @@ export default async function LoyaltyPage() {
                 {tier.discountPercent > 0 && (
                   <p className="font-sora text-[12px] text-black">{tier.discountPercent}% off every order</p>
                 )}
-                {isCurrent && <p className="font-sora text-[11px] font-semibold text-[#FF7100]">You are here</p>}
+                {isCurrent && <p className="font-sora text-[11px] font-semibold text-blue-600">You are here</p>}
               </li>
             );
           })}
@@ -203,7 +203,7 @@ export default async function LoyaltyPage() {
             No points yet — they&apos;ll appear here after your first delivered order.
           </p>
         ) : (
-          <ul className="mt-5 divide-y divide-black/5 rounded-[20px] bg-[#F9F6F3]">
+          <ul className="mt-5 divide-y divide-black/5 rounded-[20px] bg-blue-50">
             {transactions.map((tx) => (
               <li key={tx.id} className="flex items-center justify-between gap-3 px-4 py-3">
                 <div className="min-w-0">

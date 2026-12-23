@@ -30,7 +30,7 @@ import { ChevronDown } from "lucide-react";
  * **popup** পুরোপুরি Users page-এর মতো: ২২৪px চওড়া, ভেতরে padding
  * 16, item-এর মাঝে gap 6, radius 16, ছায়া 0 4px 30px rgba(0,0,0,0.06),
  * কোনো ring নেই। বাছাই করা item-এর লেখা কমলা বা bold হয় না — সবার
- * লেখা #121212, কেবল তার পেছনে একটা cream (#F9F6F3) pill বসে।
+ * লেখা #121212, কেবল তার পেছনে একটা cream (#EFF6FF) pill বসে।
  *
  * **pill (trigger)** dashboard-এর নিজের মাপেই থাকল: উচ্চতা 40, cream
  * পটভূমি, hug প্রস্থ। Users page-এর pill সাদা আর ১৫৬px স্থির, কারণ
@@ -57,7 +57,7 @@ import { ChevronDown } from "lucide-react";
  * কেবল Tab চাপলে।
  */
 export const FILTER_FOCUS_RING =
-  "focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px]";
+  "focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px]";
 
 export type FilterMenuOption<T extends string> = {
   value: T;
@@ -221,7 +221,7 @@ export default function FilterMenu<T extends string>({
             : `flex items-center gap-2 whitespace-nowrap rounded-full font-sora font-normal leading-none text-black transition-colors ${FILTER_FOCUS_RING} ${
                 surface === "white"
                   ? "h-9 bg-white px-3 text-[12px] hover:bg-black/[0.03] min-[480px]:h-[50px] min-[480px]:px-4 min-[480px]:text-[14px] md:text-[16px]"
-                  : "h-10 bg-[#F9F6F3] px-3 text-[14px] hover:bg-black/[0.06]"
+                  : "h-10 bg-blue-50 px-3 text-[14px] hover:bg-black/[0.06]"
               }`
         }
       >
@@ -277,7 +277,7 @@ export default function FilterMenu<T extends string>({
                  *
                  * ⚠️ বাছাই করা item কমলা বা bold নয় — লেখার রঙ সবার
                  * এক, কেবল পেছনে cream pill। আগে dashboard-এ এটা
-                 * `font-semibold text-[#FF4C15]` ছিল, যা নকশায় নেই।
+                 * `font-semibold text-blue-600` ছিল, যা নকশায় নেই।
                  *
                  * radius দুটো আলাদা, সেটাও ইচ্ছাকৃত: বাছাই করাটা 100
                  * (পুরো pill), বাকিরা 12। বাকিদের কোনো পটভূমিই নেই,
@@ -294,7 +294,7 @@ export default function FilterMenu<T extends string>({
                   }}
                   className={`flex h-[34px] w-full items-center gap-2 whitespace-nowrap p-2.5 text-left font-sora text-[14px] font-normal leading-none text-[#121212] transition-colors ${
                     isSelected
-                      ? "rounded-full bg-[#F9F6F3]"
+                      ? "rounded-full bg-blue-50"
                       : "rounded-[12px] hover:bg-black/[0.04]"
                   }`}
                 >

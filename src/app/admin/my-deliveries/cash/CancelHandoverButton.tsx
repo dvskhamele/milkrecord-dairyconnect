@@ -38,7 +38,7 @@ export default function CancelHandoverButton({ id }: { id: string }) {
         type="button"
         onClick={cancel}
         disabled={pending}
-        className="flex h-8 items-center gap-1.5 rounded-full border border-black/15 px-3 font-sora text-[12px] text-black transition-colors hover:border-[#D72A37] hover:text-[#D72A37] disabled:opacity-50 focus:outline-none focus-visible:[outline:2px_solid_#FF9540]"
+        className="flex h-8 items-center gap-1.5 rounded-full border border-black/15 px-3 font-sora text-[12px] text-black transition-colors hover:border-[#D72A37] hover:text-[#D72A37] disabled:opacity-50 focus:outline-none focus-visible:[outline:2px_solid_#2563EB]"
       >
         {pending && <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />}
         Cancel report

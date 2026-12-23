@@ -153,7 +153,7 @@ export default async function KitchenDisplayPage({
       <div className="flex flex-col items-stretch justify-between gap-4 md:flex-row md:items-center">
         <h1 className="min-w-0 font-sora text-[22px] font-semibold leading-tight tracking-normal text-black/70 md:leading-none lg:text-[26px] xl:text-[30px]">
           Welcome Back,{" "}
-          <span className="bg-gradient-to-r from-[#FF7100] to-[#FF1CA4] bg-clip-text text-transparent">
+          <span className="bg-blue-600 hover:bg-blue-800 bg-clip-text text-transparent">
             {session.user.name ?? "there"}!
           </span>
         </h1>
@@ -175,7 +175,7 @@ export default async function KitchenDisplayPage({
           <ExportReportButton
             endpoint="/api/admin/kitchen/export"
             forwardParams={["q", "status"]}
-            fallbackFilename="cuisine-kitchen.csv"
+            fallbackFilename="dairyconnect-kitchen.csv"
           />
         </div>
       </div>

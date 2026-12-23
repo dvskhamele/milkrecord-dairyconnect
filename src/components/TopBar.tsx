@@ -110,12 +110,12 @@ const AnalogClock = memo(() => {
         y1={center}
         x2={secX2}
         y2={secY2}
-        stroke="#FF4C15"
+        stroke="#2563EB"
         strokeWidth="1"
         strokeLinecap="round"
-        style={{ filter: "drop-shadow(0 0 1px #FF4C15)" }}
+        style={{ filter: "drop-shadow(0 0 1px #2563EB)" }}
       />
-      <circle cx={center} cy={center} r="1.5" fill="#FF4C15" />
+      <circle cx={center} cy={center} r="1.5" fill="#2563EB" />
     </svg>
   );
 });
@@ -245,7 +245,7 @@ const TopBar = memo(() => {
                 <div
                   className={`${
                     isKitchenOpen
-                      ? "bg-[#FF4C15] text-white cursor-pointer"
+                      ? "bg-blue-600 text-white cursor-pointer"
                       : "bg-gray-400 text-gray-200 cursor-not-allowed"
                   } text-[10px] md:text-base 3xl:text-[20px] 2xl:text-[18px] xl:text-[17px] lg:text-[14px] md:text-[0.8rem] px-1 3xl:px-3 2xl:px-3 xl:px-3 lg:px-3 md:px-3 py-0 3xl:py-2 2xl:py-2 xl:py-2 lg:py-2 md:py-1 rounded-sm flex items-center font-semibold mb-2 sm:mb-0 whitespace-nowrap w-full justify-center transition-transform`}
                 >
@@ -283,7 +283,7 @@ const TopBar = memo(() => {
                 />
                 <span
                   className={`3xl:text-[16px] 2xl:text-[15px] xl:text-[15px] lg:text-[13px] md:text-[0.8rem] text-[0.6rem] font-semibold whitespace-nowrap ${
-                    isKitchenOpen ? "text-[#2C6252]" : "text-[#FF4C15]"
+                    isKitchenOpen ? "text-[#2C6252]" : "text-blue-600"
                   }`}
                 >
                   {isKitchenOpen ? "Kitchen available" : "Kitchen unavailable"}
@@ -315,12 +315,12 @@ const TopBar = memo(() => {
 
               <div className="relative">
                 <Link href="/carts" aria-label="View shopping cart">
-                  <div className="relative 3xl:w-9 3xl:h-9 2xl:w-9 2xl:h-9 xl:w-9 xl:h-9 lg:w-9 lg:h-9 md:w-9 md:h-9 w-6 h-6 rounded-full bg-white border border-[#FF4C15] flex items-center justify-center shadow-[0_1px_4px_rgba(0,0,0,0.1)] hover:scale-105 transition-transform">
+                  <div className="relative 3xl:w-9 3xl:h-9 2xl:w-9 2xl:h-9 xl:w-9 xl:h-9 lg:w-9 lg:h-9 md:w-9 md:h-9 w-6 h-6 rounded-full bg-white border border-blue-600 flex items-center justify-center shadow-[0_1px_4px_rgba(0,0,0,0.1)] hover:scale-105 transition-transform">
                     <ShoppingCart
-                      className="w-4 h-4 md:w-5 md:h-5 text-[#FF4C15]"
+                      className="w-4 h-4 md:w-5 md:h-5 text-blue-600"
                       strokeWidth={2.2}
                     />
-                    <div className="absolute -top-1.5 -right-1.5 bg-[#FF4C15] text-white text-[10px] md:text-[11px] font-bold rounded-full h-4 w-4 flex items-center justify-center shadow-md border-2 border-white">
+                    <div className="absolute -top-1.5 -right-1.5 bg-blue-600 text-white text-[10px] md:text-[11px] font-bold rounded-full h-4 w-4 flex items-center justify-center shadow-md border-2 border-white">
                       {cartCount}
                     </div>
                   </div>

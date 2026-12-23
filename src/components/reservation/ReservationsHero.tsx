@@ -15,7 +15,7 @@ export default function ReservationsHero() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="bg-[#F9F6F3] px-4 pb-12 pt-8 md:px-10 md:pb-16 md:pt-10 xl:px-20 xl:pb-[60px]">
+    <section className="bg-blue-50 px-4 pb-12 pt-8 md:px-10 md:pb-16 md:pt-10 xl:px-20 xl:pb-[60px]">
       <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-4">
         <motion.span
           initial={reduceMotion ? false : { opacity: 0, y: 20 }}

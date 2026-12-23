@@ -175,7 +175,7 @@ const Popular = () => {
             Our Most Popular Item
           </h1>
           <div
-            className="flex items-center text-[#FF4C15] 3xl:text-sm 2xl:text-sm xl:text-sm lg:text-sm md:text-sm sm:text-[10px] font-medium"
+            className="flex items-center text-blue-600 3xl:text-sm 2xl:text-sm xl:text-sm lg:text-sm md:text-sm sm:text-[10px] font-medium"
             aria-hidden="true"
           >
             <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
@@ -205,7 +205,7 @@ const Popular = () => {
               className="object-cover z-0"
             />
             <div className="absolute inset-0 bg-black/40 z-10" aria-hidden="true"></div>
-            <div className="relative z-20 text-white bg-[#FF4C15] 3xl:p-10 2xl:p-8 xl:p-8 lg:p-8 md:p-8 sm:p-6 3xl:bottom-36 2xl:bottom-44 xl:bottom-52 lg:bottom-52 md:bottom-52 sm:bottom-10 mx-6">
+            <div className="relative z-20 text-white bg-blue-600 3xl:p-10 2xl:p-8 xl:p-8 lg:p-8 md:p-8 sm:p-6 3xl:bottom-36 2xl:bottom-44 xl:bottom-52 lg:bottom-52 md:bottom-52 sm:bottom-10 mx-6">
               <span className="inline-block text-white 3xl:text-xl 2xl:text-xl xl:text-xl lg:text-xl md:text-xl sm:text-lg font-semibold px-3 py-1 mb-3 -ml-3">
                 Only online order
               </span>

@@ -22,7 +22,7 @@ const ACCEPT = ["image/png", "image/jpeg", "image/webp"];
 const MAX_BYTES = 2 * 1024 * 1024;
 
 const BUTTON =
-  "inline-flex h-[46px] flex-1 items-center justify-center gap-2 rounded-full px-5 font-sora text-[15px] font-semibold leading-[1.3] transition focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50 md:text-[16px]";
+  "inline-flex h-[46px] flex-1 items-center justify-center gap-2 rounded-full px-5 font-sora text-[15px] font-semibold leading-[1.3] transition focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50 md:text-[16px]";
 
 export default function AvatarUploadDialog({
   open,
@@ -170,7 +170,7 @@ export default function AvatarUploadDialog({
             onClick={close}
             disabled={Boolean(busy)}
             aria-label="Close"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F9F6F3] text-black transition-colors hover:bg-black hover:text-white disabled:opacity-50"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-black transition-colors hover:bg-black hover:text-white disabled:opacity-50"
           >
             <X className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
           </button>
@@ -191,8 +191,8 @@ export default function AvatarUploadDialog({
             pick(event.dataTransfer.files?.[0]);
           }}
           disabled={Boolean(busy)}
-          className={`flex min-h-[189px] w-full flex-col items-center justify-center gap-5 rounded-[20px] bg-[#F9F6F3] px-4 py-[18px] text-center transition-shadow focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px] ${
-            dragging ? "shadow-[inset_0_0_0_2px_#FF9540]" : ""
+          className={`flex min-h-[189px] w-full flex-col items-center justify-center gap-5 rounded-[20px] bg-blue-50 px-4 py-[18px] text-center transition-shadow focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px] ${
+            dragging ? "shadow-[inset_0_0_0_2px_#2563EB]" : ""
           }`}
         >
           {preview ? (

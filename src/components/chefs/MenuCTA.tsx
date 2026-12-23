@@ -55,7 +55,7 @@ export default function MenuCTA({
 
         <Link
           href={href}
-          className="flex items-center gap-3 rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] py-2 pl-6 pr-2 transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:4px]"
+          className="flex items-center gap-3 rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] py-2 pl-6 pr-2 transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:4px]"
         >
           <span className="font-sora text-[14px] font-semibold leading-[1.6] text-white md:text-[16px]">
             {buttonLabel}

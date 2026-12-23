@@ -130,7 +130,7 @@ export default function NotificationBell({
     <button
       onClick={handleClick}
       /* Figma layout panel: Hug 50×50, radius 100px, padding 15px,
-         BG #F9F6F3 — অর্থাৎ ডান পাশের user card-এর মতোই একটা বৃত্ত।
+         BG #EFF6FF — অর্থাৎ ডান পাশের user card-এর মতোই একটা বৃত্ত।
          আগে এটা ছিল rounded-md আর background-হীন, তাই পাশের গোল
          pill-টার সাথে বেমানান লাগত। padding 15px + icon 20px = 50। */
       /**
@@ -138,7 +138,7 @@ export default function NotificationBell({
        * (৩২০px) ধরে। বিস্তারিত AdminTopbar.tsx-এর header-এর মন্তব্যে;
        * সেখানে পুরো bar-টার প্রস্থের হিসাব লেখা আছে।
        */
-      className="relative h-8 w-8 min-[390px]:h-[50px] min-[390px]:w-[50px] shrink-0 flex items-center justify-center rounded-full bg-[#F9F6F3] hover:bg-black/[0.06] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6252]/30"
+      className="relative h-8 w-8 min-[390px]:h-[50px] min-[390px]:w-[50px] shrink-0 flex items-center justify-center rounded-full bg-blue-50 hover:bg-black/[0.06] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30"
       aria-label={ariaLabel}
     >
       <Bell className="h-4 w-4 min-[390px]:h-5 min-[390px]:w-5 text-black/70" strokeWidth={1.8} />

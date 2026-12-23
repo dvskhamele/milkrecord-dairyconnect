@@ -126,7 +126,7 @@ export default async function AdminCategoriesPage({
    * সংজ্ঞাই ইতিমধ্যে "অন্তত একটা পদ এখন পাওয়া যাচ্ছে", অর্থাৎ ওটা
    * সবসময়ই available-দৃষ্টিতে গোনা।
    *
-   * বদলায় "Menu Items" আর "Empty"। available scope-এ Empty মানে
+   * বদলায় "Dairy Products" আর "Empty"। available scope-এ Empty মানে
    * "খদ্দেরের কাছে কার্যত খালি" — পদ আছে কিন্তু সবগুলো বন্ধ, এমন
    * শ্রেণিও ওখানে ধরা পড়ে। তখন Active + Empty = Total, আর সেটাই
    * উদ্দেশ্য: মেনুর কতটা এই মুহূর্তে সত্যিই খোলা।
@@ -182,7 +182,7 @@ export default async function AdminCategoriesPage({
       <div className="flex flex-col items-stretch justify-between gap-4 md:flex-row md:items-center">
         <h1 className="min-w-0 font-sora text-[22px] font-semibold leading-tight tracking-normal text-black/70 md:leading-none lg:text-[26px] xl:text-[30px]">
           Welcome Back,{" "}
-          <span className="bg-gradient-to-r from-[#FF7100] to-[#FF1CA4] bg-clip-text text-transparent">
+          <span className="bg-blue-600 hover:bg-blue-800 bg-clip-text text-transparent">
             {session.user.name ?? "there"}!
           </span>
         </h1>
@@ -214,7 +214,7 @@ export default async function AdminCategoriesPage({
           <ExportReportButton
             endpoint="/api/admin/categories/export"
             forwardParams={["q", "filter"]}
-            fallbackFilename="cuisine-categories.csv"
+            fallbackFilename="dairyconnect-categories.csv"
           />
         </div>
       </div>
@@ -271,7 +271,7 @@ export default async function AdminCategoriesPage({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="flex items-center gap-1.5 font-sora text-[12px] leading-[15px] text-[#121212]/60">
               <span
-                className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF9540]"
+                className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600"
                 aria-hidden="true"
               />
               Showing{" "}

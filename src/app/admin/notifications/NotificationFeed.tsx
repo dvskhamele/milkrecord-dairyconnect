@@ -151,7 +151,7 @@ export default function NotificationFeed({
   return (
     <div className="flex flex-col gap-5">
       {notifications.length === 0 ? (
-        <p className="rounded-[16px] bg-[#F9F6F3] p-4 font-sora text-[14px] leading-[1.7] text-black/70">
+        <p className="rounded-[16px] bg-blue-50 p-4 font-sora text-[14px] leading-[1.7] text-black/70">
           Nothing to catch up on right now.
         </p>
       ) : (
@@ -171,7 +171,7 @@ export default function NotificationFeed({
                       key={item.id}
                       href={item.href}
                       onClick={(event) => void handleOpen(event, item)}
-                      className="flex items-center gap-4 rounded-[16px] bg-[#F9F6F3] p-4 transition-colors hover:bg-black/[0.04] focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+                      className="flex items-center gap-4 rounded-[16px] bg-blue-50 p-4 transition-colors hover:bg-black/[0.04] focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
                     >
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-black">
                         <Icon className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" />
@@ -194,7 +194,7 @@ export default function NotificationFeed({
                             থাকলে পঠিতগুলোয় সবুজ (rider panel)। */}
                         {!isRead && (
                           <span
-                            className="h-2 w-2 rounded-full bg-[#FF9540]"
+                            className="h-2 w-2 rounded-full bg-blue-600"
                             aria-label="Unread"
                             role="img"
                           />

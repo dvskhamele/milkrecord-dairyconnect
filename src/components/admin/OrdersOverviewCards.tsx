@@ -10,7 +10,7 @@ import { overviewPeriodRange, type OverviewPeriod } from "@/lib/overview-period"
  * Processing · On the Way।
  *
  * খোলসটা Categories/Menu/Staff/Suppliers-এর Overview-এর হুবহু নকল
- * (কার্ড: column, padding 16, gap 20, radius 16, #F9F6F3; আইকনের ঘর
+ * (কার্ড: column, padding 16, gap 20, radius 16, #EFF6FF; আইকনের ঘর
  * 40×40 সাদা গোল; মান Frank Ruhl 600 24px; hint Sora 12px Black/70)।
  *
  * ⚠️ period ছাঁকনিটা এখানে সবচেয়ে অর্থবহ — Menu বা Categories-এর
@@ -81,7 +81,7 @@ export default async function OrdersOverviewCards({ period }: { period: Overview
           20px) আইকন-বৃত্তের নিচ দিয়ে বেরিয়ে যেত। */}
       <div className="grid gap-5 min-[480px]:grid-cols-2 xl:grid-cols-4">
         {CARDS.map((card) => (
-          <div key={card.label} className="flex flex-col gap-5 rounded-[16px] bg-[#F9F6F3] p-4">
+          <div key={card.label} className="flex flex-col gap-5 rounded-[16px] bg-blue-50 p-4">
             <div className="flex items-center justify-between gap-3">
               <h3 className="min-w-0 truncate font-frank-ruhl text-[20px] font-medium leading-none text-black">
                 {card.label}

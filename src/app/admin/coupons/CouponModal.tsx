@@ -341,7 +341,7 @@ function CouponForm({
               Discount Value
             </label>
             {v.type === "FREE_DELIVERY" ? (
-              <div className="flex h-[43px] items-center rounded-[12px] bg-[#F9F6F3] px-3 font-sora text-[12px] text-black/70">
+              <div className="flex h-[43px] items-center rounded-[12px] bg-blue-50 px-3 font-sora text-[12px] text-black/70">
                 Delivery fee waived
               </div>
             ) : (
@@ -490,7 +490,7 @@ function CouponForm({
                 type="button"
                 onClick={() => set("restrictedCategoryIds", [])}
                 className={`h-9 rounded-full px-3.5 font-sora text-[12px] transition-colors ${
-                  v.restrictedCategoryIds.length === 0 ? "bg-black text-white" : "bg-[#F9F6F3] text-black hover:bg-black/[0.06]"
+                  v.restrictedCategoryIds.length === 0 ? "bg-black text-white" : "bg-blue-50 text-black hover:bg-black/[0.06]"
                 }`}
               >
                 Whole menu
@@ -504,7 +504,7 @@ function CouponForm({
                     aria-pressed={on}
                     onClick={() => toggleCategory(category.id)}
                     className={`h-9 rounded-full px-3.5 font-sora text-[12px] transition-colors ${
-                      on ? "bg-black text-white" : "bg-[#F9F6F3] text-black hover:bg-black/[0.06]"
+                      on ? "bg-black text-white" : "bg-blue-50 text-black hover:bg-black/[0.06]"
                     }`}
                   >
                     {category.name}
@@ -520,7 +520,7 @@ function CouponForm({
         )}
 
         {v.restrictedItems.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2 rounded-[12px] bg-[#FFF2DA] p-3 font-sora text-[12px] text-black">
+          <div className="flex flex-wrap items-center gap-2 rounded-[12px] bg-blue-100 p-3 font-sora text-[12px] text-black">
             <span>
               Also limited to {v.restrictedItems.length === 1 ? "one dish" : `${v.restrictedItems.length} dishes`}:{" "}
               {v.restrictedItems

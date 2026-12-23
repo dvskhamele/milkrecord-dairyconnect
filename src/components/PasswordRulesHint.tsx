@@ -16,7 +16,7 @@ import { PASSWORD_RULES, passwordStrength } from "@/lib/password-rules";
  * stays calm until it matters.
  */
 
-const STRENGTH_COLOR = ["bg-black/10", "bg-[#D72A37]", "bg-[#FF9540]", "bg-[#B98900]", "bg-[#0ECF00]"];
+const STRENGTH_COLOR = ["bg-black/10", "bg-[#D72A37]", "bg-blue-600", "bg-[#B98900]", "bg-[#0ECF00]"];
 
 export default function PasswordRulesHint({
   value,
@@ -39,7 +39,7 @@ export default function PasswordRulesHint({
           return (
             <li key={rule.id} className="flex items-center gap-1">
               {met ? (
-                <CheckCircle2 className="h-4 w-4 shrink-0 fill-[#FF9540] text-white" strokeWidth={2} aria-hidden="true" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 fill-blue-600 text-white" strokeWidth={2} aria-hidden="true" />
               ) : (
                 <Circle className="h-4 w-4 shrink-0 text-black/25" strokeWidth={1.5} aria-hidden="true" />
               )}

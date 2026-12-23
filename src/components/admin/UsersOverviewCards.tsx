@@ -171,7 +171,7 @@ export default async function UsersOverviewCards({ period }: { period: OverviewP
         {CARDS.map((card) => (
           /**
            * Figma Card: column, padding 16, gap 20, radius 16,
-           * BG #F9F6F3, উচ্চতা 140।
+           * BG #EFF6FF, উচ্চতা 140।
            *
            * ১৪০-টা hug — ভেতরের জিনিস থেকেই আসে:
            *   16 + 40 (উপরের সারি) + 20 (gap) + 48 (নিচের ব্লক) + 16 = 140
@@ -179,7 +179,7 @@ export default async function UsersOverviewCards({ period }: { period: OverviewP
            */
           <div
             key={card.label}
-            className="flex flex-col gap-5 rounded-[16px] bg-[#F9F6F3] p-4"
+            className="flex flex-col gap-5 rounded-[16px] bg-blue-50 p-4"
           >
             {/* Frame 2147232365: row, space-between, উচ্চতা 40 —
                 উচ্চতাটা icon-বৃত্তেরই, শিরোনাম মাত্র 20px। */}

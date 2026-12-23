@@ -41,13 +41,13 @@ const CARD_TITLE =
   "font-frank-ruhl text-[26px] font-semibold leading-[1.14] tracking-[-0.01em] text-black md:text-[32px] xl:text-[36px]";
 const LABEL = "block font-frank-ruhl text-[14px] font-medium leading-[1.6] text-black";
 const INPUT =
-  "h-[43px] w-full rounded-[12px] bg-[#F9F6F3] px-3 font-sora text-[13px] leading-[1.6] text-black placeholder:text-black/70 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px] md:text-[12px]";
+  "h-[43px] w-full rounded-[12px] bg-blue-50 px-3 font-sora text-[13px] leading-[1.6] text-black placeholder:text-black/70 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px] md:text-[12px]";
 const ERROR = "font-sora text-[12px] text-[#D72A37]";
 const GRID = "grid grid-cols-1 gap-5 min-[640px]:grid-cols-2 min-[640px]:gap-4";
 const PRIMARY =
-  `inline-flex h-[45px] items-center justify-center gap-2 whitespace-nowrap rounded-full ${GRADIENT_BG} px-4 font-sora text-[14px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50 min-[480px]:text-[16px]`;
+  `inline-flex h-[45px] items-center justify-center gap-2 whitespace-nowrap rounded-full ${GRADIENT_BG} px-4 font-sora text-[14px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50 min-[480px]:text-[16px]`;
 const OUTLINE =
-  "inline-flex h-[45px] items-center justify-center whitespace-nowrap rounded-[90px] border border-black px-4 font-sora text-[14px] font-semibold leading-[1.3] text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50 min-[480px]:text-[16px]";
+  "inline-flex h-[45px] items-center justify-center whitespace-nowrap rounded-[90px] border border-black px-4 font-sora text-[14px] font-semibold leading-[1.3] text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50 min-[480px]:text-[16px]";
 
 const GENDER_SELECT_OPTIONS = [{ value: "", label: "Prefer not to say" }, ...GENDER_OPTIONS];
 const VEHICLE_OPTIONS = [{ value: "", label: "Not set" }, ...RIDER_VEHICLE_TYPES.map((type) => ({ value: type, label: type }))];
@@ -197,7 +197,7 @@ export default function RiderProfileForm({
 
           <div className="flex flex-col gap-6">
             <div className="flex items-center gap-5">
-              <span className="relative flex h-[72px] w-[72px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#D9D9D9] md:h-[82px] md:w-[82px]">
+              <span className="relative flex h-[72px] w-[72px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-200 md:h-[82px] md:w-[82px]">
                 {initial.image ? (
                   // eslint-disable-next-line @next/next/no-img-element -- Google or Supabase URL, already sized
                   <img src={initial.image} alt="Your profile photo" className="h-full w-full object-cover" referrerPolicy="no-referrer" />
@@ -212,7 +212,7 @@ export default function RiderProfileForm({
               </button>
             </div>
 
-            <div className="h-px w-full bg-[#D9D9D9]" aria-hidden="true" />
+            <div className="h-px w-full bg-slate-200" aria-hidden="true" />
 
             <div className="flex flex-col gap-5">
               <div className={GRID}>
@@ -231,11 +231,11 @@ export default function RiderProfileForm({
                 </Field>
 
                 <Field id="rider-phone" label="Phone Number" error={errors.phone}>
-                  <div className="flex h-[43px] items-center rounded-[12px] bg-[#F9F6F3] focus-within:[outline:2px_solid_#FF9540] focus-within:[outline-offset:-2px]">
+                  <div className="flex h-[43px] items-center rounded-[12px] bg-blue-50 focus-within:[outline:2px_solid_#2563EB] focus-within:[outline-offset:-2px]">
                     <div className="flex h-full shrink-0 items-stretch [&_button]:border-r-0 [&_button]:bg-transparent [&_button]:pl-3 [&_button]:pr-0 [&_button]:text-[12px] [&_button]:text-black/70">
                       <CountryCodeSelect value={country} onChange={setCountry} />
                     </div>
-                    <span className="ml-3 h-7 w-px shrink-0 bg-[#D9D9D9]" aria-hidden="true" />
+                    <span className="ml-3 h-7 w-px shrink-0 bg-slate-200" aria-hidden="true" />
                     <input
                       id="rider-phone"
                       type="tel"
@@ -401,7 +401,7 @@ export default function RiderProfileForm({
 
       <p className="rounded-[16px] bg-white px-4 py-3 font-sora text-[13px] text-black/70">
         Password and two-step sign-in are in{" "}
-        <Link href="/admin/my-deliveries/settings" className="font-semibold text-[#FF7100] hover:underline">
+        <Link href="/admin/my-deliveries/settings" className="font-semibold text-blue-600 hover:underline">
           Settings
         </Link>
         .

@@ -30,7 +30,7 @@ import StaffFormModal from "./StaffFormModal";
  */
 
 const FOCUS_RING =
-  "focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px]";
+  "focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px]";
 
 /**
  * Placeholder — একটাই রূপ, সব পর্দায়।
@@ -182,10 +182,10 @@ export default function StaffToolbar({
 
       {/**
        * Figma-র "+ Add New": 137×50, padding 16, gap 8, radius 100,
-       * `linear-gradient(93.36deg, #FF9540 0%, #FF70C6 145.78%)`,
+       * `linear-gradient(93.36deg, #2563EB 0%, #1E40AF 145.78%)`,
        * আইকন 20×20 stroke 1.5, লেখা Sora 600 16px সাদা।
        *
-       * ⚠️ এটা আগে solid #FF4C15 ছিল, এই যুক্তিতে যে প্রজেক্টের বাকি
+       * ⚠️ এটা আগে solid #2563EB ছিল, এই যুক্তিতে যে প্রজেক্টের বাকি
        * primary CTA-গুলো ওই রঙেই (StaffForm-এর submit, TableForm,
        * ইত্যাদি) — "নতুন gradient না বসিয়ে যা আছে তার সাথে মেলাই"।
        * যুক্তিটা ভুল ছিল: এই পাতায় ওই gradient-টা আর নতুন কিছু নয়।
@@ -207,7 +207,7 @@ export default function StaffToolbar({
       <button
         type="button"
         onClick={() => setModalOpen(true)}
-        className={`flex h-[50px] shrink-0 items-center justify-center gap-2 rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-4 font-sora text-[16px] font-semibold leading-none text-white transition-opacity hover:opacity-90 ${FOCUS_RING}`}
+        className={`flex h-[50px] shrink-0 items-center justify-center gap-2 rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-4 font-sora text-[16px] font-semibold leading-none text-white transition-opacity hover:opacity-90 ${FOCUS_RING}`}
       >
         <Plus className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
         Add New

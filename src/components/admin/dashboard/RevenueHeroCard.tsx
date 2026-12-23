@@ -78,13 +78,13 @@ export default function RevenueHeroCard({
      * 30 + 44 (উপরের সারি) + 50 + 112.92 (নিচের সারি) + 30 = 266.92।
      *
      * ⚠️ Gradient-টা `bg-gradient-to-r` নয়।
-     * Figma: `linear-gradient(93.36deg, #FF9540 0%, #FF70C6 145.78%)`
+     * Figma: `linear-gradient(93.36deg, #2563EB 0%, #1E40AF 145.78%)`
      *
      * দুটো পার্থক্য, দুটোই চোখে পড়ে:
      *   • কোণ 93.36°, 90° নয় — তাই রঙটা সামান্য তেরছাভাবে নামে
      *   • গোলাপির স্টপ **145.78%**, 100% নয় — অর্থাৎ পুরো গোলাপিটা
      *     কার্ডের ডান প্রান্তের অনেক বাইরে পড়ে, ভেতরে কখনো পৌঁছায়ই
-     *     না। আগের `to-r ... to-[#FF70C6]` ডান কিনারায় খাঁটি গোলাপি
+     *     না। আগের `to-r ... to-blue-800` ডান কিনারায় খাঁটি গোলাপি
      *     এনে ফেলত, আর কার্ডটা মকআপের চেয়ে অনেক বেশি গোলাপি দেখাত।
      *
      * ছোট পর্দায় ৫০/৩০ বাড়াবাড়ি: ৩৭৫px-এ কার্ডটা অকারণে লম্বা হয়ে
@@ -103,7 +103,7 @@ export default function RevenueHeroCard({
      * করা badge-টাও) কার্ডের কিনারা ছাড়িয়ে যেত — badge-টা তখন
      * বেঢপ/কাটা দেখাত। `p-4`-এ এই overflow-ই আর হয় না।
      */
-    <div className="relative flex flex-col gap-8 overflow-hidden rounded-[20px] bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] p-4 md:gap-[50px] md:p-[30px]">
+    <div className="relative flex flex-col gap-8 overflow-hidden rounded-[20px] bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] p-4 md:gap-[50px] md:p-[30px]">
       {/**
        * ভেতরের বাঁকানো শেপ — Figma: Vector 1400, 585×390,
        * left 367, top −1, #FFFFFF @ 10%।

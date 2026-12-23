@@ -44,7 +44,7 @@ export const metadata = { title: "Offers" };
  * gap 24):
  *
  *   Welcome header · date pill · Export Report
- *   Search by Item name + All Statuses + Create Offer
+ *   Search by product name + All Statuses + Create Offer
  *   Overview (3 tiles, own period: ?overview=)
  *   Active Product Offers (cards, category: ?cat=, 6 per page: ?page=)
  *   Add an Offer to a Product (rows, category: ?addCat=, 5 per page: ?addPage=)
@@ -273,7 +273,7 @@ export default async function AdminOffersPage({
       <div className="flex flex-col items-stretch justify-between gap-4 md:flex-row md:items-center">
         <h1 className="min-w-0 font-sora text-[22px] font-semibold leading-tight tracking-normal text-black/70 md:leading-none lg:text-[26px] xl:text-[30px]">
           Welcome Back,{" "}
-          <span className="bg-gradient-to-r from-[#FF7100] to-[#FF1CA4] bg-clip-text text-transparent">
+          <span className="bg-blue-600 hover:bg-blue-800 bg-clip-text text-transparent">
             {session.user.name ?? "there"}!
           </span>
         </h1>
@@ -290,7 +290,7 @@ export default async function AdminOffersPage({
             href="/admin/marketing"
             aria-label="Email subscribers"
             title="Email an offer to subscribers"
-            className="flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-3 font-sora text-[12px] leading-none text-black transition-colors hover:bg-black/[0.04] md:h-11 md:px-4 md:text-[14px] focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+            className="flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-3 font-sora text-[12px] leading-none text-black transition-colors hover:bg-black/[0.04] md:h-11 md:px-4 md:text-[14px] focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
           >
             <Mail className="h-4 w-4 shrink-0 text-black/70" strokeWidth={1.5} aria-hidden="true" />
             <span className="hidden min-[1100px]:inline">Email Subscribers</span>
@@ -298,7 +298,7 @@ export default async function AdminOffersPage({
           <ExportReportButton
             endpoint="/api/admin/offers/export"
             forwardParams={["q", "status", "cat"]}
-            fallbackFilename="cuisine-offers.csv"
+            fallbackFilename="dairyconnect-offers.csv"
           />
         </div>
       </div>
@@ -321,7 +321,7 @@ export default async function AdminOffersPage({
         {/* Figma: row, gap 20, three equal tiles. */}
         <div className="grid gap-4 min-[480px]:grid-cols-2 md:grid-cols-3 md:gap-5">
           {overviewTiles.map((tile) => (
-            <div key={tile.label} className="flex min-w-0 flex-col gap-5 rounded-[16px] bg-[#F9F6F3] p-4">
+            <div key={tile.label} className="flex min-w-0 flex-col gap-5 rounded-[16px] bg-blue-50 p-4">
               <div className="flex items-center justify-between gap-3">
                 <h3 className="min-w-0 font-frank-ruhl text-[18px] font-medium leading-tight text-black lg:text-[20px] lg:leading-none">
                   {tile.label}
@@ -397,7 +397,7 @@ export default async function AdminOffersPage({
               return (
                 <li
                   key={offer.id}
-                  className={`flex min-w-0 flex-col gap-4 rounded-[16px] bg-[#F9F6F3] p-3 ${
+                  className={`flex min-w-0 flex-col gap-4 rounded-[16px] bg-blue-50 p-3 ${
                     state === "ended" ? "opacity-80" : ""
                   }`}
                 >
@@ -506,14 +506,14 @@ export default async function AdminOffersPage({
               : "Every product on the menu already has an offer."}
           </p>
         ) : (
-          // Figma: column, gap 16; each row #F9F6F3, radius 16, padding 16.
+          // Figma: column, gap 16; each row #EFF6FF, radius 16, padding 16.
           <ul className="flex flex-col gap-4">
             {addItems.map((item) => {
               const product = toProduct(item);
               return (
                 <li
                   key={item.id}
-                  className="flex min-w-0 items-center justify-between gap-3 rounded-[16px] bg-[#F9F6F3] p-3 min-[480px]:gap-4 min-[480px]:p-4"
+                  className="flex min-w-0 items-center justify-between gap-3 rounded-[16px] bg-blue-50 p-3 min-[480px]:gap-4 min-[480px]:p-4"
                 >
                   <div className="flex min-w-0 items-center gap-3 min-[480px]:gap-4">
                     <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-[12px] bg-white min-[480px]:h-[60px] min-[480px]:w-[60px]">
@@ -579,7 +579,7 @@ function ListFooter({
   return (
     <div className="flex flex-col gap-3 min-[640px]:flex-row min-[640px]:items-center min-[640px]:justify-between">
       <p className="flex items-center gap-2 font-sora text-[12px] leading-[15px] text-black/70">
-        <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF9540]" />
+        <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
         <span>
           Showing{" "}
           <span className="font-semibold text-black">

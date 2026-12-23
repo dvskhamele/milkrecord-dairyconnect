@@ -47,7 +47,7 @@ export default function StockBar({
           className="h-2.5 w-full overflow-hidden rounded-full bg-white"
           style={{
             backgroundImage:
-              "repeating-linear-gradient(55deg, #F9F6F3 0 2px, #FFFFFF 2px 6px)",
+              "repeating-linear-gradient(55deg, #EFF6FF 0 2px, #FFFFFF 2px 6px)",
           }}
           role="progressbar"
           aria-valuenow={Math.round(percent)}

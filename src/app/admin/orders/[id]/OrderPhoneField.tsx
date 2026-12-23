@@ -42,7 +42,7 @@ export default function OrderPhoneField({
         ) : null}
         <span>{match.dial}</span>
       </span>
-      <span aria-hidden="true" className="h-7 w-px shrink-0 bg-[#D9D9D9]" />
+      <span aria-hidden="true" className="h-7 w-px shrink-0 bg-slate-200" />
       <span className="break-all">{phone}</span>
     </span>
   );

@@ -63,14 +63,14 @@ const AccountMenu = () => {
       <div className="flex items-center gap-2 3xl:gap-3 2xl:gap-3 xl:gap-2 lg:gap-2 md:gap-2">
         <Link
           href="/login"
-          className="text-[#2C6252] font-semibold whitespace-nowrap 3xl:text-[15px] 2xl:text-[14px] xl:text-[13px] lg:text-[12px] md:text-[12px] text-[10px] hover:text-[#FF4C15] transition-colors"
+          className="text-[#2C6252] font-semibold whitespace-nowrap 3xl:text-[15px] 2xl:text-[14px] xl:text-[13px] lg:text-[12px] md:text-[12px] text-[10px] hover:text-blue-600 transition-colors"
         >
           Login
         </Link>
         <span className="text-gray-300">|</span>
         <Link
           href="/register"
-          className="bg-[#FF4C15] text-white font-semibold whitespace-nowrap rounded-sm 3xl:text-[15px] 2xl:text-[14px] xl:text-[13px] lg:text-[12px] md:text-[12px] text-[10px] 3xl:px-4 2xl:px-3 xl:px-3 lg:px-2 px-2 3xl:py-2 2xl:py-2 xl:py-1.5 py-1 hover:bg-orange-600 transition-colors"
+          className="bg-blue-600 text-white font-semibold whitespace-nowrap rounded-sm 3xl:text-[15px] 2xl:text-[14px] xl:text-[13px] lg:text-[12px] md:text-[12px] text-[10px] 3xl:px-4 2xl:px-3 xl:px-3 lg:px-2 px-2 3xl:py-2 2xl:py-2 xl:py-1.5 py-1 hover:bg-blue-800 transition-colors"
         >
           Sign Up
         </Link>
@@ -85,7 +85,7 @@ const AccountMenu = () => {
     <div className="relative" ref={menuRef}>
       <button
         onClick={() => setIsOpen((prev) => !prev)}
-        className="flex items-center gap-1.5 3xl:gap-2 text-[#2C6252] hover:text-[#FF4C15] transition-colors"
+        className="flex items-center gap-1.5 3xl:gap-2 text-[#2C6252] hover:text-blue-600 transition-colors"
         aria-expanded={isOpen}
         aria-haspopup="true"
         type="button"

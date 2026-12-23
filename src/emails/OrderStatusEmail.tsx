@@ -16,7 +16,7 @@ import EmailLogo from "@/emails/EmailLogo";
  * "Your order is on its way / delivered / cancelled" — the "Order Updates"
  * switch on Profile Details (lib/send-order-status-email.ts).
  *
- * Same look as the other CuisineFood emails (see ReviewReplyEmail.tsx): logo,
+ * Same look as the other DairyConnect emails (see ReviewReplyEmail.tsx): logo,
  * heading, short text, a cream box, one orange button.
  */
 export interface OrderStatusEmailProps {
@@ -32,7 +32,7 @@ export interface OrderStatusEmailProps {
   settingsUrl: string | null;
 }
 
-const ORANGE = "#FF9540";
+const ORANGE = "#2563EB";
 
 export default function OrderStatusEmail({
   firstName,
@@ -82,7 +82,7 @@ export default function OrderStatusEmail({
 
           <Section
             style={{
-              backgroundColor: "#F9F6F3",
+              backgroundColor: "#EFF6FF",
               borderRadius: "12px",
               padding: "16px",
               margin: "20px 0",
@@ -130,7 +130,7 @@ export default function OrderStatusEmail({
           <Hr style={{ borderColor: "#e5e7eb", margin: "24px 0" }} />
 
           <Text style={{ fontSize: "12px", color: "#9ca3af", margin: 0 }}>
-            You&apos;re getting this because you ordered from CuisineFood.
+            You&apos;re getting this because you ordered from DairyConnect.
             {settingsUrl && (
               <>
                 {" "}

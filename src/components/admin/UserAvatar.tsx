@@ -3,7 +3,7 @@ import { UserRound } from "lucide-react";
 /**
  * src/components/admin/UserAvatar.tsx
  *
- * সারির ছবি — Figma: 60×60, radius 12, BG #F9F6F3।
+ * সারির ছবি — Figma: 60×60, radius 12, BG #EFF6FF।
  *
  * আগে admin/users/page.tsx-এ inline `Avatar` নামে ছিল। নতুন
  * admin/staff redesign-এর Figma-তেও সারির ছবি হুবহু একই মাপ ও
@@ -44,11 +44,11 @@ export default function UserAvatar({ src, name }: { src: string | null; name: st
 
   return (
     /**
-     * পটভূমি সাদা, #F9F6F3 নয় — যদিও Figma-তে বাক্সটা cream।
+     * পটভূমি সাদা, #EFF6FF নয় — যদিও Figma-তে বাক্সটা cream।
      *
      * Figma-তে ওর উপরে সবসময় একটা ছবি বসে, তাই রঙটা কখনো দেখাই
      * যায় না। আমাদের এখানে ছবি না থাকলে সেটাই দেখা যাবে — আর সারির
-     * পটভূমিও #F9F6F3 হওয়ায় বাক্সটা একেবারে মিলিয়ে যেত, ফলে
+     * পটভূমিও #EFF6FF হওয়ায় বাক্সটা একেবারে মিলিয়ে যেত, ফলে
      * silhouette-টা শূন্যে ভাসত। সাদা রাখায় জায়গাটা একটা "খালি
      * ছবির ঘর" বলে বোঝা যায়।
      */

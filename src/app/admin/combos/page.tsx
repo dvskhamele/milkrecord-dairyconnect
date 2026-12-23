@@ -19,7 +19,7 @@ const PAGE_SIZE = 5;
  * Manage the home page "Combo Deals". Same shell as Categories: welcome
  * header → search + Add → list → pagination.
  *
- * A combo is a bundle of existing menu items. It has no price field: the home
+ * A combo is a bundle of existing products. It has no price field: the home
  * page prices it from the items' current menu prices and live offers, so a
  * discount is set by putting an offer on the items (Offers page).
  */
@@ -125,7 +125,7 @@ export default async function AdminCombosPage({
       <div className="flex flex-col items-stretch justify-between gap-4 md:flex-row md:items-center">
         <h1 className="min-w-0 font-sora text-[22px] font-semibold leading-tight tracking-normal text-black/70 md:leading-none lg:text-[26px] xl:text-[30px]">
           Welcome Back,{" "}
-          <span className="bg-gradient-to-r from-[#FF7100] to-[#FF1CA4] bg-clip-text text-transparent">
+          <span className="bg-blue-600 hover:bg-blue-800 bg-clip-text text-transparent">
             {session.user.name ?? "there"}!
           </span>
         </h1>
@@ -175,7 +175,7 @@ export default async function AdminCombosPage({
         {totalPages > 1 && (
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="flex items-center gap-1.5 font-sora text-[12px] leading-[15px] text-[#121212]/60">
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF9540]" aria-hidden="true" />
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
               Showing{" "}
               <span className="font-semibold text-black">
                 {start + 1}–{start + data.length}

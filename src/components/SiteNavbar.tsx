@@ -33,7 +33,7 @@ import { useCart } from "@/context/CartContext";
  *
  * Figma "Frame 2147236005" spec:
  * - Outer row (Frame 2147236004): 1280px wide, justify-between, items-center
- * - Logo (icon 40x40 + "CuisineFood" wordmark, gap 12px) — wordmark is BLACK
+ * - Logo (icon 40x40 + "DairyConnect" wordmark, gap 12px) — wordmark is BLACK
  *   here (#000000), unlike the footer where it's orange.
  * - Nav links (Frame 2147235235): Home / Menu / Our Chefs / Reservation,
  *   gap 30px. NOTE: the CSS export only accounts for these 4 items
@@ -48,7 +48,7 @@ import { useCart } from "@/context/CartContext";
  *
  * FIX (bg mismatch): the parent frame in Figma (`sections_css.txt`,
  * "Frame 2147236004" — the one wrapping the black top bar + this navbar
- * + the hero content) has `background: #F9F6F3`. This component was
+ * + the hero content) has `background: #EFF6FF`. This component was
  * previously transparent, so it fell through to whatever the page/layout
  * background happened to be (white in production) instead of the cream
  * tone. Setting the bg explicitly here means the navbar is correct
@@ -95,9 +95,9 @@ const accountLinks = [
 
 const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Menu", href: "/menu" },
-  { label: "Our Chefs", href: "/chefs" },
-  { label: "Reservation", href: "/reservation" },
+  { label: "Products", href: "/menu" },
+  { label: "How it works", href: "/#how" },
+  { label: "FAQs", href: "/#faq" },
 ];
 
 export default function Navbar() {
@@ -176,7 +176,7 @@ export default function Navbar() {
     session?.user?.name || session?.user?.email?.split("@")[0] || "Account";
 
   return (
-    <header className="w-full bg-[#F9F6F3]">
+    <header className="w-full bg-white">
       <div className="mx-auto flex w-full max-w-[1280px] flex-col items-start gap-[30px] px-4 pt-5 md:px-10 xl:px-0">
         {/* Row: logo + nav links + auth/cart buttons */}
         {/* ⚠️ Smaller gaps and wordmark below 390px: when signed in, the
@@ -184,23 +184,23 @@ export default function Navbar() {
             scrolled sideways. From 390px up it's the Figma size. */}
         <div
           ref={mobileRef}
-          className="relative flex w-full items-center justify-between gap-2 min-[390px]:gap-6"
+          className="relative flex w-full items-center justify-between gap-2 min-[460px]:gap-6"
         >
           {/* Logo */}
           <Link
             href="/"
-            className="flex min-w-0 shrink-0 items-center gap-1.5 min-[390px]:gap-3"
+            className="flex min-w-0 items-center gap-1.5 min-[460px]:gap-3"
           >
             <Image
               src="/logo.svg"
-              alt="CuisineFood logo"
+              alt="DairyConnect logo"
               width={40}
               height={40}
-              className="h-9 w-9 min-[390px]:h-10 min-[390px]:w-10"
+              className="h-7 w-7 shrink-0 min-[360px]:h-9 min-[360px]:w-9 min-[460px]:h-10 min-[460px]:w-10"
               priority
             />
-            <span className="font-frank-ruhl text-[20px] font-bold leading-[1.26] tracking-[-0.01em] text-black min-[390px]:text-[28px]">
-              CuisineFood
+            <span className="font-frank-ruhl text-[13px] font-bold leading-[1.26] tracking-[-0.025em] text-blue-800 min-[360px]:text-[16px] min-[390px]:text-[19px] min-[460px]:text-[23px]">
+              DairyConnect
             </span>
           </Link>
 
@@ -212,9 +212,9 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`font-sora text-[18px] leading-[1.6] transition-colors hover:text-black focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] ${
+                  className={`font-sora text-[15px] leading-[1.6] transition-colors hover:text-black focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] ${
                     isActive
-                      ? "font-semibold text-[#141921]"
+                      ? "font-semibold text-slate-900"
                       : "font-normal text-black/70"
                   }`}
                 >
@@ -229,7 +229,7 @@ export default function Navbar() {
             {status === "loading" ? (
               // Session still resolving — avoid a Login/SignUp flash
               // right before it turns into the avatar.
-              <div className="h-[46px] w-[46px] animate-pulse rounded-full bg-black/10" />
+              <div className="hidden h-[46px] w-[46px] min-[640px]:block animate-pulse rounded-full bg-black/10" />
             ) : session ? (
               // No `relative` here: the dropdown anchors to the whole row, so
               // on a 320px phone it opens inside the screen, not off the left.
@@ -243,7 +243,7 @@ export default function Navbar() {
                   aria-haspopup="menu"
                   aria-expanded={menuOpen}
                   aria-label="Account menu"
-                  className="flex h-[42px] items-center gap-2 rounded-full border border-black/10 bg-white pl-1 pr-1 transition-colors min-[390px]:h-[46px] min-[390px]:pr-3 hover:bg-black/[0.03] focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+                  className="flex h-[42px] items-center gap-2 rounded-full border border-black/10 bg-white px-0 min-[460px]:px-1 transition-colors min-[390px]:h-[46px] min-[640px]:pr-3 hover:bg-black/[0.03] focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
                 >
                   {session.user?.image ? (
                     <Image
@@ -255,7 +255,7 @@ export default function Navbar() {
                       className="h-[38px] w-[38px] shrink-0 rounded-full object-cover"
                     />
                   ) : (
-                    <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-black font-sora text-[14px] font-semibold text-white">
+                    <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-blue-800 font-sora text-[14px] font-semibold text-white">
                       {displayName.charAt(0).toUpperCase()}
                     </span>
                   )}
@@ -327,7 +327,7 @@ export default function Navbar() {
                           />
                           Manager Panel
                         </Link>
-                        <p className="px-3.5 pb-1 pt-2 font-sora text-[11px] font-semibold uppercase tracking-wide text-[#2C6252]">
+                        <p className="px-3.5 pb-1 pt-2 font-sora text-[11px] font-semibold uppercase tracking-wide text-[#1E40AF]">
                           Owner
                         </p>
                       </>
@@ -396,7 +396,7 @@ export default function Navbar() {
               <>
                 <Link
                   href="/login"
-                  className="hidden h-[46px] items-center justify-center rounded-full border border-black px-5 min-[420px]:flex font-sora text-[16px] font-semibold leading-[1.3] text-black transition-opacity hover:opacity-70 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+                  className="hidden h-[46px] items-center justify-center rounded-full border border-black px-5 min-[420px]:flex font-sora text-[16px] font-semibold leading-[1.3] text-black transition-opacity hover:opacity-70 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
                 >
                   Log In
                 </Link>
@@ -410,7 +410,7 @@ export default function Navbar() {
                  */}
                 <Link
                   href="/register"
-                  className="hidden h-[46px] items-center justify-center rounded-full bg-gradient-to-r from-[#FF9540] to-[#FF70C6] px-5 min-[640px]:flex font-sora text-[16px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+                  className="hidden h-[46px] items-center justify-center rounded-full bg-blue-600 hover:bg-blue-800 px-5 min-[640px]:flex font-sora text-[16px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
                 >
                   Sign Up
                 </Link>
@@ -425,13 +425,13 @@ export default function Navbar() {
              */}
             <Link
               href="/carts"
-              aria-label={cartCount > 0 ? `Cart, ${cartCount} items` : "Cart"}
-              className="relative flex h-[42px] w-[42px] items-center justify-center rounded-full bg-black transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] min-[390px]:h-[46px] min-[390px]:w-[46px]"
+              aria-label={cartCount > 0 ? `Cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}` : "Cart"}
+              className="relative flex h-[42px] w-[42px] items-center justify-center rounded-full bg-blue-800 transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] min-[390px]:h-[46px] min-[390px]:w-[46px]"
             >
               <FaShoppingCart className="h-[18px] w-[18px] text-white" />
               {/* Badge only renders when there's actually something in the cart */}
               {cartCount > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#FF9540] px-1 font-sora text-[10px] font-semibold text-white">
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-blue-600 px-1 font-sora text-[10px] font-semibold text-white">
                   {cartCount}
                 </span>
               )}
@@ -448,7 +448,7 @@ export default function Navbar() {
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
               aria-controls="site-mobile-menu"
-              className="flex h-[42px] w-[42px] items-center justify-center rounded-full border border-black/15 bg-white text-black transition-colors hover:bg-black/[0.04] focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] min-[390px]:h-[46px] min-[390px]:w-[46px] lg:hidden"
+              className="flex h-[42px] w-[42px] items-center justify-center rounded-full border border-black/15 bg-white text-black transition-colors hover:bg-black/[0.04] focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] min-[390px]:h-[46px] min-[390px]:w-[46px] lg:hidden"
             >
               {mobileOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -475,7 +475,7 @@ export default function Navbar() {
                     aria-current={isActive ? "page" : undefined}
                     className={`rounded-[14px] px-4 py-3 font-sora text-[16px] transition-colors hover:bg-black/[0.05] ${
                       isActive
-                        ? "bg-[#F9F6F3] font-semibold text-[#141921]"
+                        ? "bg-blue-50 font-semibold text-slate-900"
                         : "text-black/75"
                     }`}
                   >
@@ -495,7 +495,7 @@ export default function Navbar() {
                   <Link
                     href="/register"
                     onClick={() => setMobileOpen(false)}
-                    className="flex h-[46px] items-center justify-center rounded-full bg-gradient-to-r from-[#FF9540] to-[#FF70C6] font-sora text-[15px] font-semibold text-white"
+                    className="flex h-[46px] items-center justify-center rounded-full bg-blue-600 hover:bg-blue-800 font-sora text-[15px] font-semibold text-white"
                   >
                     Sign Up
                   </Link>

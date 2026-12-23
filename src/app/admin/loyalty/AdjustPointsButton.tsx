@@ -88,7 +88,7 @@ export default function AdjustPointsButton({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex h-8 shrink-0 items-center justify-center rounded-full border border-black px-3 font-sora text-[12px] font-semibold leading-none text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+        className="flex h-8 shrink-0 items-center justify-center rounded-full border border-black px-3 font-sora text-[12px] font-semibold leading-none text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
       >
         Adjust
       </button>
@@ -115,7 +115,7 @@ export default function AdjustPointsButton({
           <span className="font-semibold text-black">{points.toLocaleString("en-US")}</span> points.
         </p>
 
-        <div className="flex gap-1 rounded-full bg-[#F9F6F3] p-1" role="group" aria-label="Add or deduct">
+        <div className="flex gap-1 rounded-full bg-blue-50 p-1" role="group" aria-label="Add or deduct">
           <button type="button" className={tab(mode === "add")} aria-pressed={mode === "add"} onClick={() => setMode("add")}>
             Add points
           </button>

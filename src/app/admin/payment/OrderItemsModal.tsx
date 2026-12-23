@@ -18,7 +18,7 @@ export type TransactionItem = {
  *     প্রতিটা পদ একটা সাদা pill (radius 100, উচ্চতা 60, padding 16):
  *       বাঁয়ে 28px কালো গোলে ক্রমিক সংখ্যা + "Juicy Burger × 1"
  *       ডানে দাম
- *     1px #D9D9D9 রেখা
+ *     1px #E2E8F0 রেখা
  *     নিচে: 7px কমলা বিন্দু + "Uber Eats - Cash on Delivery" | "Total: $210.50"
  *
  * ⚠️ modal-টা প্রতিটা সারিতে আলাদা করে mount হয়, তাই `<dialog>`-গুলো
@@ -72,7 +72,7 @@ export default function OrderItemsModal({
         /* ⚠️ ছোট পর্দায় 44px উঁচু আর পুরো চওড়া — পাশের Paid ব্যাজের
            সমান, তাই দুটো একসাথে একজোড়া বোতামের মতো দেখায়। ৪৪px
            আঙুলের ন্যূনতম নিরাপদ মাপও। */
-        className="flex h-[44px] w-full items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-5 font-sora text-[13px] font-semibold leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] min-[640px]:h-9 xl:w-auto"
+        className="flex h-[44px] w-full items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-5 font-sora text-[13px] font-semibold leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] min-[640px]:h-9 xl:w-auto"
       >
         View
       </button>
@@ -104,7 +104,7 @@ export default function OrderItemsModal({
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F9F6F3] text-black transition-colors hover:bg-black/10 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-black transition-colors hover:bg-black/10 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
             >
               <svg
                 className="h-6 w-6"
@@ -120,7 +120,7 @@ export default function OrderItemsModal({
             </button>
           </div>
 
-          <div className="flex flex-col gap-5 rounded-[20px] bg-[#F9F6F3] p-4 md:gap-6">
+          <div className="flex flex-col gap-5 rounded-[20px] bg-blue-50 p-4 md:gap-6">
             {/* ⚠️ লম্বা অর্ডারে তালিকাটা নিজের ভেতরে scroll করে — modal-টা
                 পর্দার বাইরে বেড়ে গেলে নিচের মোট আর বন্ধ করার বোতাম
                 দুটোই নাগালের বাইরে চলে যেত। */}
@@ -148,13 +148,13 @@ export default function OrderItemsModal({
               ))}
             </div>
 
-            <hr className="border-0 border-t border-[#D9D9D9]" />
+            <hr className="border-0 border-t border-slate-200" />
 
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="flex min-w-0 items-center gap-3">
                 <span
                   aria-hidden="true"
-                  className="h-[7px] w-[7px] shrink-0 rounded-full bg-[#FF9540]"
+                  className="h-[7px] w-[7px] shrink-0 rounded-full bg-blue-600"
                 />
                 <span className="min-w-0 truncate font-sora text-[14px] leading-none text-black/70 md:text-[16px]">
                   {channelLabel} - {paymentLabel}

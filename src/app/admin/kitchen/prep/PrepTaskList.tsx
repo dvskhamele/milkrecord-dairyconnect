@@ -117,7 +117,7 @@ export default function PrepTaskList({
             return (
               <li
                 key={row.id}
-                className="group flex min-h-[66px] items-center justify-between gap-6 rounded-[16px] bg-[#F9F6F3] px-3 py-[13px]"
+                className="group flex min-h-[66px] items-center justify-between gap-6 rounded-[16px] bg-blue-50 px-3 py-[13px]"
               >
                 <div className="flex min-w-0 items-center gap-4">
                   {taskId ? (
@@ -127,7 +127,7 @@ export default function PrepTaskList({
                       disabled={busy[taskId]}
                       aria-pressed={done}
                       aria-label={done ? `Mark “${row.label}” as not done` : `Mark “${row.label}” as done`}
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white transition-transform hover:scale-105 disabled:opacity-60 focus:outline-none focus-visible:[outline:2px_solid_#FF9540]"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white transition-transform hover:scale-105 disabled:opacity-60 focus:outline-none focus-visible:[outline:2px_solid_#2563EB]"
                     >
                       {tick}
                     </button>
@@ -161,7 +161,7 @@ export default function PrepTaskList({
                       aria-label={`Delete “${row.label}”`}
                       // Not in the Figma: a task typed by mistake needs a way
                       // out. Quiet until hover/focus so the rows still match.
-                      className="flex h-8 w-8 items-center justify-center rounded-full text-black/50 opacity-100 transition hover:bg-white hover:text-[#D72A37] focus:outline-none focus-visible:[outline:2px_solid_#FF9540] md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 disabled:opacity-40"
+                      className="flex h-8 w-8 items-center justify-center rounded-full text-black/50 opacity-100 transition hover:bg-white hover:text-[#D72A37] focus:outline-none focus-visible:[outline:2px_solid_#2563EB] md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 disabled:opacity-40"
                     >
                       <Trash2 className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                     </button>

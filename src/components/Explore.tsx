@@ -78,7 +78,7 @@ const Explore = () => {
                   }}
                 >
                   <span className="inline-flex sm:hidden 3xl:block 2xl:block xl:block lg:block md:block">
-                    <span className="text-[#FF4C15] whitespace-nowrap">
+                    <span className="text-blue-600 whitespace-nowrap">
                       Experience the perfect blend of taste and joy—
                     </span>
                   </span>
@@ -88,7 +88,7 @@ const Explore = () => {
                 </p>
               </Motion.div>
 
-              <p className="text-[7px] text-[#FF4C15] whitespace-nowrap 3xl:hidden 2xl:hidden xl:hidden lg:hidden md:hidden sm:block">
+              <p className="text-[7px] text-blue-600 whitespace-nowrap 3xl:hidden 2xl:hidden xl:hidden lg:hidden md:hidden sm:block">
                 Experience the perfect blend
               </p>
               <p className="text-[5px] text-[#AAAAAA] whitespace-nowrap 3xl:hidden 2xl:hidden xl:hidden lg:hidden md:hidden sm:block mt-1">

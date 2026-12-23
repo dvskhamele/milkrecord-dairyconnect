@@ -238,7 +238,7 @@ function ViewSupplierModalContent({ open, onClose, supplierId, onEdit }: Props) 
             <>
               {/* পরিচয়ের ব্লক — Staff modal-এর মতোই cream কার্ড, শুধু
                   ছবি ছাড়া (সরবরাহকারীর কোনো ছবি-ঘর নেই)। */}
-              <div className="flex flex-col gap-1 rounded-[16px] bg-[#F9F6F3] p-4">
+              <div className="flex flex-col gap-1 rounded-[16px] bg-blue-50 p-4">
                 <p className="font-frank-ruhl text-[20px] font-medium leading-[1.2] text-black">
                   {supplier.name}
                 </p>

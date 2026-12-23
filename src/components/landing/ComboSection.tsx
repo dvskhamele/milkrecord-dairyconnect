@@ -12,7 +12,7 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
  * src/components/landing/ComboSection.tsx
  *
  * Figma Frame 2147236006 — "Combo Deals": column, padding 100px 80px,
- * gap 60, BG #F9F6F3।
+ * gap 60, BG #EFF6FF।
  *
  * কার্ডের গড়ন Signature-এর কার্ডের প্রায় হুবহু (একই 416×, padding
  * 12/12/20, radius 30), তিনটে জিনিস বাড়তি:
@@ -33,7 +33,7 @@ export default function ComboSection({ deals }: { deals: ComboDeal[] }) {
   if (deals.length === 0) return null;
 
   return (
-    <section className="bg-[#F9F6F3] px-4 py-16 md:px-10 md:py-20 xl:px-20 xl:py-[100px]">
+    <section className="bg-blue-50 px-4 py-16 md:px-10 md:py-20 xl:px-20 xl:py-[100px]">
       <div className="mx-auto flex max-w-[1280px] flex-col gap-10 xl:gap-[60px]">
         {/* Frame 2147235253: column, align center, gap 16। */}
         <div className="flex flex-col items-center gap-4">
@@ -45,7 +45,7 @@ export default function ComboSection({ deals }: { deals: ComboDeal[] }) {
             transition={{ duration: 0.5, ease: EASE }}
             className="flex items-center gap-1.5 rounded-full bg-white px-4 py-2.5 font-sora text-[12px] font-normal leading-[1.3] text-black md:text-[14px]"
           >
-            <span className="h-2 w-2 shrink-0 rounded-full bg-[#FF9540]" aria-hidden="true" />
+            <span className="h-2 w-2 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
             Combo Deals
           </motion.span>
 
@@ -58,12 +58,11 @@ export default function ComboSection({ deals }: { deals: ComboDeal[] }) {
             className="flex max-w-[872px] flex-col items-center gap-4 xl:gap-5"
           >
             <h2 className="text-center font-frank-ruhl text-[28px] font-semibold leading-[1.14] tracking-[-0.01em] text-black md:text-[40px] lg:text-[52px] xl:text-[64px]">
-              Meet Our Perfect Matches: Curated Combo Meals
+              Shop Combo Offers
             </h2>
 
             <p className="max-w-[672px] text-center font-sora text-[14px] font-normal leading-[1.6] text-black/70 md:text-[16px]">
-              Why choose just one? We&apos;ve paired our chef-crafted favorites together so you can
-              get the best flavors, the best variety, and the best value all in one go.
+              Browse current bundles and check what’s included.
             </p>
           </motion.div>
         </div>
@@ -81,8 +80,8 @@ export default function ComboSection({ deals }: { deals: ComboDeal[] }) {
                  radius 30, সাদা। */
               className="flex flex-col gap-4 rounded-[30px] bg-white p-3 pb-5"
             >
-              {/* Frame 2147225236: ছবির ঘর, radius 24, BG #F9F6F3। */}
-              <div className="relative aspect-[392/240] w-full overflow-hidden rounded-[24px] bg-[#F9F6F3]">
+              {/* Frame 2147225236: ছবির ঘর, radius 24, BG #EFF6FF। */}
+              <div className="relative aspect-[392/240] w-full overflow-hidden rounded-[24px] bg-blue-50">
                 {deal.image ? (
                   /* `unoptimized` — same as FoodCard: images come from
                      Supabase / arbitrary hosts. */
@@ -124,7 +123,7 @@ export default function ComboSection({ deals }: { deals: ComboDeal[] }) {
 
                 {/* Frame 2147235205: 114×30 — ডান-উপরে। */}
                 <span className="absolute right-3 top-3 rounded-full bg-white px-3 py-2 font-sora text-[12px] font-normal leading-none text-black">
-                  Food Available
+                  Available
                 </span>
               </div>
 
@@ -139,10 +138,10 @@ export default function ComboSection({ deals }: { deals: ComboDeal[] }) {
 
                     {deal.rating && (
                     <span className="flex shrink-0 items-center gap-1 font-sora text-[14px] font-normal leading-none text-black xl:text-[16px]">
-                      {/* ⚠️ `fill` আর `stroke` দুটোই #FF9540 — শুধু
+                      {/* ⚠️ `fill` আর `stroke` দুটোই #2563EB — শুধু
                           `text-` দিলে lucide-এর তারা ফাঁপা থাকত। */}
                       <Star
-                        className="h-4 w-4 fill-[#FF9540] text-[#FF9540]"
+                        className="h-4 w-4 fill-blue-600 text-blue-600"
                         strokeWidth={1.5}
                         aria-hidden="true"
                       />
@@ -157,7 +156,7 @@ export default function ComboSection({ deals }: { deals: ComboDeal[] }) {
                       {deal.chips.map((chip) => (
                         <li
                           key={chip}
-                          className="whitespace-nowrap rounded-[30px] bg-[#F9F6F3] px-2 py-1 font-sora text-[11px] font-normal leading-[1.5] text-black/70 xl:text-[12px]"
+                          className="whitespace-nowrap rounded-[30px] bg-blue-50 px-2 py-1 font-sora text-[11px] font-normal leading-[1.5] text-black/70 xl:text-[12px]"
                         >
                           {chip}
                         </li>
@@ -183,7 +182,7 @@ export default function ComboSection({ deals }: { deals: ComboDeal[] }) {
                       className="flex items-center gap-1.5 font-sora text-[13px] font-normal leading-[1.5] text-black xl:text-[14px]"
                     >
                       <CircleCheck
-                        className="h-4 w-4 shrink-0 text-[#FF9540]"
+                        className="h-4 w-4 shrink-0 text-blue-600"
                         strokeWidth={1.8}
                         aria-hidden="true"
                       />
@@ -230,7 +229,7 @@ export default function ComboSection({ deals }: { deals: ComboDeal[] }) {
                       লেখা Sora 600 16px সাদা। */}
                   <ComboOrderButton
                     combo={deal}
-                    className="flex h-[46px] items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-6 font-sora text-[14px] font-semibold leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] xl:h-[52px] xl:text-[16px]"
+                    className="flex h-[46px] items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-6 font-sora text-[14px] font-semibold leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] xl:h-[52px] xl:text-[16px]"
                   />
                 </div>
               </div>

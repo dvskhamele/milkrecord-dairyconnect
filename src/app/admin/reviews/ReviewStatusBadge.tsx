@@ -4,7 +4,7 @@
  * use the same amber and red pills as the Orders page statuses.
  */
 const STATUS_STYLES: Record<string, string> = {
-  PENDING: "bg-[#FFF2DA] text-[#FF9E00]",
+  PENDING: "bg-blue-100 text-[#FF9E00]",
   APPROVED: "bg-[#E8FFEC] text-[#0ECF00]",
   REJECTED: "bg-[#FFE9EC] text-[#FF3F5C]",
 };

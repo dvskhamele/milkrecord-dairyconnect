@@ -40,7 +40,7 @@ const STATUS_OPTIONS = [
 const CARD = "flex min-w-0 flex-col gap-5 rounded-[20px] bg-white p-4 min-[480px]:p-5 md:p-[30px]";
 const CARD_TITLE = "font-frank-ruhl text-[24px] font-semibold leading-none text-black xl:text-[30px]";
 const PRIMARY =
-  "flex h-[50px] w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-4 font-sora text-[15px] font-semibold leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50 md:text-[16px]";
+  "flex h-[50px] w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-4 font-sora text-[15px] font-semibold leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50 md:text-[16px]";
 
 const noopSubscribe = () => () => {};
 
@@ -219,7 +219,7 @@ export default function ActiveDeliveries({
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search by customer name, order ID..."
           aria-label="Search your deliveries"
-          className="h-[50px] w-full text-ellipsis rounded-full bg-white pl-11 pr-4 font-sora text-[16px] leading-none text-black/80 placeholder:text-[13px] placeholder:text-black/70 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px] min-[480px]:placeholder:text-[16px]"
+          className="h-[50px] w-full text-ellipsis rounded-full bg-white pl-11 pr-4 font-sora text-[16px] leading-none text-black/80 placeholder:text-[13px] placeholder:text-black/70 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px] min-[480px]:placeholder:text-[16px]"
         />
       </div>
       <FilterMenu surface="white" value={status} options={STATUS_OPTIONS} onSelect={setStatus} ariaLabel="Filter by status" />
@@ -231,7 +231,7 @@ export default function ActiveDeliveries({
       <div className="flex flex-col gap-6">
         {toolbar}
         <div className="flex flex-col items-center gap-4 rounded-[20px] bg-white p-8 text-center md:p-12">
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#F9F6F3]">
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-blue-50">
             <ShoppingBag className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />
           </span>
           <p className="font-sora text-[14px] text-black/70">No active delivery right now.</p>
@@ -271,7 +271,7 @@ export default function ActiveDeliveries({
               >
                 <span
                   aria-hidden="true"
-                  className={`h-2 w-2 shrink-0 rounded-full ${d.status === "OUT_FOR_DELIVERY" ? "bg-[#FF7100]" : "bg-[#C77C00]"}`}
+                  className={`h-2 w-2 shrink-0 rounded-full ${d.status === "OUT_FOR_DELIVERY" ? "bg-blue-600" : "bg-[#C77C00]"}`}
                 />
                 <span className="min-w-0 truncate">
                   {formatOrderId(d.orderId)} · {d.customerName.split(" ")[0]}
@@ -419,7 +419,7 @@ function DeliveryView({
             href={navigateUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-10 items-center gap-2 rounded-full bg-white px-4 font-sora text-[13px] font-semibold text-black shadow-[0_4px_16px_rgba(0,0,0,0.15)] hover:bg-[#F9F6F3] md:h-11 md:text-[14px]"
+            className="flex h-10 items-center gap-2 rounded-full bg-white px-4 font-sora text-[13px] font-semibold text-black shadow-[0_4px_16px_rgba(0,0,0,0.15)] hover:bg-blue-50 md:h-11 md:text-[14px]"
           >
             <Navigation className="h-4 w-4" aria-hidden="true" />
             Navigate
@@ -435,9 +435,9 @@ function DeliveryView({
           </h2>
           <ol className="relative flex flex-col gap-4">
             {/* the grey rail behind the ticks */}
-            <span aria-hidden="true" className="absolute bottom-8 left-[27px] top-8 w-[2px] bg-[#D9D9D9]" />
+            <span aria-hidden="true" className="absolute bottom-8 left-[27px] top-8 w-[2px] bg-slate-200" />
             {steps.map((step) => (
-              <li key={step.label} className="relative flex items-center gap-2.5 rounded-[16px] bg-[#F9F6F3] p-4">
+              <li key={step.label} className="relative flex items-center gap-2.5 rounded-[16px] bg-blue-50 p-4">
                 {step.done ? (
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0ECF00]" aria-hidden="true">
                     <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
@@ -445,7 +445,7 @@ function DeliveryView({
                     </svg>
                   </span>
                 ) : (
-                  <span className="h-6 w-6 shrink-0 rounded-full border-2 border-[#D9D9D9] bg-white" aria-hidden="true" />
+                  <span className="h-6 w-6 shrink-0 rounded-full border-2 border-slate-200 bg-white" aria-hidden="true" />
                 )}
                 <span className="flex min-w-0 flex-col gap-2">
                   <span className={`font-frank-ruhl text-[16px] font-semibold leading-none ${step.done ? "text-black" : "text-black/45"}`}>
@@ -507,7 +507,7 @@ function DeliveryView({
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="flex items-center gap-3 font-sora text-[14px] leading-none text-black/70 md:text-[16px]">
-                <span aria-hidden="true" className="h-[7px] w-[7px] rounded-full bg-[#FF9540]" />
+                <span aria-hidden="true" className="h-[7px] w-[7px] rounded-full bg-blue-600" />
                 Our Own Delivery
               </span>
               <span className="font-frank-ruhl text-[16px] font-medium leading-none text-black/70">
@@ -516,7 +516,7 @@ function DeliveryView({
             </div>
             <div className="flex flex-wrap gap-2 font-sora text-[12px] leading-none md:text-[13px]">
               {d.paymentMethod === "COD" ? (
-                <span className="rounded-full bg-[#FFF2DA] px-3 py-2 text-[#8A5A00]">Collect {d.totalAmount} in cash</span>
+                <span className="rounded-full bg-blue-100 px-3 py-2 text-[#8A5A00]">Collect {d.totalAmount} in cash</span>
               ) : (
                 <span className="rounded-full bg-[#E5EDFF] px-3 py-2 text-[#0063B0]">Already paid — nothing to collect</span>
               )}
@@ -530,7 +530,7 @@ function DeliveryView({
               Customer
             </h2>
             <div className="flex min-w-0 items-center gap-4">
-              <span className="flex h-[60px] w-[60px] shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-[#F9F6F3]">
+              <span className="flex h-[60px] w-[60px] shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-blue-50">
                 {d.customerImage ? (
                   // eslint-disable-next-line @next/next/no-img-element -- Google/Supabase avatar, any allowed host
                   <img src={d.customerImage} alt="" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
@@ -599,7 +599,7 @@ function LocationNotice({
   return (
     <div className="flex flex-col gap-3 rounded-[16px] border border-[#FFD9B8] bg-[#FFF7EF] p-4 min-[640px]:flex-row min-[640px]:items-center min-[640px]:justify-between">
       <p className="flex items-start gap-2.5 font-sora text-[13px] leading-[1.6] text-[#8A4300] md:text-[14px]">
-        <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#FF7100]" strokeWidth={1.5} aria-hidden="true" />
+        <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" strokeWidth={1.5} aria-hidden="true" />
         <span>
           {status === "unsupported"
             ? "This browser can't share location. Open this page on your phone to show customers where you are."

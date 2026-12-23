@@ -11,7 +11,7 @@ import {
 } from "@/lib/menu-status-filter";
 
 /**
- * Figma: "Search by Food Name..." (white, 50px, full width) + "All
+ * Figma: "Search by Product Name..." (white, 50px, full width) + "All
  * Statuses ⌄" (white pill). Same build as the Menu page's MenuToolbar, so
  * both search boxes feel identical.
  *
@@ -67,9 +67,9 @@ export default function InsightsToolbar({ status }: { status: MenuStatusFilter }
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search by Food Name..."
+          placeholder="Search by Product Name..."
           aria-label="Search insights by food name"
-          className="h-[50px] w-full text-ellipsis rounded-full bg-white pl-10 pr-4 font-sora text-[16px] font-normal leading-none text-black/70 placeholder:text-[12px] placeholder:text-black/70 min-[480px]:pl-11 min-[480px]:placeholder:text-[14px] md:placeholder:text-[16px] focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px]"
+          className="h-[50px] w-full text-ellipsis rounded-full bg-white pl-10 pr-4 font-sora text-[16px] font-normal leading-none text-black/70 placeholder:text-[12px] placeholder:text-black/70 min-[480px]:pl-11 min-[480px]:placeholder:text-[14px] md:placeholder:text-[16px] focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px]"
         />
       </div>
 

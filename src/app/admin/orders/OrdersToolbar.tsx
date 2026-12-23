@@ -89,7 +89,7 @@ export default function OrdersToolbar({ status }: { status: OrderStatusFilter })
           aria-label="Search orders by customer name, email or order ID"
           /* ইনপুট ১৬px, placeholder ১২ — iOS Safari ১৬px-এর কম
              font-size-এর ইনপুটে ট্যাপ করলে পুরো পাতা zoom করে দেয়। */
-          className="h-[50px] w-full text-ellipsis rounded-full bg-white pl-10 pr-4 font-sora text-[16px] font-normal leading-none text-black/70 placeholder:text-[12px] placeholder:text-black/70 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px] min-[480px]:pl-11 min-[480px]:placeholder:text-[14px] md:placeholder:text-[16px]"
+          className="h-[50px] w-full text-ellipsis rounded-full bg-white pl-10 pr-4 font-sora text-[16px] font-normal leading-none text-black/70 placeholder:text-[12px] placeholder:text-black/70 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px] min-[480px]:pl-11 min-[480px]:placeholder:text-[14px] md:placeholder:text-[16px]"
         />
       </div>
 

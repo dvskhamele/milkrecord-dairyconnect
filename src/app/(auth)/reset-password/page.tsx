@@ -18,7 +18,7 @@ import { PASSWORD_RULES_MESSAGE } from "@/lib/validations/password";
 import PasswordRulesHint from "@/components/PasswordRulesHint";
 
 const PILL_BUTTON =
-  "w-full h-[48px] xl:h-[56px] px-4 md:px-6 flex items-center justify-center bg-gradient-to-r from-[#FF9540] to-[#FF70C6] text-[#F9F6F3] rounded-full font-sora font-semibold text-[16px] leading-[160%] hover:opacity-95 active:scale-[0.99] transition disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap";
+  "w-full h-[48px] xl:h-[56px] px-4 md:px-6 flex items-center justify-center bg-blue-600 hover:bg-blue-800 text-blue-50 rounded-full font-sora font-semibold text-[16px] leading-[160%] hover:opacity-95 active:scale-[0.99] transition disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap";
 
 /**
  * login/forgot-password page-এর দুই-panel কাঠামো।
@@ -30,9 +30,9 @@ const PILL_BUTTON =
  */
 function AuthShell({ children }: { children: React.ReactNode }) {
   return (
-    /* Page — Figma mobile frame: 320px wide, BG #F9F6F3, padding 20px top/bottom
+    /* Page — Figma mobile frame: 320px wide, BG #EFF6FF, padding 20px top/bottom
        ও 16px left/right (px-4 py-5)। */
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#F9F6F3] flex items-center justify-center px-4 py-5 lg:px-4 lg:py-10">
+    <div className="min-h-screen w-full overflow-x-hidden bg-blue-50 flex items-center justify-center px-4 py-5 lg:px-4 lg:py-10">
       {/* Wrapper — mobile-এ শুধু grid holder, নিজের background/padding নেই।
           Figma mobile-এ card মাত্র একটাই (288px white)। lg থেকে এটিই Figma
           desktop outer card (1280×894, radius 30, padding 20, gap 20)।
@@ -59,11 +59,11 @@ function AuthShell({ children }: { children: React.ReactNode }) {
             // forgot-password page-এর সাথে একই ছবি — ইচ্ছাকৃতভাবে। ব্যবহারকারী
             // ওই page থেকেই email হয়ে এখানে আসেন, তাই একই ছবি দেখলে বোঝা যায়
             // এটা একই প্রবাহের পরের ধাপ। login-এ pizza, register-এ burger।
-            src="https://res.cloudinary.com/dzi3u164c/image/upload/v1791631611/e07f2ff3501ab463298a1af3cfd6da761f10b803_sxhz7m.jpg"
-            alt="Great food, delivered with care"
+            src="/dairy.svg"
+            alt="Milk, curd and butter"
             fill
             priority
-            className="object-cover"
+            className="object-contain bg-blue-100"
             sizes="(min-width: 1024px) 50vw, 100vw"
           />
 
@@ -71,11 +71,11 @@ function AuthShell({ children }: { children: React.ReactNode }) {
               logo-টা যাতে যেকোনো ছবির উপর পড়া যায়। px নয়, শতাংশ: lg (940px)
               আর xl (1000px)-এ panel-এর উচ্চতা আলাদা, fixed 232px দিলে অনুপাত
               দুই breakpoint-এ মিলত না। */}
-          <div className="absolute top-0 left-0 right-0 h-[26%] bg-gradient-to-b from-black from-10% via-black/70 via-45% to-transparent" />
+          <div className="absolute top-0 left-0 right-0 h-[26%] bg-gradient-to-b from-blue-950 from-10% via-black/70 via-45% to-transparent" />
 
           {/* Bottom scrim — Figma: Rectangle 610×549, অর্থাৎ panel height-এর ~64%।
               ইচ্ছে করেই inset-0 নয়, যাতে ছবির মাঝের অংশ পরিষ্কার থাকে। */}
-          <div className="absolute bottom-0 left-0 right-0 h-[64%] bg-gradient-to-t from-black from-15% via-black/75 via-45% to-transparent" />
+          <div className="absolute bottom-0 left-0 right-0 h-[64%] bg-gradient-to-t from-blue-950 from-15% via-black/75 via-45% to-transparent" />
 
           <Link
             href="/"
@@ -84,29 +84,29 @@ function AuthShell({ children }: { children: React.ReactNode }) {
           >
             <Image
               src="/logo.svg"
-              alt="CuisineFood Logo"
+              alt="DairyConnect Logo"
               width={40}
               height={40}
               className="w-9 h-9 xl:w-10 xl:h-10"
             />
             <span className="font-frank-ruhl font-bold text-[26px] xl:text-[30px] leading-[126%] tracking-[-0.01em] text-white">
-              CuisineFood
+              DairyConnect
             </span>
           </Link>
 
           <div className="absolute bottom-6 left-6 right-6 xl:bottom-10 xl:left-[50px] xl:right-[50px] z-10 text-white text-center">
             <h2 className="font-frank-ruhl text-[30px] xl:text-[38px] font-semibold leading-[114%] tracking-[-0.01em] text-white">
-              Great Food, Delivered
+              Fresh Dairy, Delivered
               <br />
-              With Care
+              to Your Doorstep.
             </h2>
             <p className="font-sora font-normal text-[12px] leading-[160%] tracking-normal text-white/80 mt-3 xl:mt-4 max-w-sm mx-auto">
-              Sign in to track your orders, save your favorite dishes, and get
-              personalized offers from CuisineFood.
+              Sign in to track your orders, save your dairy essentials, and get
+              personalized offers from DairyConnect.
             </p>
 
             <div className="mt-6 xl:mt-8 grid grid-cols-3 gap-2 xl:gap-[13.45px] w-full">
-              <div className="min-w-0 bg-[#F9F6F3] rounded-[14px] h-[64px] xl:h-[73px] px-2 xl:px-[30px] flex flex-col items-center justify-center gap-1.5 xl:gap-2">
+              <div className="min-w-0 bg-blue-50 rounded-[14px] h-[64px] xl:h-[73px] px-2 xl:px-[30px] flex flex-col items-center justify-center gap-1.5 xl:gap-2">
                 <div className="font-sora font-semibold text-[13px] xl:text-[14px] leading-[120%] tracking-normal text-[#000000] whitespace-nowrap">
                   50K+
                 </div>
@@ -114,7 +114,7 @@ function AuthShell({ children }: { children: React.ReactNode }) {
                   Happy Guests
                 </div>
               </div>
-              <div className="min-w-0 bg-[#F9F6F3] rounded-[14px] h-[64px] xl:h-[73px] px-2 xl:px-[30px] flex flex-col items-center justify-center gap-1.5 xl:gap-2">
+              <div className="min-w-0 bg-blue-50 rounded-[14px] h-[64px] xl:h-[73px] px-2 xl:px-[30px] flex flex-col items-center justify-center gap-1.5 xl:gap-2">
                 <div className="font-sora font-semibold text-[13px] xl:text-[14px] leading-[120%] tracking-normal text-[#000000] whitespace-nowrap">
                   4.9
                 </div>
@@ -122,7 +122,7 @@ function AuthShell({ children }: { children: React.ReactNode }) {
                   Average Rating
                 </div>
               </div>
-              <div className="min-w-0 bg-[#F9F6F3] rounded-[14px] h-[64px] xl:h-[73px] px-2 xl:px-[30px] flex flex-col items-center justify-center gap-1.5 xl:gap-2">
+              <div className="min-w-0 bg-blue-50 rounded-[14px] h-[64px] xl:h-[73px] px-2 xl:px-[30px] flex flex-col items-center justify-center gap-1.5 xl:gap-2">
                 <div className="font-sora font-semibold text-[13px] xl:text-[14px] leading-[120%] tracking-normal text-[#000000] whitespace-nowrap">
                   24/7
                 </div>
@@ -135,7 +135,7 @@ function AuthShell({ children }: { children: React.ReactNode }) {
         </div>
 
         {/* Form panel — login page-এর সাথে অভিন্ন কাঠামো */}
-        <div className="w-full min-w-0 h-full bg-white rounded-[20px] p-5 md:p-8 lg:bg-[#F9F6F3] lg:rounded-[30px] lg:p-0 lg:px-8 lg:py-10 xl:px-[50px] xl:py-[30px] flex flex-col lg:justify-center lg:overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="w-full min-w-0 h-full bg-white rounded-[20px] p-5 md:p-8 lg:bg-blue-50 lg:rounded-[30px] lg:p-0 lg:px-8 lg:py-10 xl:px-[50px] xl:py-[30px] flex flex-col lg:justify-center lg:overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {/* mobile-এ 320px frame মানে content ঠিক 248px (288 - 20 - 20)। xl-এ 510px */}
           <div className="w-full max-w-[510px] mx-auto">{children}</div>
         </div>
@@ -288,7 +288,7 @@ function ResetPasswordForm() {
             New Password <span className="text-red-500">*</span>
           </label>
           <div className="relative">
-            {/* Input — Figma mobile: height 40px, radius 12, bg #F9F6F3।
+            {/* Input — Figma mobile: height 40px, radius 12, bg #EFF6FF।
                 lg থেকে white + border, কারণ তখন panel-টা cream — না দিলে
                 input আর background একই রঙ হয়ে মিলিয়ে যেত। */}
             <input
@@ -300,13 +300,13 @@ function ResetPasswordForm() {
               minLength={8}
               autoComplete="new-password"
               aria-describedby="reset-password-rules"
-              className="w-full h-[40px] md:h-[50px] bg-[#F9F6F3] lg:bg-white border-0 lg:border lg:border-gray-200 px-3.5 pr-11 rounded-xl text-black placeholder-black/35 text-[14px] md:text-[15px] focus:outline-none focus:ring-2 focus:ring-[#2C6252]/30 transition-shadow"
+              className="w-full h-[40px] md:h-[50px] bg-blue-50 lg:bg-white border-0 lg:border lg:border-gray-200 px-3.5 pr-11 rounded-xl text-black placeholder-black/35 text-[14px] md:text-[15px] focus:outline-none focus:ring-2 focus:ring-blue-600/30 transition-shadow"
               placeholder="Min 8 characters"
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-black/40 hover:text-black/70 p-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6252]/30"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-black/40 hover:text-black/70 p-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30"
               aria-label={showPassword ? "Hide password" : "Show password"}
               aria-pressed={showPassword}
             >
@@ -358,7 +358,7 @@ function ResetPasswordForm() {
             required
             minLength={8}
             autoComplete="new-password"
-            className="w-full h-[40px] md:h-[50px] bg-[#F9F6F3] lg:bg-white border-0 lg:border lg:border-gray-200 px-3.5 rounded-xl text-black placeholder-black/35 text-[14px] md:text-[15px] focus:outline-none focus:ring-2 focus:ring-[#2C6252]/30 transition-shadow"
+            className="w-full h-[40px] md:h-[50px] bg-blue-50 lg:bg-white border-0 lg:border lg:border-gray-200 px-3.5 rounded-xl text-black placeholder-black/35 text-[14px] md:text-[15px] focus:outline-none focus:ring-2 focus:ring-blue-600/30 transition-shadow"
             placeholder="Type it again"
           />
         </div>

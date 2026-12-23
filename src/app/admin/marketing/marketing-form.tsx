@@ -60,7 +60,7 @@ const SECTION_TITLE =
   "font-frank-ruhl text-[18px] font-medium leading-[1.6] text-black";
 const HELP = "mt-1.5 font-sora text-[12px] leading-[1.5] text-black/60";
 
-const GRADIENT = "bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)]";
+const GRADIENT = "bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)]";
 
 const LIMITS = { subject: 150, headline: 120, message: 5000, ctaText: 40 };
 
@@ -113,7 +113,7 @@ export default function MarketingForm({
     setMessage(
       `Treat yourself: ${offer.title} is now ${offer.newPrice} instead of ${offer.oldPrice}.\n` +
         (offer.membersOnly
-          ? "This one is just for members — sign in to your CuisineFood account when you order.\n"
+          ? "This one is just for members — sign in to your DairyConnect account when you order.\n"
           : "") +
         "Order online in a few taps, or drop by and enjoy it fresh.",
     );
@@ -221,7 +221,7 @@ export default function MarketingForm({
       <section className={CARD}>
         <div className="flex flex-col gap-3 min-[560px]:flex-row min-[560px]:items-center min-[560px]:justify-between">
           <h2 className={CARD_TITLE}>Email Subscribers</h2>
-          <span className="flex h-10 w-fit shrink-0 items-center gap-2 rounded-full bg-[#F9F6F3] px-4 font-sora text-[14px] leading-none text-black">
+          <span className="flex h-10 w-fit shrink-0 items-center gap-2 rounded-full bg-blue-50 px-4 font-sora text-[14px] leading-none text-black">
             <Users
               className="h-4 w-4 text-black/70"
               strokeWidth={1.5}
@@ -262,7 +262,7 @@ export default function MarketingForm({
             options={offerOptions}
           />
           {mismatch && (
-            <div className="flex flex-col gap-3 rounded-[12px] bg-[#FFF2DA] p-3 min-[560px]:flex-row min-[560px]:items-center min-[560px]:justify-between">
+            <div className="flex flex-col gap-3 rounded-[12px] bg-blue-100 p-3 min-[560px]:flex-row min-[560px]:items-center min-[560px]:justify-between">
               <p className="font-sora text-[12px] leading-[1.5] text-black">
                 Your text still talks about{" "}
                 <span className="font-semibold">{textOffer!.title}</span>, but
@@ -273,7 +273,7 @@ export default function MarketingForm({
               <button
                 type="button"
                 onClick={() => fillFromOffer(featured!)}
-                className="h-9 shrink-0 whitespace-nowrap rounded-full bg-black px-4 font-sora text-[12px] font-semibold leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+                className="h-9 shrink-0 whitespace-nowrap rounded-full bg-black px-4 font-sora text-[12px] font-semibold leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
               >
                 Use {featured!.title} text
               </button>
@@ -446,13 +446,13 @@ export default function MarketingForm({
           <h2 className="font-frank-ruhl text-[22px] font-semibold leading-none text-black">
             Preview
           </h2>
-          <span className="rounded-full bg-[#F9F6F3] px-3 py-2 font-sora text-[12px] leading-none text-black/70">
+          <span className="rounded-full bg-blue-50 px-3 py-2 font-sora text-[12px] leading-none text-black/70">
             Live
           </span>
         </div>
 
         {/* How it looks in the inbox */}
-        <div className="flex items-center gap-3 rounded-[16px] bg-[#F9F6F3] p-3">
+        <div className="flex items-center gap-3 rounded-[16px] bg-blue-50 p-3">
           <span
             className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${GRADIENT} font-frank-ruhl text-[18px] font-semibold text-white`}
             aria-hidden="true"
@@ -461,7 +461,7 @@ export default function MarketingForm({
           </span>
           <div className="flex min-w-0 flex-col gap-1">
             <span className="font-sora text-[12px] font-semibold leading-none text-black">
-              CuisineFood
+              DairyConnect
             </span>
             <span className="truncate font-sora text-[13px] leading-tight text-black">
               {subject || "Your subject line"}
@@ -473,7 +473,7 @@ export default function MarketingForm({
         </div>
 
         {/* The email itself — same order and colours as OfferBroadcastEmail */}
-        <div className="rounded-[16px] bg-[#F9F6F3] p-3 min-[480px]:p-4">
+        <div className="rounded-[16px] bg-blue-50 p-3 min-[480px]:p-4">
           <div className="overflow-hidden rounded-[16px] bg-white">
             <div
               className={`${GRADIENT} flex flex-col items-center gap-3 px-5 py-6 text-center`}
@@ -481,7 +481,7 @@ export default function MarketingForm({
               {/* Wordmark only — the orange logo mark disappeared into the
                   orange gradient behind it. */}
               <span className="font-frank-ruhl text-[22px] font-bold leading-none text-white">
-                CuisineFood
+                DairyConnect
               </span>
               <span className="rounded-full bg-white px-3 py-1.5 font-sora text-[10px] font-semibold uppercase tracking-[0.06em] text-black">
                 {featured
@@ -512,7 +512,7 @@ export default function MarketingForm({
 
             {featured && (
               <div className="px-5 pt-2">
-                <div className="flex flex-col gap-2 rounded-[14px] bg-[#F9F6F3] p-2.5">
+                <div className="flex flex-col gap-2 rounded-[14px] bg-blue-50 p-2.5">
                   {featured.imageUrl && (
                     <div className="relative aspect-[295/200] w-full overflow-hidden rounded-[10px] bg-white">
                       <Image
@@ -554,7 +554,7 @@ export default function MarketingForm({
             <div className="mx-5 border-t border-[#EFE9E3] pb-5 pt-3">
               <p className="font-sora text-[10px] leading-[1.5] text-black/50">
                 You&apos;re receiving this email because you opted in to offers
-                and updates from CuisineFood. Unsubscribe link added
+                and updates from DairyConnect. Unsubscribe link added
                 automatically.
               </p>
             </div>

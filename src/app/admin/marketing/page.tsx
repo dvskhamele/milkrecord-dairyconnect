@@ -88,7 +88,7 @@ export default async function MarketingPage() {
       <div className="flex flex-col items-stretch justify-between gap-4 md:flex-row md:items-center">
         <h1 className="min-w-0 font-sora text-[22px] font-semibold leading-tight tracking-normal text-black/70 md:leading-none lg:text-[26px] xl:text-[30px]">
           Welcome Back,{" "}
-          <span className="bg-gradient-to-r from-[#FF7100] to-[#FF1CA4] bg-clip-text text-transparent">
+          <span className="bg-blue-600 hover:bg-blue-800 bg-clip-text text-transparent">
             {session.user.name ?? "there"}!
           </span>
         </h1>
@@ -107,7 +107,7 @@ export default async function MarketingPage() {
           </span>
           <Link
             href="/admin/offers"
-            className="flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-black px-4 font-sora text-[12px] font-semibold leading-none text-white transition-opacity hover:opacity-90 md:h-11 md:text-[14px] focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+            className="flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-black px-4 font-sora text-[12px] font-semibold leading-none text-white transition-opacity hover:opacity-90 md:h-11 md:text-[14px] focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
           >
             <ArrowLeft className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
             Back to Offers

@@ -25,15 +25,15 @@ type ReviewStatus = "PENDING" | "APPROVED" | "REJECTED";
  *   REJECTED → Accept · Delete
  *
  * "Reply" opens a small form right here; the app emails the answer to the
- * customer from CuisineFood's own address (POST /api/admin/reviews/[id]/reply,
+ * customer from DairyConnect's own address (POST /api/admin/reviews/[id]/reply,
  * through Resend). It used to be a `mailto:` link, which on most staff PCs
  * opened an Outlook that was never set up. Only shown when the customer
  * has an email address.
  */
 const OUTLINE =
-  "flex h-10 min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-black px-4 font-sora text-[14px] font-normal leading-none text-black transition-colors hover:bg-black/[0.04] disabled:opacity-50 md:flex-none xl:h-[50px] xl:text-[16px] focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]";
+  "flex h-10 min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-black px-4 font-sora text-[14px] font-normal leading-none text-black transition-colors hover:bg-black/[0.04] disabled:opacity-50 md:flex-none xl:h-[50px] xl:text-[16px] focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]";
 const DANGER =
-  "flex h-10 min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#D72A37] px-4 font-sora text-[14px] font-normal leading-none text-white transition-opacity hover:opacity-90 disabled:opacity-50 md:flex-none xl:h-[50px] xl:text-[16px] focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]";
+  "flex h-10 min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#D72A37] px-4 font-sora text-[14px] font-normal leading-none text-white transition-opacity hover:opacity-90 disabled:opacity-50 md:flex-none xl:h-[50px] xl:text-[16px] focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]";
 
 export default function ReviewActions({
   reviewId,
@@ -222,16 +222,16 @@ export default function ReviewActions({
         }
       >
         {/* What they wrote, so staff answer the right thing. */}
-        <div className="flex flex-col gap-2 rounded-[12px] bg-[#F9F6F3] p-4">
+        <div className="flex flex-col gap-2 rounded-[12px] bg-blue-50 p-4">
           <p className="font-sora text-[12px] leading-[1.4] text-black/70">
             {customerName} · {itemTitle}
           </p>
           <p
-            className="font-sora text-[16px] leading-none tracking-[2px] text-[#FF9540]"
+            className="font-sora text-[16px] leading-none tracking-[2px] text-blue-600"
             aria-label={`${rating} out of 5 stars`}
           >
             {"★".repeat(rating)}
-            <span className="text-[#FF9540]/30">{"★".repeat(5 - rating)}</span>
+            <span className="text-blue-600/30">{"★".repeat(5 - rating)}</span>
           </p>
           {comment && (
             <p className="break-words font-sora text-[13px] italic leading-[1.5] text-black">
@@ -255,7 +255,7 @@ export default function ReviewActions({
           />
           <p className="mt-1.5 font-sora text-[12px] leading-[1.4] text-black/70">
             Sent by email to <span className="text-black">{customerEmail}</span>{" "}
-            from CuisineFood.
+            from DairyConnect.
           </p>
         </div>
 

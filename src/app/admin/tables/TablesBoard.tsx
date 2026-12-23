@@ -198,7 +198,7 @@ export default function TablesBoard({ tables }: { tables: TableRow[] }) {
         </div>
 
         {visible.length === 0 ? (
-          <p className="rounded-[16px] bg-[#F9F6F3] px-4 py-10 text-center font-sora text-[13px] text-black/50">
+          <p className="rounded-[16px] bg-blue-50 px-4 py-10 text-center font-sora text-[13px] text-black/50">
             {/* ⚠️ `tables` ইতিমধ্যেই খোঁজা-ছাঁকা হয়ে আসে, তাই এটা খালি
                 হওয়ার মানে হয় সত্যিই কোনো টেবিল নেই, নয়তো খোঁজায় কিছু
                 মেলেনি — দুটো আলাদা কথা, আর staff-কে জানানো দরকার
@@ -244,8 +244,8 @@ export default function TablesBoard({ tables }: { tables: TableRow[] }) {
                     aria-current={number === safePage ? "page" : undefined}
                     className={`h-8 min-w-8 rounded-full px-2 font-sora text-[12px] font-medium transition-colors ${
                       number === safePage
-                        ? "bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] text-white"
-                        : "bg-[#F9F6F3] text-black/60 hover:text-black"
+                        ? "bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] text-white"
+                        : "bg-blue-50 text-black/60 hover:text-black"
                     }`}
                   >
                     {number}
@@ -379,7 +379,7 @@ function TableCard({
   }
 
   return (
-    <article className="flex flex-col gap-3 rounded-[20px] bg-[#F9F6F3] p-4">
+    <article className="flex flex-col gap-3 rounded-[20px] bg-blue-50 p-4">
       {/* উপরের সারি: নাম + আসন, ডানে দুটো গোল বোতাম আর অবস্থা। */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1.5">
@@ -656,8 +656,8 @@ function TableFormModal({
                 }}
                 className={`flex h-[43px] items-center justify-center rounded-[12px] font-sora text-[14px] font-medium transition-colors ${
                   selected
-                    ? "bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] text-white"
-                    : "bg-[#F9F6F3] text-black/70 hover:text-black"
+                    ? "bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] text-white"
+                    : "bg-blue-50 text-black/70 hover:text-black"
                 }`}
               >
                 {preset === 10 ? "10+" : preset}
@@ -693,7 +693,7 @@ function TableFormModal({
           <button
             type="button"
             onClick={() => setCustomOpen(true)}
-            className="mt-2 font-sora text-[12px] font-medium text-[#FF7100] hover:underline"
+            className="mt-2 font-sora text-[12px] font-medium text-blue-600 hover:underline"
           >
             Enter another number
           </button>
@@ -714,7 +714,7 @@ function TableFormModal({
       {/* ⚠️ নিষ্ক্রিয় করার ফলটা আগেই বলে দেওয়া — ছাপা QR কোড হঠাৎ
           কাজ না করলে staff বুঝতেই পারতেন না কেন। */}
       {!isActive && (
-        <p className="rounded-[12px] bg-[#FF9540]/10 px-3 py-2 font-sora text-[12px] leading-[1.5] text-[#9A5B12]">
+        <p className="rounded-[12px] bg-blue-600/10 px-3 py-2 font-sora text-[12px] leading-[1.5] text-[#9A5B12]">
           An inactive table can&apos;t be reserved, and its printed QR code stops working.
         </p>
       )}

@@ -42,7 +42,7 @@ const SECTION_TITLE = "font-frank-ruhl text-[18px] font-medium leading-[1.6] tex
 // Figma: the read-only "New Price" / "Old Price" boxes look like the other
 // fields, just not editable.
 const READ_ONLY_BOX =
-  "flex h-[43px] w-full items-center rounded-[12px] bg-[#F9F6F3] px-3 font-sora text-[12px] leading-[1.6] text-black/70";
+  "flex h-[43px] w-full items-center rounded-[12px] bg-blue-50 px-3 font-sora text-[12px] leading-[1.6] text-black/70";
 
 const TYPE_OPTIONS = [
   { value: "PERCENT", label: "Percentage (%)" },
@@ -219,7 +219,7 @@ function OfferForm({
 
       {mode.kind === "create" ? (
         visibleProducts.length === 0 ? (
-          <p className="rounded-[16px] bg-[#F9F6F3] p-4 font-sora text-[12px] leading-[1.6] text-black/70">
+          <p className="rounded-[16px] bg-blue-50 p-4 font-sora text-[12px] leading-[1.6] text-black/70">
             {products.length === 0
               ? "Every product already has an offer. Edit or remove one to add another."
               : "No product matches that search."}
@@ -367,7 +367,7 @@ function OfferForm({
 
 /**
  * Figma Frame 2147236305: row, space-between, padding 16, radius 16, BG
- * #F9F6F3; the chosen one gets a 1px black border and a black tick.
+ * #EFF6FF; the chosen one gets a 1px black border and a black tick.
  */
 function ProductRow({
   product,
@@ -419,7 +419,7 @@ function ProductRow({
     </>
   );
 
-  const shell = `flex w-full items-center justify-between gap-4 rounded-[16px] border bg-[#F9F6F3] p-3 min-[480px]:p-4 ${
+  const shell = `flex w-full items-center justify-between gap-4 rounded-[16px] border bg-blue-50 p-3 min-[480px]:p-4 ${
     selected ? "border-black" : "border-transparent"
   }`;
 
@@ -431,7 +431,7 @@ function ProductRow({
       role="radio"
       aria-checked={selected}
       onClick={onSelect}
-      className={`${shell} transition-colors hover:border-black/30 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]`}
+      className={`${shell} transition-colors hover:border-black/30 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]`}
     >
       {body}
     </button>

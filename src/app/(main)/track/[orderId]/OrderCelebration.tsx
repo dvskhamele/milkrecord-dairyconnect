@@ -197,14 +197,14 @@ export default function OrderCelebration({
             <Link
               href="/"
               onClick={dismiss}
-              className="flex h-[46px] shrink-0 min-[420px]:flex-1 items-center justify-center rounded-full border border-black px-5 font-sora text-[15px] font-semibold leading-none text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] md:text-[16px]"
+              className="flex h-[46px] shrink-0 min-[420px]:flex-1 items-center justify-center rounded-full border border-black px-5 font-sora text-[15px] font-semibold leading-none text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] md:text-[16px]"
             >
               Go to Home
             </Link>
             <button
               type="button"
               onClick={() => setStep("review")}
-              className="flex h-[46px] shrink-0 min-[420px]:flex-1 items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-5 font-sora text-[15px] font-semibold leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] md:text-[16px]"
+              className="flex h-[46px] shrink-0 min-[420px]:flex-1 items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-5 font-sora text-[15px] font-semibold leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] md:text-[16px]"
             >
               Food Review
             </button>
@@ -215,11 +215,11 @@ export default function OrderCelebration({
           <div className="flex w-full max-w-[579px] flex-col items-center gap-6">
             <div className="flex flex-col items-center gap-[30px]">
               {/* Figma "Frame 2147236204": 90px cream গোল, ভেতরে 44px তারা। */}
-              <span className="flex h-[70px] w-[70px] items-center justify-center rounded-full bg-[#F9F6F3] md:h-[90px] md:w-[90px]">
+              <span className="flex h-[70px] w-[70px] items-center justify-center rounded-full bg-blue-50 md:h-[90px] md:w-[90px]">
                 <svg
                   className="h-9 w-9 md:h-11 md:w-11"
                   viewBox="0 0 24 24"
-                  fill="#FF9540"
+                  fill="#2563EB"
                   aria-hidden="true"
                 >
                   <path d="M12 2.5l2.9 5.88 6.49.95-4.7 4.58 1.11 6.46L12 17.33l-5.8 3.05 1.1-6.46-4.69-4.58 6.49-.95L12 2.5Z" />
@@ -267,14 +267,14 @@ export default function OrderCelebration({
               rows={4}
               aria-label="Your food experience"
               placeholder="Type here your food experience...."
-              className="h-[121px] w-full resize-none rounded-[12px] bg-[#F9F6F3] p-3 font-sora text-[13px] leading-[1.6] text-black placeholder:text-black/70 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px] md:text-[14px]"
+              className="h-[121px] w-full resize-none rounded-[12px] bg-blue-50 p-3 font-sora text-[13px] leading-[1.6] text-black placeholder:text-black/70 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px] md:text-[14px]"
             />
 
             <div className="flex w-full max-w-[333px] flex-col gap-2 min-[420px]:flex-row">
               <button
                 type="button"
                 onClick={dismiss}
-                className="flex h-[46px] shrink-0 min-[420px]:flex-1 items-center justify-center rounded-full border border-black px-5 font-sora text-[15px] font-semibold leading-none text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] md:text-[16px]"
+                className="flex h-[46px] shrink-0 min-[420px]:flex-1 items-center justify-center rounded-full border border-black px-5 font-sora text-[15px] font-semibold leading-none text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] md:text-[16px]"
               >
                 Skip
               </button>
@@ -285,7 +285,7 @@ export default function OrderCelebration({
                    (orderReviewSchema), তাই এখানে আটকানো মানে একটা অকারণ
                    round trip আর একটা error toast কম। */
                 disabled={submitting || !canSubmit}
-                className="flex h-[46px] shrink-0 min-[420px]:flex-1 items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-5 font-sora text-[15px] font-semibold leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] disabled:opacity-50 md:text-[16px]"
+                className="flex h-[46px] shrink-0 min-[420px]:flex-1 items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-5 font-sora text-[15px] font-semibold leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] disabled:opacity-50 md:text-[16px]"
               >
                 {submitting ? "Sending…" : "Submit"}
               </button>
@@ -333,7 +333,7 @@ function DishRatings({
           return (
             <li
               key={dish.menuItemId}
-              className="flex flex-col gap-2 rounded-[12px] bg-[#F9F6F3] p-3 min-[420px]:flex-row min-[420px]:items-center min-[420px]:justify-between"
+              className="flex flex-col gap-2 rounded-[12px] bg-blue-50 p-3 min-[420px]:flex-row min-[420px]:items-center min-[420px]:justify-between"
             >
               <span className="flex min-w-0 items-center gap-3">
                 {/* ⚠️ রাইডারের ছবি গোল (মানুষ), খাবারের ছবি গোলাকার-চৌকো। আর
@@ -381,13 +381,13 @@ function DishRatings({
                     aria-checked={current === value}
                     aria-label={`${value} star${value === 1 ? "" : "s"}`}
                     onClick={() => onRate(dish.menuItemId, value)}
-                    className="flex h-9 w-9 items-center justify-center rounded-full transition-transform hover:scale-110 focus:outline-none focus-visible:[outline:2px_solid_#FF9540]"
+                    className="flex h-9 w-9 items-center justify-center rounded-full transition-transform hover:scale-110 focus:outline-none focus-visible:[outline:2px_solid_#2563EB]"
                   >
                     <svg
                       viewBox="0 0 24 24"
                       className="h-6 w-6"
-                      fill={value <= current ? "#FF9540" : "none"}
-                      stroke="#FF9540"
+                      fill={value <= current ? "#2563EB" : "none"}
+                      stroke="#2563EB"
                       strokeWidth={1.5}
                       strokeLinejoin="round"
                       aria-hidden="true"
@@ -426,7 +426,7 @@ function CelebrationArt() {
         <path
           d="M173.8 109.6 A38.2 38.2 0 0 1 165.9 134.5 L150.4 154.8 A38.2 38.2 0 0 1 128.3 168.8 L103.4 174.3 A38.2 38.2 0 0 1 77.5 170.9 L54.8 159.1 A38.2 38.2 0 0 1 37.2 139.8 L27.4 116.2 A38.2 38.2 0 0 1 26.3 90.1 L33.9 65.8 A38.2 38.2 0 0 1 49.8 45.0 L71.4 31.3 A38.2 38.2 0 0 1 96.9 25.7 L122.2 29.0 A38.2 38.2 0 0 1 145.4 41.1 L162.7 59.9 A38.2 38.2 0 0 1 172.7 84.0 Z"
           fill="#FFFFFF"
-          stroke="#FA7F12"
+          stroke="#1E40AF"
           strokeWidth="12.2"
           strokeLinejoin="round"
           strokeLinecap="round"
@@ -434,14 +434,14 @@ function CelebrationArt() {
         <path
           d="M74 101l18 19 34-38"
           fill="none"
-          stroke="#FA7F12"
+          stroke="#1E40AF"
           strokeWidth="12.2"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
       </g>
 
-      {/* confetti — কমলা #FA7F12, গোলাপি #FF70C6 */}
+      {/* confetti — কমলা #1E40AF, গোলাপি #1E40AF */}
       <path
         d="M54 39c8-12 20-14 27-6s18 6 27-6"
         stroke="#FF5E07"
@@ -456,23 +456,23 @@ function CelebrationArt() {
       />
       <path
         d="M4 118c8-10 17-11 22-4s12 4 16-4"
-        stroke="#FF70C6"
+        stroke="#1E40AF"
         strokeWidth="4.7"
         strokeLinecap="round"
       />
       <path
         d="M283 220c7-9 15-10 20-4s11 3 14-4"
-        stroke="#FF70C6"
+        stroke="#1E40AF"
         strokeWidth="4.7"
         strokeLinecap="round"
       />
-      <circle cx="50" cy="91" r="6.3" fill="#FF70C6" />
-      <circle cx="287" cy="148" r="12.6" fill="#FA7F12" />
-      <circle cx="276" cy="121" r="6.3" fill="#FA7F12" />
-      <circle cx="154" cy="3" r="3.1" fill="#FF70C6" />
-      <circle cx="168" cy="22" r="14.1" fill="#FF70C6" />
-      <path d="M232 8l4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Z" fill="#FF70C6" />
-      <path d="M45 185l6 15 15 6-15 6-6 15-6-15-15-6 15-6 6-15Z" fill="#FA7F12" />
+      <circle cx="50" cy="91" r="6.3" fill="#1E40AF" />
+      <circle cx="287" cy="148" r="12.6" fill="#1E40AF" />
+      <circle cx="276" cy="121" r="6.3" fill="#1E40AF" />
+      <circle cx="154" cy="3" r="3.1" fill="#1E40AF" />
+      <circle cx="168" cy="22" r="14.1" fill="#1E40AF" />
+      <path d="M232 8l4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Z" fill="#1E40AF" />
+      <path d="M45 185l6 15 15 6-15 6-6 15-6-15-15-6 15-6 6-15Z" fill="#1E40AF" />
     </svg>
   );
 }

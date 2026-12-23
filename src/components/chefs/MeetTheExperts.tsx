@@ -15,7 +15,7 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
  * প্রতিটা কার্ড: ছবি, নিচ থেকে কালো gradient, তার উপরে ভূমিকা (ছোট),
  * নাম (Frank Ruhl), আর দুটো ট্যাগ — বিশেষত্ব আর অভিজ্ঞতা।
  *
- * ⚠️ gradient-টা `93.36deg, #FF9540 0%, #FF70C6 145.78%` — হুবহু সেই
+ * ⚠️ gradient-টা `93.36deg, #2563EB 0%, #1E40AF 145.78%` — হুবহু সেই
  * একই মান যা logo, Sign Up বোতাম আর admin-এর PRIMARY_BUTTON-এ চলে।
  * নতুন করে লেখা হয়নি, কারণ কোণ বা stop সামান্য এদিক-ওদিক হলে পাশাপাশি
  * রাখলে দুটো আলাদা কমলা দেখাত।
@@ -30,7 +30,7 @@ export default function MeetTheExperts({
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-4 py-16 md:px-10 md:py-20 xl:px-20 xl:py-[100px]">
+    <section className="bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-4 py-16 md:px-10 md:py-20 xl:px-20 xl:py-[100px]">
       <div className="mx-auto flex max-w-[1280px] flex-col gap-8 xl:gap-[30px]">
         <motion.h2
           initial={reduceMotion ? false : { opacity: 0, y: 24 }}

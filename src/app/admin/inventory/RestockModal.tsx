@@ -173,7 +173,7 @@ export default function RestockModal({
       {error && <ModalError message={error} />}
 
       {item.openOrder && (
-        <p className="rounded-[12px] bg-[#FFF2DA] px-4 py-3 font-sora text-[12px] leading-[1.6] text-[#B36B00]">
+        <p className="rounded-[12px] bg-blue-100 px-4 py-3 font-sora text-[12px] leading-[1.6] text-[#B36B00]">
           {formatQuantity(item.openOrder.quantity, item.unit)} of {item.name} is already on order
           from {item.openOrder.supplierName} (
           {item.openOrder.status === "ON_THE_WAY" ? "on the way" : "waiting for them to accept"}).

@@ -22,7 +22,7 @@ export type FeedbackCard = {
  *   Frame 2147235980  row, gap 26 — বাঁয়ে একটা Feedback কার্ড, মাঝে
  *                     একটা ছবি (488×479, radius 20), ডানে আরেকটা কার্ড
  *   Feedback          column, space-between, padding 30px 18px,
- *                     370×479, BG #F9F6F3, radius 30
+ *                     370×479, BG #EFF6FF, radius 30
  *     সংখ্যা          Frank Ruhl 500 64px
  *     ছোট লেখা        Sora 400 14px/160%, Black/70
  *     উদ্ধৃতি         Sora 400 18px/160%, কালো
@@ -60,7 +60,7 @@ export default function CustomerFeedback({
     <section className="bg-white px-4 py-16 md:px-10 md:py-20 xl:px-20 xl:py-[100px]">
       <div className="mx-auto flex max-w-[1280px] flex-col gap-8 xl:gap-10">
         <h2 className="font-frank-ruhl text-[28px] font-semibold leading-[1.14] tracking-[-0.01em] text-black md:text-[34px] xl:text-[40px]">
-          Our Customers Feedback
+          Customer Reviews
         </h2>
 
         {/**
@@ -75,7 +75,7 @@ export default function CustomerFeedback({
           <FeedbackTile card={first} />
 
           {centerImage && (
-            <div className="relative order-3 h-[280px] overflow-hidden rounded-[20px] bg-[#F9F6F3] md:h-[380px] lg:order-none lg:h-auto">
+            <div className="relative order-3 h-[280px] overflow-hidden rounded-[20px] bg-blue-50 md:h-[380px] lg:order-none lg:h-auto">
               <Image
                 src={centerImage}
                 alt=""
@@ -96,10 +96,10 @@ export default function CustomerFeedback({
 
 function FeedbackTile({ card }: { card: FeedbackCard }) {
   return (
-    <article className="flex flex-col justify-between gap-8 rounded-[30px] bg-[#F9F6F3] px-[18px] py-[30px]">
+    <article className="flex flex-col justify-between gap-8 rounded-[30px] bg-blue-50 px-[18px] py-[30px]">
       <div className="flex flex-col gap-6 xl:gap-9">
         <div className="flex flex-col gap-2">
-          <p className="font-frank-ruhl text-[44px] font-medium leading-[1.14] tracking-[-0.01em] text-black xl:text-[64px]">
+          <p className="font-frank-ruhl text-[44px] font-medium leading-[1.14] tracking-[-0.01em] text-black xl:text-[40px]">
             {card.stat}
           </p>
           <p className="font-sora text-[14px] font-normal leading-[1.6] text-black/70">

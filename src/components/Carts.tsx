@@ -215,12 +215,12 @@ const isPositive = (value: string | null | undefined) =>
  * জায়গায় হাত দিতে হতো।
  *
  * ⚠️ `components/admin/modal-ui.tsx`-এর FIELD/LABEL ব্যবহার করা
- * হয়নি, যদিও চেহারা কাছাকাছি। ওগুলোর ঘর cream (`#F9F6F3`), কারণ
+ * হয়নি, যদিও চেহারা কাছাকাছি। ওগুলোর ঘর cream (`#EFF6FF`), কারণ
  * ওরা সাদা modal-এ বসে। এখানে উল্টো — কার্ডটাই cream, তাই ঘর সাদা
  * হতে হবে, নাহলে ঘরের কিনারা দেখাই যেত না।
  */
 const CARD =
-  "flex flex-col gap-5 rounded-[20px] bg-[#F9F6F3] p-4 md:p-6 xl:p-[30px]";
+  "flex flex-col gap-5 rounded-[20px] bg-blue-50 p-4 md:p-6 xl:p-[30px]";
 
 const CARD_TITLE =
   "font-frank-ruhl text-[20px] font-semibold leading-none text-black md:text-[24px] xl:text-[28px]";
@@ -232,7 +232,7 @@ const FIELD_LABEL =
   "mb-1.5 block font-sora text-[12px] font-medium leading-none text-black";
 
 const FIELD_INPUT =
-  "h-[46px] w-full rounded-[12px] bg-white px-3.5 font-sora text-[13px] leading-none text-black placeholder:text-black/35 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px]";
+  "h-[46px] w-full rounded-[12px] bg-white px-3.5 font-sora text-[13px] leading-none text-black placeholder:text-black/35 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px]";
 
 const Carts = ({
   /**
@@ -1164,7 +1164,7 @@ const Carts = ({
         return;
       }
 
-      toast.success("The Food order placed successfully!", {
+      toast.success("Order placed successfully!", {
         position: "top-center",
         autoClose: 2000,
         hideProgressBar: true,
@@ -1431,8 +1431,8 @@ const Carts = ({
           }`}
         >
           <div className="flex min-w-0 items-center gap-3 md:gap-4">
-            <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#2C6252]/10 flex items-center justify-center shrink-0">
-              <Truck className="w-6 h-6 text-[#2C6252]" />
+            <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#1E40AF]/10 flex items-center justify-center shrink-0">
+              <Truck className="w-6 h-6 text-[#1E40AF]" />
             </div>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
@@ -1486,7 +1486,7 @@ const Carts = ({
         {isDineIn ? (
           <div className="space-y-3 bg-gray-50 p-4 rounded-md">
             <div className="flex items-start gap-3">
-              <span className="w-5 h-5 mt-1 inline-block rounded-full border-2 border-gray-400 flex-shrink-0 bg-[#2C6252]"></span>
+              <span className="w-5 h-5 mt-1 inline-block rounded-full border-2 border-gray-400 flex-shrink-0 bg-[#1E40AF]"></span>
               <div>
                 <p className="font-semibold text-gray-800">Pay at Table</p>
                 <p className="text-xs md:text-sm text-gray-600">
@@ -1518,7 +1518,7 @@ const Carts = ({
                   />
                   <span
                     className={`w-5 h-5 mt-1 inline-block rounded-full border-2 border-gray-400 flex-shrink-0 ${
-                      paymentMethod === value ? "bg-[#2C6252]" : "bg-white"
+                      paymentMethod === value ? "bg-[#1E40AF]" : "bg-white"
                     }`}
                   ></span>
                   <div>
@@ -1563,7 +1563,7 @@ const Carts = ({
           </div>
 
           <p className="text-xs md:text-sm text-gray-600 flex items-start gap-2">
-            <span className="text-[#2C6252] text-lg">&#128274;</span>
+            <span className="text-[#1E40AF] text-lg">&#128274;</span>
             You&apos;ll enter your card details securely on Stripe&apos;s
             payment page after clicking &quot;Confirm your order&quot; below —
             we never see or store your card number.
@@ -1596,7 +1596,7 @@ const Carts = ({
       <button
         onClick={handleConfirmOrder}
         disabled={isSubmitting || !!quoteError}
-        className={`mt-4 flex h-[50px] w-full items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] font-sora text-[15px] font-semibold leading-none text-white transition-opacity hover:opacity-90 md:text-[16px] ${
+        className={`mt-4 flex h-[50px] w-full items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] font-sora text-[15px] font-semibold leading-none text-white transition-opacity hover:opacity-90 md:text-[16px] ${
           isSubmitting || quoteError ? "cursor-not-allowed opacity-50" : ""
         }`}
       >
@@ -1673,14 +1673,14 @@ const Carts = ({
           <button
             type="button"
             onClick={() => router.push("/")}
-            className="flex h-[46px] shrink-0 min-[420px]:flex-1 items-center justify-center rounded-full border border-black font-sora text-[16px] font-semibold text-black transition-colors hover:bg-black hover:text-white"
+            className="flex h-[46px] shrink-0 min-[420px]:flex-1 items-center justify-center rounded-full border border-black font-sora text-[16px] font-semibold text-black transition-colors hover:bg-blue-800 hover:text-white"
           >
             Go to Home
           </button>
           <button
             type="button"
             onClick={() => router.push(`/track/${placedOrderId}`)}
-            className="flex h-[46px] shrink-0 min-[420px]:flex-1 items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] font-sora text-[16px] font-semibold text-white transition-opacity hover:opacity-90"
+            className="flex h-[46px] shrink-0 min-[420px]:flex-1 items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] font-sora text-[16px] font-semibold text-white transition-opacity hover:opacity-90"
           >
             Order Tracker
           </button>
@@ -1753,7 +1753,7 @@ const Carts = ({
                     {isDineIn ? "Your Details" : "Billing Details"}
                   </h3>
                   {isDineIn && tableLabel && (
-                    <span className="rounded-full bg-black px-3 py-1.5 font-sora text-[11px] font-medium leading-none text-white">
+                    <span className="rounded-full bg-blue-800 px-3 py-1.5 font-sora text-[11px] font-medium leading-none text-white">
                       Table {tableLabel}
                     </span>
                   )}
@@ -1774,7 +1774,7 @@ const Carts = ({
                   <button
                     type="button"
                     onClick={clearSavedDetails}
-                    className="shrink-0 font-sora text-[12px] font-semibold text-black underline-offset-2 hover:underline focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+                    className="shrink-0 font-sora text-[12px] font-semibold text-black underline-offset-2 hover:underline focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
                   >
                     Clear
                   </button>
@@ -1838,7 +1838,7 @@ const Carts = ({
                       Phone Number <span className="text-[#D72A37]">*</span>
                     </label>
                     {/* register পাতা আর Staff modal-এর হুবহু একই গড়ন। */}
-                    <div className="flex h-[46px] items-stretch rounded-[12px] bg-white focus-within:[outline:2px_solid_#FF9540] focus-within:[outline-offset:-2px]">
+                    <div className="flex h-[46px] items-stretch rounded-[12px] bg-white focus-within:[outline:2px_solid_#2563EB] focus-within:[outline-offset:-2px]">
                       <div className="flex shrink-0 items-stretch [&_button]:border-r-0 [&_button]:pl-3 [&_button]:pr-0 [&_button]:text-[13px]">
                         <CountryCodeSelect
                           value={phoneCountry}
@@ -1945,9 +1945,9 @@ const Carts = ({
                               type="button"
                               onClick={() => pickSavedAddress(saved)}
                               aria-pressed={selected}
-                              className={`flex min-w-0 max-w-full flex-col items-start rounded-[12px] border px-3 py-2 text-left transition-colors focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] ${
+                              className={`flex min-w-0 max-w-full flex-col items-start rounded-[12px] border px-3 py-2 text-left transition-colors focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] ${
                                 selected
-                                  ? "border-[#FF9540] bg-[#FFF1E5]"
+                                  ? "border-blue-600 bg-[#FFF1E5]"
                                   : "border-transparent bg-white hover:border-black/15"
                               }`}
                             >
@@ -2082,7 +2082,7 @@ const Carts = ({
                       type="checkbox"
                       checked={marketingConsent}
                       onChange={(e) => setMarketingConsent(e.target.checked)}
-                      className="h-4 w-4 rounded border-black/20 accent-[#FF9540]"
+                      className="h-4 w-4 rounded border-black/20 accent-blue-600"
                     />
                     <span className="font-sora text-[12px] text-black/70">
                       Email me about special offers and discounts
@@ -2118,7 +2118,7 @@ const Carts = ({
            * আর সেগুলো নিচে নিজের নিজের সারিতে দেখানো হয়। একটা কাটা
            * সংখ্যা বানিয়ে দেখালে সেটা মিথ্যা হতো।
            */}
-          <div className="flex flex-col gap-4 rounded-[20px] bg-[#F9F6F3] p-4 md:p-5 xl:p-[30px]">
+          <div className="flex flex-col gap-4 rounded-[20px] bg-blue-50 p-4 md:p-5 xl:p-[30px]">
             <h3 className="font-frank-ruhl text-[18px] font-semibold leading-none text-black md:text-[20px]">
               Order summary
             </h3>
@@ -2182,7 +2182,7 @@ const Carts = ({
                           <button
                             onClick={() => decreaseQty(item.id)}
                             aria-label={`Decrease ${item.title} quantity`}
-                            className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F9F6F3] font-sora text-[14px] leading-none text-black transition-colors hover:bg-black/10"
+                            className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-50 font-sora text-[14px] leading-none text-black transition-colors hover:bg-black/10"
                           >
                             −
                           </button>
@@ -2195,7 +2195,7 @@ const Carts = ({
                           <button
                             onClick={() => increaseQty(item.id)}
                             aria-label={`Increase ${item.title} quantity`}
-                            className="flex h-6 w-6 items-center justify-center rounded-full bg-black font-sora text-[14px] leading-none text-white transition-opacity hover:opacity-80"
+                            className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-800 font-sora text-[14px] leading-none text-white transition-opacity hover:opacity-80"
                           >
                             +
                           </button>
@@ -2314,7 +2314,7 @@ const Carts = ({
                     <span className="font-frank-ruhl text-[15px] font-semibold leading-none text-black">
                       Redeem Loyalty Points
                     </span>
-                    <span className="shrink-0 rounded-full bg-black px-3 py-1.5 font-sora text-[11px] font-medium leading-none text-white">
+                    <span className="shrink-0 rounded-full bg-blue-800 px-3 py-1.5 font-sora text-[11px] font-medium leading-none text-white">
                       {loyaltyInfo.points} Points
                     </span>
                   </div>
@@ -2334,7 +2334,7 @@ const Carts = ({
                           aria-pressed={selected}
                           className={`flex flex-col items-start gap-1 rounded-[12px] p-3 text-left transition-colors ${
                             selected
-                              ? "bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] text-white"
+                              ? "bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] text-white"
                               : "bg-white text-black hover:bg-black/[0.04]"
                           }`}
                         >
@@ -2361,13 +2361,13 @@ const Carts = ({
                     aria-pressed={redeemedPoints === 0}
                     className={`mt-2 flex w-full items-center justify-between rounded-[12px] p-3 text-left font-sora text-[12px] transition-colors ${
                       redeemedPoints === 0
-                        ? "bg-black text-white"
+                        ? "bg-blue-800 text-white"
                         : "bg-white text-black/60 hover:bg-black/[0.04]"
                     }`}
                   >
                     Don&apos;t use points this time
                     {bill && isPositive(bill.pointsRedeemedAmount) && (
-                      <span className="shrink-0 font-semibold text-[#2C6252]">
+                      <span className="shrink-0 font-semibold text-[#1E40AF]">
                         -{money(bill.pointsRedeemedAmount)}
                       </span>
                     )}
@@ -2375,7 +2375,7 @@ const Carts = ({
 
                   {/* ⚠️ server যা সত্যিই কাটবে — উপরের চিপের অঙ্ক নয়। */}
                   {cappedRedeemedPoints > 0 && (
-                    <p className="mt-2 font-sora text-[11px] leading-[1.5] text-[#2C6252]">
+                    <p className="mt-2 font-sora text-[11px] leading-[1.5] text-[#1E40AF]">
                       {cappedRedeemedPoints} pts applied
                       {bill && isPositive(bill.pointsRedeemedAmount)
                         ? ` — ${money(bill.pointsRedeemedAmount)} off`
@@ -2397,7 +2397,7 @@ const Carts = ({
                    * নয়, flex)। বাইরে বসালে সরু পর্দায় ইনপুটটা
                    * ~৯০px-এ নেমে আসত, আর কোড টাইপ করাই কঠিন হতো।
                    */}
-                  <div className="flex h-[50px] items-center rounded-full bg-white pl-4 pr-1.5 focus-within:[outline:2px_solid_#FF9540] focus-within:[outline-offset:-2px]">
+                  <div className="flex h-[50px] items-center rounded-full bg-white pl-4 pr-1.5 focus-within:[outline:2px_solid_#2563EB] focus-within:[outline-offset:-2px]">
                     <input
                       type="text"
                       placeholder="Enter your voucher"
@@ -2409,7 +2409,7 @@ const Carts = ({
                     <button
                       onClick={applyDiscount}
                       disabled={isApplyingCoupon}
-                      className="h-[38px] shrink-0 rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-4 font-sora text-[13px] font-semibold leading-none text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+                      className="h-[38px] shrink-0 rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-4 font-sora text-[13px] font-semibold leading-none text-white transition-opacity hover:opacity-90 disabled:opacity-50"
                     >
                       {isApplyingCoupon ? "Checking…" : "Apply Now"}
                     </button>
@@ -2443,7 +2443,7 @@ const Carts = ({
                       Add a tip
                     </span>
                     {bill && isPositive(bill.tipAmount) && (
-                      <span className="text-xs font-semibold text-[#2C6252]">
+                      <span className="text-xs font-semibold text-[#1E40AF]">
                         {money(bill.tipAmount)}
                       </span>
                     )}
@@ -2458,7 +2458,7 @@ const Carts = ({
                       }}
                       className={`text-xs px-3 py-1.5 rounded border transition-colors ${
                         tipPercent === null && !customTip
-                          ? "bg-[#2C6252] text-white border-[#2C6252]"
+                          ? "bg-[#1E40AF] text-white border-[#1E40AF]"
                           : "bg-white text-gray-600 border-gray-300 hover:bg-gray-50"
                       }`}
                     >
@@ -2478,7 +2478,7 @@ const Carts = ({
                         }}
                         className={`text-xs px-3 py-1.5 rounded border transition-colors ${
                           tipPercent === percent
-                            ? "bg-[#2C6252] text-white border-[#2C6252]"
+                            ? "bg-[#1E40AF] text-white border-[#1E40AF]"
                             : "bg-white text-gray-600 border-gray-300 hover:bg-gray-50"
                         }`}
                       >
@@ -2501,7 +2501,7 @@ const Carts = ({
                   </div>
 
                   <p className="text-[11px] text-gray-400 mt-2">
-                    Percentages are of the food subtotal, before tax. Goes to
+                    Percentages are of the product subtotal, before tax. Goes to
                     the staff, never taxed.
                   </p>
                 </div>
@@ -2546,7 +2546,7 @@ const Carts = ({
                       <span className="flex min-w-0 items-center gap-2">
                         <span
                           aria-hidden="true"
-                          className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#FF9540] text-white"
+                          className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white"
                         >
                           <svg
                             className="h-2.5 w-2.5"
@@ -2583,7 +2583,7 @@ const Carts = ({
                 </div>
 
                 {bill && isPositive(bill.comboSavings) && (
-                  <p className="-mt-1 text-right text-[12px] text-[#2C6252]">
+                  <p className="-mt-1 text-right text-[12px] text-[#1E40AF]">
                     Includes {money(bill.comboSavings)} combo savings
                   </p>
                 )}
@@ -2591,7 +2591,7 @@ const Carts = ({
                 {bill && isPositive(bill.discountAmount) && (
                   <div className="flex justify-between">
                     <span>Discount</span>
-                    <span className="text-[#2C6252]">
+                    <span className="text-[#1E40AF]">
                       -{money(bill.discountAmount)}
                     </span>
                   </div>
@@ -2600,7 +2600,7 @@ const Carts = ({
                 {bill && isPositive(bill.tierDiscountAmount) && (
                   <div className="flex justify-between">
                     <span>{loyaltyInfo?.tier.label} tier discount</span>
-                    <span className="text-[#2C6252]">
+                    <span className="text-[#1E40AF]">
                       -{money(bill.tierDiscountAmount)}
                     </span>
                   </div>
@@ -2640,7 +2640,7 @@ const Carts = ({
                   ) : bill && isPositive(bill.deliveryFee) ? (
                     <span>{money(bill.deliveryFee)}</span>
                   ) : (
-                    <span className="text-[#2C6252]">Free</span>
+                    <span className="text-[#1E40AF]">Free</span>
                   )}
                 </div>
 
@@ -2663,7 +2663,7 @@ const Carts = ({
                 {bill && isPositive(bill.pointsRedeemedAmount) && (
                   <div className="flex justify-between">
                     <span>Points redeemed ({bill.pointsRedeemed} pts)</span>
-                    <span className="text-[#2C6252]">
+                    <span className="text-[#1E40AF]">
                       -{money(bill.pointsRedeemedAmount)}
                     </span>
                   </div>
@@ -2693,7 +2693,7 @@ const Carts = ({
                     <span className="text-black/50">({cartItems.length})</span>
                   )}
                 </span>
-                <span className="text-[#2C6252]">
+                <span className="text-[#1E40AF]">
                   {bill
                     ? money(bill.totalAmount)
                     : `${currency} ${subtotal.toFixed(2)}`}

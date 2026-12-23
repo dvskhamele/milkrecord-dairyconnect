@@ -35,7 +35,7 @@ import {
  */
 
 /**
- * Figma "Fill" — উচ্চতা 43, padding 12, radius 12, BG #F9F6F3, পাড় নেই,
+ * Figma "Fill" — উচ্চতা 43, padding 12, radius 12, BG #EFF6FF, পাড় নেই,
  * লেখা Sora 400 12px LH 160%, placeholder Black/70।
  *
  * focus চিহ্নটা `ring-*` নয়, `outline` — Tailwind-এর ring একটা
@@ -43,7 +43,7 @@ import {
  * কিনারায় সেই সাদা রেখাটা ফাঁক হয়ে ফুটে ওঠে। বিস্তারিত FilterMenu.tsx-এ।
  */
 export const FIELD =
-  "h-[43px] w-full text-ellipsis rounded-[12px] border-0 bg-[#F9F6F3] px-3 font-sora text-[12px] font-normal leading-[1.6] text-black placeholder:text-black/70 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px]";
+  "h-[43px] w-full text-ellipsis rounded-[12px] border-0 bg-blue-50 px-3 font-sora text-[12px] font-normal leading-[1.6] text-black placeholder:text-black/70 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px]";
 
 /**
  * The public site's form box (reservation page): white, 1px border, height
@@ -53,7 +53,7 @@ export const FIELD =
  * keeps its own look.
  */
 const FORM_FIELD =
-  "h-[46px] w-full rounded-[12px] border border-black/10 bg-white px-3.5 font-sora text-[14px] font-normal leading-none text-black focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px]";
+  "h-[46px] w-full rounded-[12px] border border-black/10 bg-white px-3.5 font-sora text-[14px] font-normal leading-none text-black focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px]";
 
 /**
  * FIELD-এর বহু-লাইন রূপ — একই BG, একই radius, একই লেখা, শুধু উচ্চতা
@@ -68,7 +68,7 @@ const FORM_FIELD =
  * ভাঙে না।
  */
 export const TEXTAREA =
-  "min-h-[86px] w-full resize-y rounded-[12px] border-0 bg-[#F9F6F3] px-3 py-3 font-sora text-[12px] font-normal leading-[1.6] text-black placeholder:text-black/70 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px]";
+  "min-h-[86px] w-full resize-y rounded-[12px] border-0 bg-blue-50 px-3 py-3 font-sora text-[12px] font-normal leading-[1.6] text-black placeholder:text-black/70 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px]";
 
 /**
  * Figma label: Frank Ruhl Libre 500, 14px, LH 160%, #000000, নিচে gap 6।
@@ -123,7 +123,7 @@ export const LABEL =
  * দিয়ে মাপলে সামান্য চওড়া হয়, তখনও যেন এক লাইনেই থাকে।
  */
 export const PRIMARY_BUTTON =
-  "flex h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-3 font-sora text-[14px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 disabled:opacity-60 min-[640px]:px-5 min-[640px]:text-[16px]";
+  "flex h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-3 font-sora text-[14px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 disabled:opacity-60 min-[640px]:px-5 min-[640px]:text-[16px]";
 
 export const OUTLINE_BUTTON =
   "flex h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-[90px] border border-black px-3 font-sora text-[14px] font-semibold leading-[1.3] text-black transition-colors hover:bg-black hover:text-white disabled:opacity-50 min-[640px]:px-5 min-[640px]:text-[16px]";
@@ -228,14 +228,14 @@ export function ModalShell({
             >
               {title}
             </h2>
-            {/* Frame 2147236477: 40×40, BG #F9F6F3, radius 100,
+            {/* Frame 2147236477: 40×40, BG #EFF6FF, radius 100,
                 icon 24×24 stroke 1.5 (Figma-তে এটা "add" আইকন ৪৫°
                 ঘোরানো — অর্থাৎ হুবহু একটা ✕)। */}
             <button
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F9F6F3] text-black transition-colors hover:bg-black/[0.08] focus:outline-none focus-visible:[outline:2px_solid_#FF9540]"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-black transition-colors hover:bg-black/[0.08] focus:outline-none focus-visible:[outline:2px_solid_#2563EB]"
             >
               <X className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />
             </button>
@@ -491,7 +491,7 @@ export function SelectField({
           aria-haspopup="listbox"
           aria-labelledby={`${id}-label`}
           className={`${
-            form ? FORM_FIELD : white ? FIELD.replace("bg-[#F9F6F3]", "bg-white") : FIELD
+            form ? FORM_FIELD : white ? FIELD.replace("bg-blue-50", "bg-white") : FIELD
           } flex cursor-pointer items-center justify-between gap-2 text-left`}
         >
           <span className={`min-w-0 truncate ${dimmed ? (form ? "text-black/35" : "text-black/70") : ""}`}>
@@ -536,7 +536,7 @@ export function SelectField({
                     }}
                     className={`flex h-[34px] w-full items-center p-2.5 text-left font-sora text-[14px] font-normal leading-none text-[#121212] transition-colors ${
                       isSelected
-                        ? "rounded-full bg-[#F9F6F3]"
+                        ? "rounded-full bg-blue-50"
                         : "rounded-[12px] hover:bg-black/[0.04]"
                     }`}
                   >
@@ -812,7 +812,7 @@ export function DateField({
                     prevDisabled
                   }
                   aria-label={view === "years" ? "Earlier years" : view === "months" ? "Previous year" : "Previous month"}
-                  className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F9F6F3] text-black transition-colors hover:bg-black/[0.08] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-[#F9F6F3]"
+                  className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-50 text-black transition-colors hover:bg-black/[0.08] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-blue-50"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
                 </button>
@@ -821,7 +821,7 @@ export function DateField({
                   onClick={() => step(1)}
                   disabled={nextDisabled}
                   aria-label={view === "years" ? "Later years" : view === "months" ? "Next year" : "Next month"}
-                  className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F9F6F3] text-black transition-colors hover:bg-black/[0.08] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-[#F9F6F3]"
+                  className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-50 text-black transition-colors hover:bg-black/[0.08] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-blue-50"
                 >
                   <ChevronRight className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
                 </button>
@@ -939,7 +939,7 @@ export function DateField({
                             // আলাদা করা যেত না।
                             "bg-black text-white"
                           : isToday
-                            ? "bg-[#F9F6F3] text-black"
+                            ? "bg-blue-50 text-black"
                             : "text-[#121212] hover:bg-black/[0.04]"
                     }`}
                   >
@@ -991,7 +991,7 @@ export function DateField({
 /* ══ ছবি upload ═════════════════════════════════════════════════════ */
 
 /**
- * Figma Frame 2147232424: উচ্চতা 189, radius 20, BG #F9F6F3, ভেতরটা
+ * Figma Frame 2147232424: উচ্চতা 189, radius 20, BG #EFF6FF, ভেতরটা
  * উল্লম্ব ও অনুভূমিক দুই দিকেই কেন্দ্রে।
  *
  * ⚠️ ১৮৯ = padding 18 + content 115 + padding 18 = 151 নয় — বাকি ৩৮px
@@ -1076,7 +1076,7 @@ export function ImageDropzone({
           if (file) void uploadFile(file);
         }}
         className={`flex min-h-[189px] items-center justify-center rounded-[20px] p-[18px] transition-colors ${
-          dragging ? "bg-[#FF9540]/10" : "bg-[#F9F6F3]"
+          dragging ? "bg-blue-600/10" : "bg-blue-50"
         }`}
       >
         {value ? (
@@ -1112,7 +1112,7 @@ export function ImageDropzone({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="flex w-full max-w-[373px] cursor-pointer flex-col items-center gap-5 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:4px]"
+            className="flex w-full max-w-[373px] cursor-pointer flex-col items-center gap-5 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:4px]"
           >
             {/* Frame 2147232454: 50×50, BG #FFFFFF, radius 100,
                 camera icon 24×24 stroke 1.5। */}

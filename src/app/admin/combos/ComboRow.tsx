@@ -10,7 +10,7 @@ import type { ComboStatus, ComboStatusKind } from "@/lib/combo-pricing";
 import ComboFormModal, { type MenuOption } from "./ComboFormModal";
 
 const FOCUS_RING =
-  "focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]";
+  "focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]";
 
 const PILL: Record<ComboStatusKind, string> = {
   live: "bg-[#E4F4E8] text-[#1E7B3A]",
@@ -90,7 +90,7 @@ export default function ComboRow({
     .join(", ");
 
   return (
-    <div className="flex flex-col gap-4 rounded-[20px] bg-[#F9F6F3] p-4 md:flex-row md:items-center md:justify-between md:gap-6">
+    <div className="flex flex-col gap-4 rounded-[20px] bg-blue-50 p-4 md:flex-row md:items-center md:justify-between md:gap-6">
       <div className="flex min-w-0 items-center gap-3 md:gap-4">
         <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-white md:h-[78px] md:w-[78px]">
           {combo.thumb ? (
@@ -104,7 +104,7 @@ export default function ComboRow({
 
         <div className="flex min-w-0 flex-col gap-1.5">
           <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <h3 className="min-w-0 truncate font-frank-ruhl text-[17px] font-medium leading-[1.25] text-[#141921] md:text-[20px]">
+            <h3 className="min-w-0 truncate font-frank-ruhl text-[17px] font-medium leading-[1.25] text-slate-900 md:text-[20px]">
               {combo.name}
             </h3>
             <span
@@ -169,7 +169,7 @@ export default function ComboRow({
       <ConfirmDialog
         open={confirmingDelete}
         title={`Delete "${combo.name}"?`}
-        message="The combo is removed from the home page. The menu items inside it are not deleted."
+        message="The combo is removed from the home page. The products inside it are not deleted."
         confirmLabel="Delete combo"
         pending={busy}
         onConfirm={handleDelete}

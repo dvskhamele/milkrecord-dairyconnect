@@ -16,12 +16,12 @@ import type { TrackedOrder } from "@/lib/track-order";
  *     └ cream ভেতরের কার্ড ("Food Card 3": padding 12/12/20, radius 30, gap 16)
  *         ├ ছবি (৫৮৮×২০৩, radius 24) — শুধু ছবি; "Live Kitchen" pill আর নেই
  *         └ ভেতরের অংশ (padding 0 12, gap 20)
- *             ├ "Your Food is Being Prepared" — 24px · বিবরণ — 14px
+ *             ├ "Your Order is Being Prepared" — 24px · বিবরণ — 14px
  *             ├ সাদা pill (radius 90, ৭২px): শেফ | "8 min · Left to preparing"
  *             └ "2 items: Beef Pizza, Chic Burger" — 20px
  *
  * ⚠️ PLACED আর PREPARING — দুটোতেই এই কার্ড, কিন্তু লেখা আলাদা। Figma-তে
- * কেবল PREPARING-এর নকশা আছে; PLACED-এ "Your Food is Being Prepared"
+ * কেবল PREPARING-এর নকশা আছে; PLACED-এ "Your Order is Being Prepared"
  * লেখা মিথ্যা হতো, কারণ রান্নাঘর তখনো অর্ডারটা ধরেইনি। একই খোলস, সৎ কথা।
  *
  * ⚠️ ছবির ওপর আগে একটা "Live Kitchen" সাদা pill (আর তার পেছনে কালো
@@ -59,7 +59,7 @@ const COPY = {
   PREPARING: {
     heading: "Preparing",
     subheading: "Your order is being freshly prepared by our chefs.",
-    title: "Your Food is Being Prepared",
+    title: "Your Order is Being Prepared",
     body: "Our chefs just started cooking your order fresh — it'll be ready to head out shortly.",
     timerLabel: "Left to preparing",
   },
@@ -67,7 +67,7 @@ const COPY = {
     heading: "Ready",
     subheading:
       "Your order is cooked and packed — we're getting a rider for it.",
-    title: "Your Food Is Ready",
+    title: "Your Order Is Ready",
     body: "Your order is ready and waiting for a rider to pick it up. We'll update this page the moment it's on its way.",
     timerLabel: "Left to preparing",
   },
@@ -97,8 +97,8 @@ export default function KitchenStatusCard({
         </p>
       </div>
 
-      {/* Figma "Food Card 3": padding 12 12 20, gap 16, radius 30, BG #F9F6F3 */}
-      <div className="flex flex-col gap-4 rounded-[30px] bg-[#F9F6F3] px-3 pb-5 pt-3">
+      {/* Figma "Food Card 3": padding 12 12 20, gap 16, radius 30, BG #EFF6FF */}
+      <div className="flex flex-col gap-4 rounded-[30px] bg-blue-50 px-3 pb-5 pt-3">
         {/**
          * Figma "Frame 2147225236": ৫৮৮×২০৩, radius 24, BG #F8F8F8।
          *
@@ -127,7 +127,7 @@ export default function KitchenStatusCard({
         <div className="flex flex-col gap-5 px-3">
           {/* Figma "Frame 2147236027": শিরোনাম আর বিবরণের মাঝে gap 16 */}
           <div className="flex flex-col gap-4">
-            <h3 className="font-frank-ruhl text-[20px] font-medium leading-[1.3] text-[#141921] md:text-[24px]">
+            <h3 className="font-frank-ruhl text-[20px] font-medium leading-[1.3] text-slate-900 md:text-[24px]">
               {copy.title}
             </h3>
             <p className="font-sora text-[13px] leading-[1.7] text-black/70 md:text-[14px]">

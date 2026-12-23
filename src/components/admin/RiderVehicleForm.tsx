@@ -70,7 +70,7 @@ export default function RiderVehicleForm({ initial }: { initial: RiderVehicle })
   return (
     <form onSubmit={save} noValidate className="flex flex-col gap-5 rounded-[20px] bg-white p-4 min-[480px]:p-5 md:p-6">
       <div className="flex items-center gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F9F6F3]">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50">
           <Bike className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" />
         </span>
         <div>

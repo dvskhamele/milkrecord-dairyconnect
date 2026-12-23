@@ -41,7 +41,7 @@ export default function AdminDashboardLoading() {
          * তথ্যের উপর নির্ভর করে না, ওটা প্রথম থেকেই সত্যি হয়ে থাকতে
          * পারে — কেবল ভেতরের সংখ্যাগুলোই অপেক্ষা করে।
          */}
-        <div className="flex flex-col gap-8 rounded-[20px] bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] p-5 md:gap-[50px] md:p-[30px]">
+        <div className="flex flex-col gap-8 rounded-[20px] bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] p-5 md:gap-[50px] md:p-[30px]">
           <div className="h-8 w-[190px] rounded-full bg-white/30" />
           <div className="space-y-4">
             <div className="h-12 w-[240px] rounded-full bg-white/30" />
@@ -60,7 +60,7 @@ export default function AdminDashboardLoading() {
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="h-5 w-[140px] rounded-full bg-black/[0.06]" />
-                <div className="h-[34px] w-[34px] shrink-0 rounded-full bg-[#F9F6F3]" />
+                <div className="h-[34px] w-[34px] shrink-0 rounded-full bg-blue-50" />
               </div>
               <div className="flex items-center gap-3">
                 <div className="h-6 w-[56px] rounded-full bg-black/[0.08]" />
@@ -85,13 +85,13 @@ export default function AdminDashboardLoading() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="h-[30px] w-[200px] rounded-full bg-black/[0.06]" />
             <div className="flex items-center gap-2.5">
-              <div className="h-10 w-[122px] rounded-full bg-[#F9F6F3]" />
-              <div className="h-10 w-[110px] rounded-full bg-[#F9F6F3]" />
+              <div className="h-10 w-[122px] rounded-full bg-blue-50" />
+              <div className="h-10 w-[110px] rounded-full bg-blue-50" />
             </div>
           </div>
 
           {/* Figma-র cream বাক্স — radius 12, padding 16। */}
-          <div className="rounded-[12px] bg-[#F9F6F3] p-4">
+          <div className="rounded-[12px] bg-blue-50 p-4">
             <div className="mb-5 h-5 w-full rounded-full bg-black/[0.07]" />
             {/* দশটা সারি — ORDERS_PER_PAGE-এর সমান, যাতে বাক্সের উচ্চতা
                 আসল তালিকার কাছাকাছি থাকে আর নিচের কার্ডগুলো না লাফায়। */}
@@ -106,7 +106,7 @@ export default function AdminDashboardLoading() {
             <div className="h-4 w-[220px] rounded-full bg-black/[0.05]" />
             <div className="flex items-center gap-3">
               {[0, 1, 2, 3, 4].map((i) => (
-                <div key={i} className="h-[34px] w-[34px] rounded-lg bg-[#F9F6F3]" />
+                <div key={i} className="h-[34px] w-[34px] rounded-lg bg-blue-50" />
               ))}
             </div>
           </div>
@@ -116,11 +116,11 @@ export default function AdminDashboardLoading() {
         <div className="flex flex-col gap-6 rounded-[20px] bg-white p-5 md:p-[30px]">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="h-[30px] w-[230px] rounded-full bg-black/[0.06]" />
-            <div className="h-10 w-[140px] rounded-full bg-[#F9F6F3]" />
+            <div className="h-10 w-[140px] rounded-full bg-blue-50" />
           </div>
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="flex h-[142px] flex-col gap-5 rounded-[16px] bg-[#F9F6F3] p-4">
+              <div key={i} className="flex h-[142px] flex-col gap-5 rounded-[16px] bg-blue-50 p-4">
                 <div className="flex items-center justify-between gap-4">
                   <div className="h-5 w-[110px] rounded-full bg-black/[0.06]" />
                   <div className="h-10 w-10 shrink-0 rounded-full bg-white" />
@@ -142,7 +142,7 @@ export default function AdminDashboardLoading() {
                 <div className="h-4 w-[110px] rounded-full bg-black/[0.05]" />
                 <div className="h-7 w-[150px] rounded-full bg-black/[0.07]" />
               </div>
-              <div className="h-10 w-[120px] shrink-0 rounded-full bg-[#F9F6F3]" />
+              <div className="h-10 w-[120px] shrink-0 rounded-full bg-blue-50" />
             </div>
             {/* Butterfly chart-এর জায়গা — কেন্দ্ররেখার দু'পাশে দুই সারি। */}
             <div className="mt-7 space-y-2">
@@ -154,14 +154,14 @@ export default function AdminDashboardLoading() {
           <div className="flex flex-col gap-5 rounded-[20px] bg-white p-5 md:p-[30px]">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="h-[30px] w-[210px] rounded-full bg-black/[0.06]" />
-              <div className="h-10 w-[120px] rounded-full bg-[#F9F6F3]" />
+              <div className="h-10 w-[120px] rounded-full bg-blue-50" />
             </div>
             <div className="flex flex-col gap-4">
               {[0, 1, 2, 3, 4].map((i) => (
                 <div key={i} className="flex items-center gap-3 md:gap-5">
                   <div className="h-4 w-[104px] shrink-0 rounded-full bg-black/[0.05]" />
-                  <div className="h-8 min-w-0 flex-1 rounded-full bg-[#F9F6F3]" />
-                  <div className="h-8 w-[83px] shrink-0 rounded-full bg-[#F9F6F3]" />
+                  <div className="h-8 min-w-0 flex-1 rounded-full bg-blue-50" />
+                  <div className="h-8 w-[83px] shrink-0 rounded-full bg-blue-50" />
                 </div>
               ))}
             </div>

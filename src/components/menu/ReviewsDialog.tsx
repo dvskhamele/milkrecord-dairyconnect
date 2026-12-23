@@ -6,7 +6,7 @@ import Image from "next/image";
 import { Star, UserRound, X } from "lucide-react";
 
 const FOCUS_RING =
-  "focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]";
+  "focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]";
 
 /** পদের একটা অনুমোদিত review — server থেকে আসা, client-এ শুধু দেখানো হয়। */
 export type ProductReview = {
@@ -65,7 +65,7 @@ function Stars({
           key={position}
           className={`${className} ${
             position <= Math.round(value)
-              ? "fill-[#FF9540] text-[#FF9540]"
+              ? "fill-blue-600 text-blue-600"
               : "text-black/20"
           }`}
           strokeWidth={1.5}
@@ -222,7 +222,7 @@ function ReviewsDialogContent({
             type="button"
             onClick={onClose}
             aria-label="Close reviews"
-            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F9F6F3] text-black transition-opacity hover:opacity-80 ${FOCUS_RING}`}
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-black transition-opacity hover:opacity-80 ${FOCUS_RING}`}
           >
             <X className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
           </button>
@@ -231,7 +231,7 @@ function ReviewsDialogContent({
         {/* স্ক্রল হওয়া অংশ */}
         <div className="flex-1 overflow-y-auto px-5 py-5 md:px-[30px] md:py-6">
           {/* সারাংশ — বড় সংখ্যা + তারা/গণনা পাশাপাশি, ডানে তারা-ভাগ (থাকলে)। */}
-          <div className="flex flex-col gap-5 rounded-[20px] bg-[#F9F6F3] p-5 sm:flex-row sm:items-center sm:gap-8">
+          <div className="flex flex-col gap-5 rounded-[20px] bg-blue-50 p-5 sm:flex-row sm:items-center sm:gap-8">
             <div className="flex shrink-0 items-center gap-4">
               <span className="font-frank-ruhl text-[48px] font-semibold leading-none text-black">
                 {rating.toFixed(1)}
@@ -256,7 +256,7 @@ function ReviewsDialogContent({
                     </span>
                     <span className="h-2 flex-1 overflow-hidden rounded-full bg-white">
                       <span
-                        className="block h-full rounded-full bg-[#FF9540]"
+                        className="block h-full rounded-full bg-blue-600"
                         style={{ width: `${(count / countTotal) * 100}%` }}
                       />
                     </span>
@@ -288,7 +288,7 @@ function ReviewsDialogContent({
                   className={`rounded-full px-4 py-2 font-sora text-[13px] font-medium leading-none transition-colors ${FOCUS_RING} ${
                     sort === option.key
                       ? "bg-black text-white"
-                      : "bg-[#F9F6F3] text-black hover:bg-black/10"
+                      : "bg-blue-50 text-black hover:bg-black/10"
                   }`}
                 >
                   {option.label}
@@ -311,7 +311,7 @@ function ReviewsDialogContent({
                   return (
                     <li
                       key={review.id}
-                      className="flex flex-col gap-3 rounded-[20px] bg-[#F9F6F3] p-4 md:p-5"
+                      className="flex flex-col gap-3 rounded-[20px] bg-blue-50 p-4 md:p-5"
                     >
                       <div className="flex items-center gap-3">
                         <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white">
@@ -358,7 +358,7 @@ function ReviewsDialogContent({
                         </p>
                       ) : (
                         <p className="font-sora text-[13px] leading-[1.6] text-black/50">
-                          Rated this dish without a written comment.
+                          Rated this product without a written comment.
                         </p>
                       )}
                     </li>

@@ -20,7 +20,7 @@ const STAR_PATH =
   "M12 2.5l2.9 5.88 6.49.95-4.7 4.58 1.11 6.46L12 17.33l-5.8 3.05 1.1-6.46-4.69-4.58 6.49-.95L12 2.5Z";
 
 const BUTTON =
-  "inline-flex h-[46px] flex-1 items-center justify-center gap-2 rounded-full px-5 font-sora text-[15px] font-semibold leading-[1.3] transition focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50 md:text-[16px]";
+  "inline-flex h-[46px] flex-1 items-center justify-center gap-2 rounded-full px-5 font-sora text-[15px] font-semibold leading-[1.3] transition focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] disabled:cursor-not-allowed disabled:opacity-50 md:text-[16px]";
 
 export default function ReviewDialog({
   open,
@@ -141,7 +141,7 @@ export default function ReviewDialog({
             onClick={onClose}
             disabled={saving}
             aria-label="Close"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F9F6F3] text-black transition-colors hover:bg-black hover:text-white disabled:opacity-50"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-black transition-colors hover:bg-black hover:text-white disabled:opacity-50"
           >
             <X className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
           </button>
@@ -155,7 +155,7 @@ export default function ReviewDialog({
               return (
                 <li
                   key={dish.menuItemId}
-                  className="flex flex-col gap-2 rounded-[16px] bg-[#F9F6F3] p-3 min-[420px]:flex-row min-[420px]:items-center min-[420px]:justify-between"
+                  className="flex flex-col gap-2 rounded-[16px] bg-blue-50 p-3 min-[420px]:flex-row min-[420px]:items-center min-[420px]:justify-between"
                 >
                   <span className="flex min-w-0 items-center gap-3">
                     {dish.imageUrl ? (
@@ -177,13 +177,13 @@ export default function ReviewDialog({
                         aria-checked={current === value}
                         aria-label={`${value} star${value === 1 ? "" : "s"}`}
                         onClick={() => setRatings((prev) => ({ ...prev, [dish.menuItemId]: value }))}
-                        className="flex h-9 w-9 items-center justify-center rounded-full transition-transform hover:scale-110 focus:outline-none focus-visible:[outline:2px_solid_#FF9540]"
+                        className="flex h-9 w-9 items-center justify-center rounded-full transition-transform hover:scale-110 focus:outline-none focus-visible:[outline:2px_solid_#2563EB]"
                       >
                         <svg
                           viewBox="0 0 24 24"
                           className="h-6 w-6"
-                          fill={value <= current ? "#FF9540" : "none"}
-                          stroke="#FF9540"
+                          fill={value <= current ? "#2563EB" : "none"}
+                          stroke="#2563EB"
                           strokeWidth={1.5}
                           strokeLinejoin="round"
                           aria-hidden="true"
@@ -202,7 +202,7 @@ export default function ReviewDialog({
         {rider && (
           <div className="flex flex-col gap-3">
             <p className="font-frank-ruhl text-[16px] font-medium text-black">Rate your rider</p>
-            <div className="flex flex-col gap-2 rounded-[16px] bg-[#F9F6F3] p-3 min-[420px]:flex-row min-[420px]:items-center min-[420px]:justify-between">
+            <div className="flex flex-col gap-2 rounded-[16px] bg-blue-50 p-3 min-[420px]:flex-row min-[420px]:items-center min-[420px]:justify-between">
               <span className="min-w-0 break-words font-sora text-[14px] font-medium leading-[1.3] text-black">
                 {rider.name}
                 <span className="block font-normal text-black/60">Brought your order</span>
@@ -216,13 +216,13 @@ export default function ReviewDialog({
                     aria-checked={riderRating === value}
                     aria-label={`${value} star${value === 1 ? "" : "s"}`}
                     onClick={() => setRiderRating(value)}
-                    className="flex h-9 w-9 items-center justify-center rounded-full transition-transform hover:scale-110 focus:outline-none focus-visible:[outline:2px_solid_#FF9540]"
+                    className="flex h-9 w-9 items-center justify-center rounded-full transition-transform hover:scale-110 focus:outline-none focus-visible:[outline:2px_solid_#2563EB]"
                   >
                     <svg
                       viewBox="0 0 24 24"
                       className="h-6 w-6"
-                      fill={value <= riderRating ? "#FF9540" : "none"}
-                      stroke="#FF9540"
+                      fill={value <= riderRating ? "#2563EB" : "none"}
+                      stroke="#2563EB"
                       strokeWidth={1.5}
                       strokeLinejoin="round"
                       aria-hidden="true"
@@ -244,7 +244,7 @@ export default function ReviewDialog({
             maxLength={2000}
             rows={4}
             placeholder="What did you love? How was the delivery?"
-            className="h-[121px] w-full resize-none rounded-[12px] bg-[#F9F6F3] p-3 font-sora text-[13px] leading-[1.6] text-black placeholder:text-black/60 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px] md:text-[14px]"
+            className="h-[121px] w-full resize-none rounded-[12px] bg-blue-50 p-3 font-sora text-[13px] leading-[1.6] text-black placeholder:text-black/60 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px] md:text-[14px]"
           />
           <span className="font-sora text-[11px] text-black/50">
             New and edited reviews are checked by the restaurant before they appear on the site.

@@ -5,7 +5,7 @@ export default function NotFound() {
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4 bg-gradient-to-b from-white to-gray-50 relative overflow-hidden">
       {/* Decorative background blobs */}
       <div className="absolute -top-24 -left-24 w-72 h-72 bg-[#2C6252]/5 rounded-full blur-3xl" />
-      <div className="absolute -bottom-24 -right-24 w-72 h-72 bg-orange-400/10 rounded-full blur-3xl" />
+      <div className="absolute -bottom-24 -right-24 w-72 h-72 bg-blue-400/10 rounded-full blur-3xl" />
 
       {/* Plate/food illustration */}
       <div className="relative mb-6">
@@ -51,11 +51,10 @@ export default function NotFound() {
         404
       </h1>
       <p className="mt-3 text-xl sm:text-2xl font-semibold text-gray-800">
-        This dish isn&apos;t on the menu.
+        Page not found
       </p>
       <p className="mt-2 text-gray-500 max-w-md">
-        The page you&apos;re looking for doesn&apos;t exist, was moved, or maybe
-        got eaten before you got here.
+        This link may have changed. You can continue shopping below.
       </p>
 
       <div className="mt-8 flex flex-col sm:flex-row items-center gap-3">
@@ -69,7 +68,7 @@ export default function NotFound() {
           href="/menu"
           className="border border-gray-300 text-gray-700 px-6 py-3 font-semibold rounded-md hover:bg-gray-100 transition-colors w-full sm:w-auto"
         >
-          Browse Menu
+          Explore Products
         </Link>
       </div>
 

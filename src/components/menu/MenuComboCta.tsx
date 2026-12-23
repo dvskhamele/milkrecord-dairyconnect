@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import DownloadMenuButton from "@/components/menu/DownloadMenuButton";
 
 const FOCUS_RING =
-  "focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]";
+  "focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]";
 
 /**
  * src/components/menu/MenuComboCta.tsx
@@ -13,7 +13,7 @@ const FOCUS_RING =
  *
  *   Frame 2147236065  column, align center, gap 20
  *     h2              Frank Ruhl 600 64px/114%, center, −0.01em,
- *                     #141921, চওড়া 1008
+ *                     #0F172A, চওড়া 1008
  *     p               Sora 400 16px/160%, center, Black/70, চওড়া 636
  *   Frame 2147236401  row, gap 12
  *     outline         182×56, border 1px কালো, radius 90
@@ -22,11 +22,11 @@ const FOCUS_RING =
  * ⚠️ হোমপেজের `components/landing/ComboSection.tsx`-এর সাথে গুলিয়ে
  * ফেলার নয়। Figma-তে frame-এর নামও এক (2147236006) আর শিরোনামও প্রায়
  * এক, কিন্তু ওটা তিনটে combo **কার্ড** সহ একটা পুরো section (পটভূমি
- * #F9F6F3), আর এটা কেবল একটা শিরোনাম + দুটো বোতাম (পটভূমি সাদা)।
+ * #EFF6FF), আর এটা কেবল একটা শিরোনাম + দুটো বোতাম (পটভূমি সাদা)।
  * designer একই শিরোনাম দুই জায়গায় ব্যবহার করেছেন, তাই দেখে ভুল হওয়া
  * সহজ — কিন্তু একটা দিয়ে অন্যটা চালানো যায় না।
  *
- * ⚠️ "Download Menu" এখন সত্যিকারের PDF নামায় — `DownloadMenuButton` (client
+ * ⚠️ "Download catalog" এখন সত্যিকারের PDF নামায় — `DownloadMenuButton` (client
  * component) `GET /api/menu/pdf` ডাকে, loading → saved অবস্থা দেখায়। আগে এটা
  * `/order`-এ পাঠাত, কিছুই download হতো না। PDF বানানোর যুক্তি
  * `lib/menu-pdf.ts`-এ; কোন দাম/পদ যাবে সেটা `app/api/menu/pdf/route.ts`-এ।
@@ -39,7 +39,7 @@ const FOCUS_RING =
  * চাইলে এখানকার `href`-টাই বদলাতে হবে।
  */
 const DEFAULT_DESCRIPTION =
-  "Save More with Our Curated Combo Meals — Enjoy More Flavor, More Variety, and More Value, All Packed into One Delicious Order.";
+  "Download the catalog or reserve a table for dine-in.";
 
 /**
  * ⚠️ দুটো ঐচ্ছিক prop, কারণ এই ব্লকটা দুই জায়গায় বসে আর Figma-তে
@@ -59,8 +59,8 @@ export default function MenuComboCta({
     <section className="bg-white px-4 py-16 md:px-10 md:py-20 xl:px-20 xl:py-[100px]">
       <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-8 xl:gap-9">
         <div className="flex max-w-[1008px] flex-col items-center gap-4 xl:gap-5">
-          <h2 className="text-center font-frank-ruhl text-[28px] font-semibold leading-[1.14] tracking-[-0.01em] text-[#141921] md:text-[40px] lg:text-[52px] xl:text-[64px]">
-            Can&apos;t Decide? Try Our Chef&apos;s Combo Deals
+          <h2 className="text-center font-frank-ruhl text-[28px] font-semibold leading-[1.14] tracking-[-0.01em] text-slate-900 md:text-[40px] lg:text-[36px] xl:text-[40px]">
+            More Ways to Browse
           </h2>
 
           <p className="max-w-[636px] text-center font-sora text-[14px] font-normal leading-[1.6] text-black/70 md:text-[16px]">
@@ -90,7 +90,7 @@ export default function MenuComboCta({
             */}
           <Link
             href="/reservation"
-            className={`flex h-[52px] items-center justify-center gap-3 rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] py-[14px] pl-6 pr-1.5 font-sora text-[15px] font-semibold leading-[1.6] text-white transition-opacity hover:opacity-90 xl:h-14 ${FOCUS_RING}`}
+            className={`flex h-[52px] items-center justify-center gap-3 rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] py-[14px] pl-6 pr-1.5 font-sora text-[15px] font-semibold leading-[1.6] text-white transition-opacity hover:opacity-90 xl:h-14 ${FOCUS_RING}`}
           >
             Book a Table
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white xl:h-11 xl:w-11">

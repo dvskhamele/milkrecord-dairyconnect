@@ -37,7 +37,7 @@ export default function Error({
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4 bg-gradient-to-b from-white to-gray-50 relative overflow-hidden">
       <div className="absolute -top-24 -left-24 w-72 h-72 bg-[#2C6252]/5 rounded-full blur-3xl" />
-      <div className="absolute -bottom-24 -right-24 w-72 h-72 bg-orange-400/10 rounded-full blur-3xl" />
+      <div className="absolute -bottom-24 -right-24 w-72 h-72 bg-blue-400/10 rounded-full blur-3xl" />
 
       <div className="relative mb-6">
         <svg
@@ -69,7 +69,7 @@ export default function Error({
         Something went wrong
       </h1>
       <p className="mt-3 text-lg sm:text-xl font-semibold text-gray-800">
-        Our kitchen hit a snag.
+        We couldn’t load this page.
       </p>
       <p className="mt-2 text-gray-500 max-w-md">
         This has been logged on our end. If you were in the middle of an

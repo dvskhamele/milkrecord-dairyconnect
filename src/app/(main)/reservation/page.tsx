@@ -8,7 +8,7 @@ import DeliveryCTA from "@/components/reservation/DeliveryCTA";
 export const metadata: Metadata = {
   title: "Reservation",
   description:
-    "Reserve your perfect table at CuisineFood for every special occasion.",
+    "Reserve your perfect table at DairyConnect for every special occasion.",
 };
 
 /**

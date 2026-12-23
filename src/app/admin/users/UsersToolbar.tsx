@@ -22,7 +22,7 @@ const ALL = "all";
  * ⚠️ এখানে `ring-*` ব্যবহার করা হয় না, যদিও dashboard-এর ছাঁকনিগুলোয়
  * হয়। কারণটা এই দুটো নিয়ন্ত্রণের পটভূমিতে:
  *
- *   dashboard-এ  →  ছাঁকনিগুলো cream (#F9F6F3), বসে আছে সাদা কার্ডে
+ *   dashboard-এ  →  ছাঁকনিগুলো cream (#EFF6FF), বসে আছে সাদা কার্ডে
  *   এখানে        →  ছাঁকনিগুলো সাদা, বসে আছে cream পাতায়
  *
  * Tailwind-এর ring আসলে একটা box-shadow, আর সেটা দুই স্তরের: প্রথমে
@@ -45,7 +45,7 @@ const ALL = "all";
  * কেবল Tab চাপলে।
  */
 const FOCUS_RING =
-  "focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px]";
+  "focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px]";
 
 /**
  * Placeholder — দুটো রূপ।
@@ -322,7 +322,7 @@ export default function UsersToolbar({
                    * Sora 400 14px LH 100% #121212।
                    *
                    * ⚠️ বাছাই করা item-টা কমলা নয় — লেখার রঙ সবার
-                   * এক (#121212), শুধু তার পেছনে একটা cream (#F9F6F3)
+                   * এক (#121212), শুধু তার পেছনে একটা cream (#EFF6FF)
                    * pill বসে। আমার আগের কমলা-গাঢ় লেখাটা নকশায় নেই।
                    *
                    * আর radius দুটো আলাদা, আর সেটাও ইচ্ছাকৃত:
@@ -340,7 +340,7 @@ export default function UsersToolbar({
                       push({ category: option === ALL ? null : option });
                     }}
                     className={`flex h-[34px] w-full items-center gap-2 whitespace-nowrap p-2.5 text-left font-sora text-[14px] font-normal leading-none text-[#121212] transition-colors ${
-                      selected ? "rounded-full bg-[#F9F6F3]" : "rounded-[12px] hover:bg-black/[0.04]"
+                      selected ? "rounded-full bg-blue-50" : "rounded-[12px] hover:bg-black/[0.04]"
                     }`}
                   >
                     {option === ALL

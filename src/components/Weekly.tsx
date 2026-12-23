@@ -260,7 +260,7 @@ const Weekly = () => {
                 onClick={() => setShowMore((prev) => !prev)}
                 className="bg-white text-[#2C6252] p-3 rounded-full shadow-lg"
                 aria-label={
-                  showMore ? "Show less menu items" : "Show more menu items"
+                  showMore ? "Show less products" : "Show more products"
                 }
                 type="button"
               >

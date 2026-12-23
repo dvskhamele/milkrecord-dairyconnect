@@ -9,7 +9,7 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
  * src/components/chefs/ChefsHero.tsx
  *
  * Figma "Web/About Us" → Frame 2147235230 — পাতার প্রথম পর্দা:
- * column, align center, gap 16, BG #F9F6F3, নিচে padding 60।
+ * column, align center, gap 16, BG #EFF6FF, নিচে padding 60।
  *
  *   Level Button   সাদা pill, radius 100, কাঁটা-চামচ আইকন + "About Us"
  *   শিরোনাম        Frank Ruhl Libre 500, 72px, line-height 100%, মাঝবরাবর
@@ -35,7 +35,7 @@ export default function ChefsHero({
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="bg-[#F9F6F3] px-4 pb-12 pt-8 md:px-10 md:pb-16 md:pt-10 xl:px-20 xl:pb-[60px]">
+    <section className="bg-blue-50 px-4 pb-12 pt-8 md:px-10 md:pb-16 md:pt-10 xl:px-20 xl:pb-[60px]">
       <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-4">
         {/* Level Button: padding 10px, gap 6, radius 100, সাদা। */}
         <motion.span

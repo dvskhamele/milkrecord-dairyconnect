@@ -141,7 +141,7 @@ export default async function UsersPage({
          */}
         <h1 className="min-w-0 font-sora text-[22px] font-semibold leading-tight tracking-normal text-black/70 md:leading-none lg:text-[26px] xl:text-[30px]">
           Welcome Back,{" "}
-          <span className="bg-gradient-to-r from-[#FF7100] to-[#FF1CA4] bg-clip-text text-transparent">
+          <span className="bg-blue-600 hover:bg-blue-800 bg-clip-text text-transparent">
             {session.user.name ?? "there"}!
           </span>
         </h1>
@@ -190,7 +190,7 @@ export default async function UsersPage({
           <ExportReportButton
             endpoint="/api/admin/users/export"
             forwardParams={["q", "category"]}
-            fallbackFilename="cuisine-customers.csv"
+            fallbackFilename="dairyconnect-customers.csv"
           />
         </div>
       </div>
@@ -235,7 +235,7 @@ export default async function UsersPage({
            * আর এই জায়গাটায় pill-এর গড়ন রেখে ভেতরে সংখ্যা — কারণ
            * "কতজন দেখছি" প্রশ্নটার উত্তর এখানেই খোঁজা হয়।
            */}
-          <span className="flex h-10 shrink-0 items-center rounded-full bg-[#F9F6F3] px-4 font-sora text-[13px] font-normal leading-none text-black">
+          <span className="flex h-10 shrink-0 items-center rounded-full bg-blue-50 px-4 font-sora text-[13px] font-normal leading-none text-black">
             {total} {total === 1 ? "customer" : "customers"}
           </span>
         </div>
@@ -255,7 +255,7 @@ export default async function UsersPage({
 
               return (
                 /**
-                 * Figma row: radius 16, padding 16, BG #F9F6F3, ছ'টা
+                 * Figma row: radius 16, padding 16, BG #EFF6FF, ছ'টা
                  * কলাম এক সারিতে।
                  *
                  * ⚠️ এক সারিতে ছ'টা কলাম কেবল xl থেকে। ৩২০px-এ শুধু
@@ -267,7 +267,7 @@ export default async function UsersPage({
                  * header সারি হলে সেটা হারাত।
                  */
                 /* Figma Frame 2147236316: row, padding 16, gap 30,
-                   উচ্চতা 92, radius 16, BG #F9F6F3।
+                   উচ্চতা 92, radius 16, BG #EFF6FF।
                    ৯২ = 16 + 60 (ছবি) + 16 — অর্থাৎ ছবিটাই উচ্চতা ঠিক করে। */
                 <div
                   key={user.id}
@@ -295,7 +295,7 @@ export default async function UsersPage({
                    * তাই ১৪০০-এর নিচে ১০২৪-এর চেহারাটাই থাকে: উপরে
                    * পরিচয়, নিচে তিন কলামে মাঠ — যা ওই মাপে দিব্যি ধরে।
                    */
-                  className="flex flex-col gap-4 rounded-[16px] bg-[#F9F6F3] p-4 min-[1400px]:flex-row min-[1400px]:items-center min-[1400px]:gap-[30px]"
+                  className="flex flex-col gap-4 rounded-[16px] bg-blue-50 p-4 min-[1400px]:flex-row min-[1400px]:items-center min-[1400px]:gap-[30px]"
                 >
                   {/* Frame 2147236287: row, gap 16, চওড়া 203, উচ্চতা 60। */}
                   <div className="flex min-w-0 items-center gap-4 min-[1400px]:w-[203px] min-[1400px]:shrink-0">
@@ -379,10 +379,10 @@ export default async function UsersPage({
 
         {/* Figma: row, space-between — বাঁয়ে গণনা, ডানে pagination। */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          {/* Figma Frame 2147232338: gap 6, বিন্দু 6px #FF9540, লেখা
+          {/* Figma Frame 2147232338: gap 6, বিন্দু 6px #2563EB, লেখা
               Sora 400 12px LH 15px rgba(18,18,18,0.6)। */}
           <p className="flex items-center gap-1.5 font-sora text-[12px] leading-[15px] text-[#121212]/60">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF9540]" aria-hidden="true" />
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
             Showing{" "}
             <span className="font-semibold text-black">
               {rangeStart}–{rangeEnd}

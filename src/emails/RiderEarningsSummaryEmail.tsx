@@ -17,7 +17,7 @@ import EmailLogo from "@/emails/EmailLogo";
 /**
  * Rider "Earnings Summary" — sent at the end of each day the rider
  * delivered (Settings → Notifications → Earnings Summary). Same look as the
- * other CuisineFood emails: logo, heading, a cream box, one orange button.
+ * other DairyConnect emails: logo, heading, a cream box, one orange button.
  */
 export interface RiderEarningsSummaryEmailProps {
   firstName: string;
@@ -32,7 +32,7 @@ export interface RiderEarningsSummaryEmailProps {
   settingsUrl: string;
 }
 
-const ORANGE = "#FF9540";
+const ORANGE = "#2563EB";
 const label = { color: "#6b7280", fontSize: "12px", margin: "0 0 4px" };
 const value = {
   color: "#1f2937",
@@ -89,7 +89,7 @@ export default function RiderEarningsSummaryEmail({
 
           <Section
             style={{
-              backgroundColor: "#F9F6F3",
+              backgroundColor: "#EFF6FF",
               borderRadius: "12px",
               padding: "16px",
               margin: "20px 0",

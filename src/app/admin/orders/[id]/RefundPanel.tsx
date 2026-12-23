@@ -123,7 +123,7 @@ export default function RefundPanel({
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            className="text-xs font-semibold border border-[#FF4C15] text-[#FF4C15] px-3 py-1.5 rounded-md hover:bg-orange-50 transition-colors shrink-0"
+            className="text-xs font-semibold border border-blue-600 text-blue-600 px-3 py-1.5 rounded-md hover:bg-blue-50 transition-colors shrink-0"
           >
             Issue refund
           </button>
@@ -180,7 +180,7 @@ export default function RefundPanel({
             <button
               type="submit"
               disabled={isPending}
-              className="bg-[#FF4C15] text-white text-sm font-semibold px-4 py-2 rounded-md hover:bg-orange-600 transition-colors disabled:opacity-50"
+              className="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-md hover:bg-blue-800 transition-colors disabled:opacity-50"
             >
               {isPending ? "Refunding…" : "Confirm refund"}
             </button>

@@ -8,7 +8,7 @@ import { toast } from "react-toastify";
 /**
  * src/components/menu/DownloadMenuButton.tsx
  *
- * "Download Menu" — আগে `/order`-এ পাঠাত (কিছুই download হতো না); এখন সত্যিকারের
+ * "Download catalog" — আগে `/order`-এ পাঠাত (কিছুই download হতো না); এখন সত্যিকারের
  * PDF নামায় (`GET /api/menu/pdf`)।
  *
  * কেন plain `<a download>` নয়: তাহলে ক্লিকের পর গ্রাহক কিছুই দেখতেন না —
@@ -16,9 +16,9 @@ import { toast } from "react-toastify";
  * ভেঙে গেলে browser একটা JSON error-ই "download" করে ফেলত। fetch করে
  * নিজে blob বানালে তিনটে অবস্থাই দেখানো যায়:
  *
- *   idle     → "Download Menu"       (↓ আইকন, hover-এ নামে)
+ *   idle     → "Download catalog"       (↓ আইকন, hover-এ নামে)
  *   loading  → "Preparing menu…"     (spinner + ভেতরে ভরাট হতে থাকা ফিল)
- *   done     → "Menu saved"          (✓, কালো পটভূমি; ২.৫ সেকেন্ড পর ফেরে)
+ *   done     → "Catalog saved"          (✓, কালো পটভূমি; ২.৫ সেকেন্ড পর ফেরে)
  *   error    → toast + বোতাম আবার চাপা যায়
  *
  * ⚠️ ন্যূনতম ৫০০ms loading — cache-হিট হলে PDF ৫০ms-এ চলে আসে, আর তখন
@@ -29,7 +29,7 @@ import { toast } from "react-toastify";
  */
 
 const FOCUS_RING =
-  "focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]";
+  "focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]";
 
 const MIN_LOADING_MS = 500;
 const DONE_VISIBLE_MS = 2500;
@@ -37,14 +37,14 @@ const DONE_VISIBLE_MS = 2500;
 type Status = "idle" | "loading" | "done";
 
 const LABEL: Record<Status, string> = {
-  idle: "Download Menu",
+  idle: "Download catalog",
   loading: "Preparing menu\u2026",
-  done: "Menu saved",
+  done: "Catalog saved",
 };
 
 function filenameFrom(response: Response) {
   const header = response.headers.get("Content-Disposition") ?? "";
-  return /filename="([^"]+)"/.exec(header)?.[1] ?? "cuisine-menu.pdf";
+  return /filename="([^"]+)"/.exec(header)?.[1] ?? "dairyconnect-products.pdf";
 }
 
 export default function DownloadMenuButton({ className = "" }: { className?: string }) {
@@ -120,7 +120,7 @@ export default function DownloadMenuButton({ className = "" }: { className?: str
           <motion.span
             key="fill"
             aria-hidden="true"
-            className="absolute inset-0 origin-left bg-[#FF9540]/25"
+            className="absolute inset-0 origin-left bg-blue-600/25"
             initial={{ scaleX: reduceMotion ? 0.9 : 0 }}
             animate={{ scaleX: 0.9 }}
             exit={{ opacity: 0 }}
@@ -164,7 +164,7 @@ export default function DownloadMenuButton({ className = "" }: { className?: str
               transition={{ type: "spring", stiffness: 500, damping: 22 }}
               className="flex"
             >
-              <Check className="h-[18px] w-[18px] text-[#FF9540]" strokeWidth={3} />
+              <Check className="h-[18px] w-[18px] text-blue-600" strokeWidth={3} />
             </motion.span>
           )}
         </AnimatePresence>

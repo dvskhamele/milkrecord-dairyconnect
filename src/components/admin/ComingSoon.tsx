@@ -25,7 +25,7 @@ export default function ComingSoon({
   return (
     <div className="rounded-[24px] bg-white p-8 md:p-12">
       <div className="mx-auto max-w-md text-center">
-        <span className="inline-block rounded-full bg-orange-50 px-3 py-1 font-sora text-[11px] font-semibold uppercase tracking-wide text-[#FF4C15]">
+        <span className="inline-block rounded-full bg-blue-50 px-3 py-1 font-sora text-[11px] font-semibold uppercase tracking-wide text-blue-600">
           Coming soon
         </span>
 

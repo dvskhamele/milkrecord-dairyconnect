@@ -39,13 +39,13 @@ const STATUS_NOTE: Record<ReviewStatus, { label: string; className: string } | n
 const STAR_PATH =
   "M12 2.5l2.9 5.88 6.49.95-4.7 4.58 1.11 6.46L12 17.33l-5.8 3.05 1.1-6.46-4.69-4.58 6.49-.95L12 2.5Z";
 
-/** Figma: five 20px stars, #FF9540, 4px apart. */
+/** Figma: five 20px stars, #2563EB, 4px apart. */
 function Stars({ value }: { value: number }) {
   return (
     <span className="flex shrink-0 items-center gap-1" aria-label={`${value} out of 5 stars`} role="img">
       {[1, 2, 3, 4, 5].map((n) => (
         <svg key={n} viewBox="0 0 24 24" className="h-4 w-4 md:h-5 md:w-5" aria-hidden="true">
-          <path d={STAR_PATH} fill={n <= value ? "#FF9540" : "#FFE3CC"} />
+          <path d={STAR_PATH} fill={n <= value ? "#2563EB" : "#FFE3CC"} />
         </svg>
       ))}
     </span>
@@ -183,7 +183,7 @@ export default async function ReviewsPage({
               return (
                 <li
                   key={order.id}
-                  className="flex flex-col gap-3 rounded-[20px] bg-[#F9F6F3] p-4 min-[560px]:flex-row min-[560px]:items-center min-[560px]:justify-between"
+                  className="flex flex-col gap-3 rounded-[20px] bg-blue-50 p-4 min-[560px]:flex-row min-[560px]:items-center min-[560px]:justify-between"
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <Thumb src={dishes.find((dish) => dish.imageUrl)?.imageUrl ?? null} />
@@ -222,7 +222,7 @@ export default async function ReviewsPage({
         </div>
 
         {entries.length === 0 ? (
-          <div className="flex flex-col items-center gap-4 rounded-[20px] bg-[#F9F6F3] px-4 py-12 text-center">
+          <div className="flex flex-col items-center gap-4 rounded-[20px] bg-blue-50 px-4 py-12 text-center">
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white">
               <MessageSquareText className="h-6 w-6 text-black/60" strokeWidth={1.5} aria-hidden="true" />
             </span>
@@ -244,7 +244,7 @@ export default async function ReviewsPage({
               const note = STATUS_NOTE[entry.status];
               const line = deliveredLine(entry.date, entry.orderId);
               return (
-                <li key={entry.key} className="flex flex-col gap-5 rounded-[20px] bg-[#F9F6F3] p-4 md:gap-[25px]">
+                <li key={entry.key} className="flex flex-col gap-5 rounded-[20px] bg-blue-50 p-4 md:gap-[25px]">
                   <div className="flex flex-col gap-4 md:gap-[25px]">
                     <div className="flex flex-col-reverse gap-3 min-[560px]:flex-row min-[560px]:items-start min-[560px]:justify-between">
                       <div className="flex min-w-0 items-center gap-3">

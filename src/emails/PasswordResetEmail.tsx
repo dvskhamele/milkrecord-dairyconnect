@@ -21,7 +21,7 @@ interface PasswordResetEmailProps {
 }
 
 const GREEN = "#2C6252";
-const ORANGE = "#FF4C15";
+const ORANGE = "#2563EB";
 
 export default function PasswordResetEmail({
   firstName,

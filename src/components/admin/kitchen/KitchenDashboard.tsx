@@ -47,7 +47,7 @@ export default function KitchenDashboard({
       <div className="flex flex-col items-stretch justify-between gap-4 md:flex-row md:items-center">
         <h1 className="min-w-0 font-sora text-[22px] font-semibold leading-tight tracking-normal text-black/70 md:leading-none lg:text-[26px] xl:text-[30px]">
           Welcome Back,{" "}
-          <span className="bg-gradient-to-r from-[#FF7100] to-[#FF1CA4] bg-clip-text text-transparent">
+          <span className="bg-blue-600 hover:bg-blue-800 bg-clip-text text-transparent">
             {name}!
           </span>
         </h1>
@@ -69,7 +69,7 @@ export default function KitchenDashboard({
           <ExportReportButton
             endpoint="/api/admin/kitchen/export"
             forwardParams={[]}
-            fallbackFilename="cuisine-kitchen.csv"
+            fallbackFilename="dairyconnect-kitchen.csv"
           />
         </div>
       </div>
@@ -196,7 +196,7 @@ function StatCard({
 
 function IconCircle({ icon: Icon }: { icon: LucideIcon }) {
   return (
-    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F9F6F3]">
+    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50">
       <Icon className="h-[18px] w-[18px] text-black" strokeWidth={1.2} aria-hidden="true" />
     </span>
   );
@@ -252,7 +252,7 @@ function AlertBanner({ data }: { data: KitchenDashboardData }) {
   }
 
   return (
-    <div className="flex flex-col items-start justify-between gap-4 rounded-[20px] bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] p-5 md:flex-row md:items-center md:p-[30px]">
+    <div className="flex flex-col items-start justify-between gap-4 rounded-[20px] bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] p-5 md:flex-row md:items-center md:p-[30px]">
       <div className="flex min-w-0 items-center gap-4">
         <span className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-[12px] bg-white">
           <AlarmClock className="h-6 w-6 text-black" strokeWidth={1.5} aria-hidden="true" />

@@ -60,14 +60,14 @@ export default function RevenueRangeSelect({ range }: { range: RevenueRange }) {
   return (
     <div className="relative shrink-0" ref={dropdownRef}>
       {/* Figma Layout: Hug 120×40, radius 100, padding 12, gap 8,
-          BG #F9F6F3। লেখা Sora 400 14px #000000, icon 16×16। */}
+          BG #EFF6FF। লেখা Sora 400 14px #000000, icon 16×16। */}
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-haspopup="listbox"
         aria-label={`Revenue period: ${REVENUE_RANGE_LABELS[range]}`}
-        className="flex h-10 items-center gap-2 rounded-full bg-[#F9F6F3] px-3 font-sora text-[14px] font-normal leading-none text-black transition-colors hover:bg-black/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF9540]/40"
+        className="flex h-10 items-center gap-2 rounded-full bg-blue-50 px-3 font-sora text-[14px] font-normal leading-none text-black transition-colors hover:bg-black/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/40"
       >
         {REVENUE_RANGE_LABELS[range]}
         <ChevronDown
@@ -90,7 +90,7 @@ export default function RevenueRangeSelect({ range }: { range: RevenueRange }) {
                 aria-selected={option === range}
                 onClick={() => select(option)}
                 className={`w-full px-4 py-2 text-left font-sora text-[13px] transition-colors hover:bg-gray-50 ${
-                  option === range ? "font-semibold text-[#FF4C15]" : "text-gray-700"
+                  option === range ? "font-semibold text-blue-600" : "text-gray-700"
                 }`}
               >
                 {REVENUE_RANGE_LABELS[option]}

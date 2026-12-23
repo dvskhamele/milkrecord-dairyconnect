@@ -32,7 +32,7 @@ interface SupplierOrderEmailProps {
 }
 
 const GREEN = "#2C6252";
-const ORANGE = "#FF4C15";
+const ORANGE = "#2563EB";
 
 /**
  * src/emails/SupplierOrderEmail.tsx
@@ -76,14 +76,14 @@ export default function SupplierOrderEmail({
             {isReminder ? "Reminder: " : ""}New order {orderRef}
           </Heading>
           <Text style={{ color: "#6b7280", fontSize: "14px", marginTop: 0 }}>
-            Hi {supplierName}, CuisineFood would like to order the items below.
+            Hi {supplierName}, DairyConnect would like to order the items below.
             Please accept the order if you can deliver it — we&apos;ll be
             notified straight away.
           </Text>
 
           <Section
             style={{
-              backgroundColor: "#f9f6f3",
+              backgroundColor: "#EFF6FF",
               borderRadius: "8px",
               padding: "8px 16px",
               margin: "16px 0",

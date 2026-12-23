@@ -172,7 +172,7 @@ export default async function AdminTablesPage({
       <div className="flex flex-col items-stretch justify-between gap-4 md:flex-row md:items-center">
         <h1 className="min-w-0 font-sora text-[22px] font-semibold leading-tight tracking-normal text-black/70 md:leading-none lg:text-[26px] xl:text-[30px]">
           Welcome Back,{" "}
-          <span className="bg-gradient-to-r from-[#FF7100] to-[#FF1CA4] bg-clip-text text-transparent">
+          <span className="bg-blue-600 hover:bg-blue-800 bg-clip-text text-transparent">
             {session.user.name ?? "there"}!
           </span>
         </h1>
@@ -199,7 +199,7 @@ export default async function AdminTablesPage({
           <ExportReportButton
             endpoint="/api/admin/tables/export"
             forwardParams={["q"]}
-            fallbackFilename="cuisine-tables.csv"
+            fallbackFilename="dairyconnect-tables.csv"
           />
         </div>
       </div>
@@ -266,7 +266,7 @@ function StatCard({
   caption: string;
 }) {
   return (
-    <div className="flex flex-col gap-3 rounded-[16px] bg-[#F9F6F3] p-4">
+    <div className="flex flex-col gap-3 rounded-[16px] bg-blue-50 p-4">
       <div className="flex items-start justify-between gap-2">
         <span className="min-w-0 font-frank-ruhl text-[13px] font-medium leading-[1.3] text-black min-[480px]:text-[14px]">
           {label}

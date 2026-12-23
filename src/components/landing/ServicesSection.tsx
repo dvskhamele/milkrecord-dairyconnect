@@ -10,7 +10,7 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
  * src/components/landing/ServicesSection.tsx
  *
  * Figma Frame 2147235252 — "Our Services": column, padding 100px 80px,
- * gap 60, BG #F9F6F3। উপরে ব্যাজ + শিরোনাম + বর্ণনা, নিচে ছটা কার্ড
+ * gap 60, BG #EFF6FF। উপরে ব্যাজ + শিরোনাম + বর্ণনা, নিচে ছটা কার্ড
  * (দুই সারিতে তিনটে করে, gap 16)।
  *
  * ⚠️ নামটা `ServicesSection`, `Services` নয় — প্রজেক্টে আগে থেকেই
@@ -26,12 +26,12 @@ export default function ServicesSection({
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="bg-[#F9F6F3] px-4 py-16 md:px-10 md:py-20 xl:px-20 xl:py-[100px]">
+    <section className="bg-blue-50 px-4 py-16 md:px-10 md:py-20 xl:px-20 xl:py-[100px]">
       <div className="mx-auto flex max-w-[1280px] flex-col gap-10 xl:gap-[60px]">
         {/* Frame 2147235253: column, align center, gap 16। */}
         <div className="flex flex-col items-center gap-4">
           {/* Level Button: 137×38, padding 10px 16px, gap 6, radius 100,
-              সাদা, বিন্দু 8px #FF9540, লেখা Sora 400 14px। */}
+              সাদা, বিন্দু 8px #2563EB, লেখা Sora 400 14px। */}
           <motion.span
             initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -39,7 +39,7 @@ export default function ServicesSection({
             transition={{ duration: 0.5, ease: EASE }}
             className="flex items-center gap-1.5 rounded-full bg-white px-4 py-2.5 font-sora text-[12px] font-normal leading-[1.3] text-black md:text-[14px]"
           >
-            <span className="h-2 w-2 shrink-0 rounded-full bg-[#FF9540]" aria-hidden="true" />
+            <span className="h-2 w-2 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
             Our Services
           </motion.span>
 
@@ -138,7 +138,7 @@ export default function ServicesSection({
                 <path
                   d="M0 104 C 78 104, 112 22, 208 22 C 304 22, 338 104, 416 104"
                   fill="none"
-                  stroke="#F9F6F3"
+                  stroke="#EFF6FF"
                   strokeWidth="20"
                   /* গোল মাথা কিনারায় সামান্য বেরিয়ে গিয়ে জোড়ায়
                      একটা ফোলা তৈরি করত, তাই `butt`। */
@@ -160,10 +160,10 @@ export default function ServicesSection({
                 </span>
 
                 {/* Frame 2147235205: 97×30, padding 8px 12px, radius 100,
-                    BG #F9F6F3, লেখা 12px। */}
+                    BG #EFF6FF, লেখা 12px। */}
                 <Link
                   href={service.href}
-                  className="shrink-0 whitespace-nowrap rounded-full bg-[#F9F6F3] px-3 py-2 font-sora text-[12px] font-normal leading-none text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+                  className="shrink-0 whitespace-nowrap rounded-full bg-blue-50 px-3 py-2 font-sora text-[12px] font-normal leading-none text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
                 >
                   Explore More
                 </Link>
@@ -175,12 +175,12 @@ export default function ServicesSection({
                   {service.title}
                 </h3>
 
-                {/* Line 235: 1.5px, #F9F6F3, পুরো প্রস্থ — শিরোনাম আর
+                {/* Line 235: 1.5px, #EFF6FF, পুরো প্রস্থ — শিরোনাম আর
                     বর্ণনার মাঝে। `border-t` দিয়ে, `<hr>` দিয়ে নয়:
                     `<hr>`-এর নিজস্ব margin আছে যা gap-এর সাথে যোগ
                     হয়ে ফাঁকটা অসম করে দিত। */}
                 <span
-                  className="block h-0 w-full border-t-[1.5px] border-[#F9F6F3]"
+                  className="block h-0 w-full border-t-[1.5px] border-blue-50"
                   aria-hidden="true"
                 />
                 <p className="font-sora text-[13px] font-normal leading-[1.7] text-black/70 xl:text-[14px]">

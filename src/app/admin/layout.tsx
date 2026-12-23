@@ -69,8 +69,8 @@ const NAV_SECTIONS: { heading: string; items: NavDef[] }[] = [
       // Cash riders collected on delivery and hand back — money coming IN, same authority.
       { label: "Rider Cash", href: "/admin/rider-cash", scope: "finance", icon: "riderCash" },
       { label: "Categories", href: "/admin/categories", scope: "categories", icon: "categories" },
-      { label: "Menu", href: "/admin/menu", scope: "menu", icon: "menu" },
-      // Bundles of menu items for the home page "Combo Deals" — same "menu" scope.
+      { label: "Products", href: "/admin/menu", scope: "menu", icon: "menu" },
+      // Bundles of products for the home page "Combo Deals" — same "menu" scope.
       { label: "Combos", href: "/admin/combos", scope: "menu", icon: "combos" },
       { label: "Inventory", href: "/admin/inventory", scope: "inventory", icon: "inventory" },
       { label: "Tables", href: "/admin/tables", scope: "tables", icon: "tables" },
@@ -420,7 +420,7 @@ export default async function AdminLayout({
      * বাইরের div-টা পুরো প্রস্থে background ধরে রাখে; ভেতরে shell
      * নিজেই ১৭৬০-এ থেমে মাঝখানে বসে।
      */
-    <div className="min-h-screen bg-[#F9F6F3]">
+    <div className="min-h-screen bg-blue-50">
       <AdminShell
         name={displayName}
         email={session.user.email ?? ""}

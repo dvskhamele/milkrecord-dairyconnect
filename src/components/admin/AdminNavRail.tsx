@@ -72,7 +72,7 @@ export default function AdminNavRail({
             aria-current={active ? "page" : undefined}
             className={`relative flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-full transition-colors ${
               active
-                ? "bg-gradient-to-r from-[#FF9540] to-[#FF70C6] text-white"
+                ? "bg-blue-600 hover:bg-blue-800 text-white"
                 : "text-[#121212] hover:bg-gray-100"
             }`}
           >
@@ -88,7 +88,7 @@ export default function AdminNavRail({
               <span
                 aria-hidden="true"
                 className={`absolute right-2.5 top-2.5 h-2 w-2 rounded-full ${
-                  active ? "bg-white" : "bg-[#FF4C15]"
+                  active ? "bg-white" : "bg-blue-600"
                 }`}
               />
             )}

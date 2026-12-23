@@ -114,7 +114,7 @@ export default async function EmergencyInventoryPage() {
           <h1 className="min-w-0 font-frank-ruhl text-[24px] font-semibold leading-none text-black xl:text-[30px]">
             Emergency
           </h1>
-          <span className="flex h-10 shrink-0 items-center rounded-full bg-[#F9F6F3] px-4 font-sora text-[13px] font-normal leading-none text-black">
+          <span className="flex h-10 shrink-0 items-center rounded-full bg-blue-50 px-4 font-sora text-[13px] font-normal leading-none text-black">
             {urgent.length} {urgent.length === 1 ? "item" : "items"}
           </span>
         </div>

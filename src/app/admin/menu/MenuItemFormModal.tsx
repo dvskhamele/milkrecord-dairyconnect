@@ -32,20 +32,20 @@ import {
  * Figma Frame 2147236195 — একটা পদ যোগ বা সম্পাদনার form,
  * `/admin/menu/new` আর `/admin/menu/<id>/edit` পাতা দুটোর বদলে।
  *
- *   ছবি (2147232424)   drop-zone, h 189, radius 20, BG #F9F6F3
- *   Food Name          পূর্ণ প্রস্থ
+ *   ছবি (2147232424)   drop-zone, h 189, radius 20, BG #EFF6FF
+ *   Product Name          পূর্ণ প্রস্থ
  *   Description        পূর্ণ প্রস্থ, h 86 (দুই সারির ঘর)
  *   Category           পূর্ণ প্রস্থ   ← Figma-তে নেই, নিচে ব্যাখ্যা
  *   Regular Price │ Status
  *   Nutrition          label + চারটে ছোট ঘর (Kcal · Fat · Protin · Carb)
  *   Ingredients        chip সারি + ("Type.." + "Add +")
- *   Food Status │ Prep Time      ← Figma-তে "Mead Time", নিচে ব্যাখ্যা
+ *   Product Status │ Prep Time      ← Figma-তে "Mead Time", নিচে ব্যাখ্যা
  *   Cancel │ Save Change
  *
  * ⚠️ খোলস, ঘর, label, dropdown, drop-zone আর বোতাম — একটাও এই ফাইলে
  * হাতে লেখা হয়নি, সবই `components/admin/modal-ui.tsx` থেকে। spec-এর
  * মাপগুলো (কার্ড 735/padding 30/gap 40/radius 30, ঘর h 43 radius 12
- * BG #F9F6F3, label Frank Ruhl 500 14px LH 160%, drop-zone h 189
+ * BG #EFF6FF, label Frank Ruhl 500 14px LH 160%, drop-zone h 189
  * radius 20, বোতাম h 46) ওই ফাইলে লেখা Frame 2147236222-এর হুবহু
  * একই সংখ্যা — designer একই modal-ই আবার ব্যবহার করেছেন।
  *
@@ -53,7 +53,7 @@ import {
  *
  * ⚠️ `MenuItem.categoryId` **required** — শ্রেণি ছাড়া কোনো পদ তৈরিই
  * হয় না। mockup-টা সম্ভবত একটা শ্রেণির ভেতর থেকে "Add" চাপার দৃশ্য,
- * যেখানে শ্রেণিটা আগে থেকেই জানা; কিন্তু এই অ্যাপে "+ Add Item"
+ * যেখানে শ্রেণিটা আগে থেকেই জানা; কিন্তু এই অ্যাপে "+ Add Product"
  * toolbar-এ, অর্থাৎ সব শ্রেণির উপরে। ঘরটা না রাখলে হয় প্রতিটা নতুন
  * পদ নীরবে প্রথম শ্রেণিতে গিয়ে পড়ত, নয় একটা পদের শ্রেণি বদলানোর
  * কোনো উপায়ই থাকত না।
@@ -465,7 +465,7 @@ function MenuItemFormModalContent({ open, onClose, item, categories, currency }:
       open={open}
       onClose={onClose}
       titleId="menu-item-form-title"
-      title={isEdit ? "Edit Menu Item" : "Add New Item"}
+      title={isEdit ? "Edit Product" : "Add New Item"}
       footer={
         /* Frame 2147236023: row, gap 8, উচ্চতা 46, দুটোই flex-grow 1। */
         <div className="flex gap-2">
@@ -507,7 +507,7 @@ function MenuItemFormModalContent({ open, onClose, item, categories, currency }:
       <div className="grid grid-cols-1 gap-x-4 gap-y-5 md:grid-cols-2">
         <div className="md:col-span-2">
           <label htmlFor="menu-item-title" className={LABEL}>
-            Food Name
+            Product Name
           </label>
           <input
             id="menu-item-title"
@@ -737,7 +737,7 @@ function MenuItemFormModalContent({ open, onClose, item, categories, currency }:
                       type="button"
                       onClick={() => setRows((prev) => prev.filter((r) => r.key !== row.key))}
                       aria-label="Remove ingredient"
-                      className="flex h-[43px] w-8 shrink-0 items-center justify-center text-black/40 transition-colors hover:text-[#D72A37] focus:outline-none focus-visible:[outline:2px_solid_#FF9540]"
+                      className="flex h-[43px] w-8 shrink-0 items-center justify-center text-black/40 transition-colors hover:text-[#D72A37] focus:outline-none focus-visible:[outline:2px_solid_#2563EB]"
                     >
                       <X className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
                     </button>
@@ -749,7 +749,7 @@ function MenuItemFormModalContent({ open, onClose, item, categories, currency }:
                 <button
                   type="button"
                   onClick={() => setRows((prev) => [...prev, newRow()])}
-                  className="flex h-[43px] items-center gap-1.5 rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-5 font-sora text-[12px] font-semibold leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+                  className="flex h-[43px] items-center gap-1.5 rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-5 font-sora text-[12px] font-semibold leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
                 >
                   Add ingredient
                   <Plus className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
@@ -759,7 +759,7 @@ function MenuItemFormModalContent({ open, onClose, item, categories, currency }:
           )}
 
           {recipeStatus === "ready" && canSeeCosts && costLines.length > 0 && (
-            <div className="mb-5 rounded-[12px] bg-[#F9F6F3] p-3 font-sora text-[12px] leading-[1.6] text-black/80">
+            <div className="mb-5 rounded-[12px] bg-blue-50 p-3 font-sora text-[12px] leading-[1.6] text-black/80">
               <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-black/50">
                 Cost &amp; stock · per serving
               </p>
@@ -826,7 +826,7 @@ function MenuItemFormModalContent({ open, onClose, item, categories, currency }:
          */}
 
         {/**
-         * Frame 2147236303: Food Status │ Prep Time, দুটোই 329.5px।
+         * Frame 2147236303: Product Status │ Prep Time, দুটোই 329.5px।
          *
          * ⚠️ Figma-তে ডানের ঘরটার label "Mead Time" — ইংরেজিতে ওরকম
          * কোনো শব্দ নেই (mead মানে মধুর মদ), অর্থাৎ mockup-এ বানানটা
@@ -839,7 +839,7 @@ function MenuItemFormModalContent({ open, onClose, item, categories, currency }:
          */}
         <div>
           <label htmlFor="menu-item-food-status" className={LABEL}>
-            Food Status
+            Product Status
           </label>
           <input
             id="menu-item-food-status"

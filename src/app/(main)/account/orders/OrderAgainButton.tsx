@@ -8,7 +8,7 @@ import { useCart } from "@/context/CartContext";
 // ---------------------------------------------------------------------------
 // Order Again
 //
-// Deliberately re-adds items using the menu item's CURRENT title/price/
+// Deliberately re-adds items using the product's CURRENT title/price/
 // image/availability (passed in via props from the server component that
 // already fetched order.items.menuItem), not the historical price frozen
 // on the OrderItem at the time of purchase. Prices can change and items
@@ -30,7 +30,7 @@ export type OrderAgainItem = {
 
 export default function OrderAgainButton({
   items,
-  className = "text-xs font-medium text-[#FF4C15] hover:underline disabled:opacity-50",
+  className = "text-xs font-medium text-blue-600 hover:underline disabled:opacity-50",
   label = "Order again →",
   ariaLabel,
 }: {

@@ -15,9 +15,9 @@ function Bone({ className = "" }: { className?: string }) {
 export default function MenuItemLoading() {
   return (
     <div role="status" aria-busy="true" aria-live="polite">
-      <span className="sr-only">Loading the dish…</span>
+      <span className="sr-only">Loading product…</span>
 
-      <section className="bg-[#F9F6F3] px-4 py-10 md:px-10 xl:px-20 xl:py-[80px]">
+      <section className="bg-blue-50 px-4 py-10 md:px-10 xl:px-20 xl:py-[80px]">
         <div className="mx-auto grid max-w-[1280px] gap-8 lg:grid-cols-2 lg:gap-12">
           <Bone className="aspect-[4/3] w-full rounded-[30px] bg-white" />
 

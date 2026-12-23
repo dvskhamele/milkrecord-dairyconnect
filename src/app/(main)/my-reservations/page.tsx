@@ -11,7 +11,7 @@ import NewReservationCTA from "@/components/reservation/NewReservationCTA";
 export const metadata: Metadata = {
   title: "My Reservations",
   description:
-    "View, reschedule or cancel your table reservations at CuisineFood.",
+    "View, reschedule or cancel your table reservations at DairyConnect.",
 };
 
 /**

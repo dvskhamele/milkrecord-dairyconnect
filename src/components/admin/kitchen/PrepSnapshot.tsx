@@ -54,7 +54,7 @@ export default function PrepSnapshot({
           {shown.map((row) => (
             <li
               key={row.id}
-              className="flex min-h-[66px] items-center justify-between gap-6 rounded-[16px] bg-[#F9F6F3] px-3 py-[13px]"
+              className="flex min-h-[66px] items-center justify-between gap-6 rounded-[16px] bg-blue-50 px-3 py-[13px]"
             >
               <div className="flex min-w-0 items-center gap-4">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white">

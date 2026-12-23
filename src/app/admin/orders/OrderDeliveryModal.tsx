@@ -207,7 +207,7 @@ function OrderDeliveryModalContent({
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/10 pt-4">
           <span className="flex min-w-0 items-center gap-2">
             <span
-              className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF9540]"
+              className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600"
               aria-hidden="true"
             />
             <span className="truncate font-sora text-[13px] leading-none text-black/70">
@@ -232,7 +232,7 @@ function OrderDeliveryModalContent({
       </p>
 
       {/* Address — cream বাক্স, ভেতরে read-only ঘর। */}
-      <div className="rounded-[20px] bg-[#F9F6F3] p-4">
+      <div className="rounded-[20px] bg-blue-50 p-4">
         <label htmlFor={`dispatch-address-${orderId}`} className={LABEL}>
           Address
         </label>
@@ -249,11 +249,11 @@ function OrderDeliveryModalContent({
       </div>
 
       {/* Delivery Rider — select + Assign, পাশাপাশি। */}
-      {/* Figma Frame 2147236486: column, padding 16, radius 16, BG #F9F6F3.
+      {/* Figma Frame 2147236486: column, padding 16, radius 16, BG #EFF6FF.
           Inside it a WHITE dropdown (radius 12, padding 12) and an "Assign"
           button (radius 12, padding 12×20) side by side, gap 6 — on every
           screen width, never stacked. */}
-      <div className="rounded-[16px] bg-[#F9F6F3] p-4">
+      <div className="rounded-[16px] bg-blue-50 p-4">
         <div className="flex items-end gap-1.5">
           <div className="min-w-0 flex-1">
             {riders === null ? (
@@ -288,13 +288,13 @@ function OrderDeliveryModalContent({
           </div>
 
           {/* Figma "Fill": 43 high, padding 12×20, radius 12, gradient
-              93.36deg #FF9540 → #FF70C6 (pink stop at 145.78%, outside the
+              93.36deg #2563EB → #1E40AF (pink stop at 145.78%, outside the
               button), Sora 600 12px white. Faded while no rider is chosen. */}
           <button
             type="button"
             onClick={handleAssign}
             disabled={submitting || !selected}
-            className="flex h-[43px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[12px] bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-5 py-3 font-sora text-[12px] font-semibold leading-[1.6] text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+            className="flex h-[43px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[12px] bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-5 py-3 font-sora text-[12px] font-semibold leading-[1.6] text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
           >
             {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
             Assign
@@ -327,7 +327,7 @@ function OrderDeliveryModalContent({
         {order.items.map((item, index) => (
           <div
             key={item.id}
-            className="flex items-center justify-between gap-4 rounded-[20px] bg-[#F9F6F3] p-3"
+            className="flex items-center justify-between gap-4 rounded-[20px] bg-blue-50 p-3"
           >
             <span className="flex min-w-0 items-center gap-3">
               <span

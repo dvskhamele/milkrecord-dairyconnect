@@ -283,7 +283,7 @@ export default function ChatPanel({
     >
       {!bare && (
         <div className="flex items-center gap-2 border-b border-black/5 px-4 py-3">
-          <MessageCircle className="h-4 w-4 text-[#FF9540]" aria-hidden="true" />
+          <MessageCircle className="h-4 w-4 text-blue-600" aria-hidden="true" />
           <span className="font-sora text-[13px] font-semibold leading-none text-black">
             Chat with {otherPartyLabel}
           </span>
@@ -317,15 +317,15 @@ export default function ChatPanel({
           return (
             <div key={m.id} className={`flex flex-col ${isOwn ? "items-end" : "items-start"}`}>
               {/**
-                * Figma "Chat Messege": নিজের বার্তা কমলা (#FF9540),
+                * Figma "Chat Messege": নিজের বার্তা কমলা (#2563EB),
                 * radius 16 0 16 16; অন্যজনের cream, radius 0 16 16 16।
                 * কোণাটা কাটা থাকে যে পাশ থেকে বার্তাটা এসেছে।
                 */}
               <div
                 className={`max-w-[80%] px-4 py-3 font-sora text-[14px] leading-[1.5] ${
                   isOwn
-                    ? "rounded-[16px_0_16px_16px] bg-[#FF9540] text-white shadow-[0_4px_24px_rgba(132,132,132,0.1)]"
-                    : "rounded-[0_16px_16px_16px] bg-[#F9F6F3] text-black"
+                    ? "rounded-[16px_0_16px_16px] bg-blue-600 text-white shadow-[0_4px_24px_rgba(132,132,132,0.1)]"
+                    : "rounded-[0_16px_16px_16px] bg-blue-50 text-black"
                 }`}
               >
                 <p className="whitespace-pre-wrap break-words">{m.message}</p>
@@ -356,7 +356,7 @@ export default function ChatPanel({
          */
         <form
           onSubmit={handleSend}
-          className={`flex items-center gap-3 rounded-full bg-[#F9F6F3] py-[6px] pl-6 pr-[6px] ${
+          className={`flex items-center gap-3 rounded-full bg-blue-50 py-[6px] pl-6 pr-[6px] ${
             bare ? "" : "mx-3 mb-3"
           }`}
         >
@@ -372,7 +372,7 @@ export default function ChatPanel({
           <button
             type="submit"
             disabled={sending || !draft.trim()}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-black text-white transition-opacity hover:opacity-80 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] disabled:opacity-40"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-black text-white transition-opacity hover:opacity-80 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] disabled:opacity-40"
             aria-label="Send message"
           >
             {/* vuesax/linear/send-2 */}

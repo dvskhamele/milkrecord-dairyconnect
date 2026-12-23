@@ -98,7 +98,7 @@ export default async function AdminProfilePage() {
           )}
           <div className="min-w-0">
             <p className="truncate font-sora text-[16px] font-semibold text-black">{name}</p>
-            <span className="mt-1 inline-block rounded-full bg-[#F9F6F3] px-3 py-1 font-sora text-[11px] font-semibold text-black">
+            <span className="mt-1 inline-block rounded-full bg-blue-50 px-3 py-1 font-sora text-[11px] font-semibold text-black">
               {roleLabel(user.role)}
             </span>
           </div>
@@ -106,7 +106,7 @@ export default async function AdminProfilePage() {
 
         <dl className="grid grid-cols-1 gap-3 min-[640px]:grid-cols-2">
           {rows.map((row) => (
-            <div key={row.label} className="min-w-0 rounded-[14px] bg-[#F9F6F3] px-4 py-3">
+            <div key={row.label} className="min-w-0 rounded-[14px] bg-blue-50 px-4 py-3">
               <dt className="font-sora text-[11px] text-black/55">{row.label}</dt>
               <dd className="mt-0.5 truncate font-sora text-[14px] text-black">{row.value}</dd>
             </div>

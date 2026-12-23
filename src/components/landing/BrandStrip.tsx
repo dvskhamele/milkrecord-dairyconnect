@@ -13,7 +13,7 @@ import { DELIVERY_BRANDS, type DeliveryBrand } from "@/lib/landing-content";
  *
  * ── Figma Frame 2147234280 (1440px) — এই pass-এ হুবহু মেলানো ─────────
  *
- *   section : padding 0 80 60 · gap 40 · BG #F9F6F3
+ *   section : padding 0 80 60 · gap 40 · BG #EFF6FF
  *   শিরোনাম  : Sora 400, 18px, line-height 160% (= 29px), Black/70
  *   logo-সারি: row, center, gap 80, উচ্চতা 40
  *   প্রতিটা logo-র নিজের বাক্স (চওড়া × উচ্চ):
@@ -116,7 +116,7 @@ export default function BrandStrip({
     "flex shrink-0 items-center gap-x-8 pr-8 md:gap-x-14 md:pr-14 xl:gap-x-20 xl:pr-20";
 
   return (
-    <section className="bg-[#F9F6F3] px-4 pb-10 md:px-10 xl:px-20 xl:pb-[60px]">
+    <section className="bg-blue-50 px-4 pb-10 md:px-10 xl:px-20 xl:pb-[60px]">
       <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-6 xl:gap-10">
         <h2 className="text-center font-sora text-[12px] font-normal leading-[1.6] text-black/70 md:text-[14px] xl:text-[18px]">
           Trusted Equipment From Industry Leaders

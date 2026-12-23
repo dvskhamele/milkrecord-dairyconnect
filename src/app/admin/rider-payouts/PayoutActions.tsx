@@ -52,7 +52,7 @@ export default function PayoutActions({ id, amount, rider }: { id: string; amoun
             setError("");
             setRejecting(true);
           }}
-          className="h-9 rounded-full border border-black/15 px-4 font-sora text-[13px] text-black transition-colors hover:border-[#D72A37] hover:text-[#D72A37] focus:outline-none focus-visible:[outline:2px_solid_#FF9540]"
+          className="h-9 rounded-full border border-black/15 px-4 font-sora text-[13px] text-black transition-colors hover:border-[#D72A37] hover:text-[#D72A37] focus:outline-none focus-visible:[outline:2px_solid_#2563EB]"
         >
           Reject
         </button>
@@ -62,7 +62,7 @@ export default function PayoutActions({ id, amount, rider }: { id: string; amoun
             setError("");
             setConfirmPaid(true);
           }}
-          className="h-9 rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-4 font-sora text-[13px] font-semibold text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540]"
+          className="h-9 rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-4 font-sora text-[13px] font-semibold text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB]"
         >
           Mark as Paid
         </button>

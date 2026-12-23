@@ -39,9 +39,9 @@ export type TierView = {
 const CARD_TITLE =
   "min-w-0 font-frank-ruhl text-[22px] font-semibold leading-tight text-black min-[480px]:text-[24px] min-[480px]:leading-none xl:text-[30px]";
 const ADD_BUTTON =
-  "flex h-8 shrink-0 items-center gap-1 rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-3 font-sora text-[12px] font-semibold leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]";
+  "flex h-8 shrink-0 items-center gap-1 rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-3 font-sora text-[12px] font-semibold leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]";
 const SMALL_OUTLINE =
-  "flex h-8 shrink-0 items-center justify-center rounded-full border border-black px-3 font-sora text-[12px] font-semibold leading-none text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]";
+  "flex h-8 shrink-0 items-center justify-center rounded-full border border-black px-3 font-sora text-[12px] font-semibold leading-none text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]";
 
 function perksText(tier: Pick<TierView, "discountPercent" | "bonusPercent">): string {
   const parts: string[] = [];
@@ -70,7 +70,7 @@ export default function RankingSection({ tiers, canManage }: { tiers: TierView[]
         {tiers.map((tier) => (
           <li
             key={tier.id}
-            className="flex min-w-0 flex-col gap-3 rounded-[16px] bg-[#F9F6F3] p-4 min-[560px]:flex-row min-[560px]:items-center min-[560px]:justify-between"
+            className="flex min-w-0 flex-col gap-3 rounded-[16px] bg-blue-50 p-4 min-[560px]:flex-row min-[560px]:items-center min-[560px]:justify-between"
           >
             <div className="min-w-0">
               <p className="truncate font-frank-ruhl text-[16px] font-semibold leading-tight text-black min-[480px]:text-[18px]">

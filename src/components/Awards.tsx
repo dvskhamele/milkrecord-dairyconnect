@@ -78,7 +78,7 @@ const Awards = () => {
         >
           <div className="inline-flex items-center justify-center gap-2 w-full h-full">
             <Image src="/year.png" width={19} height={19} className="3xl:w-4 2xl:w-4 xl:w-4 lg:w-3 md:w-3 h-auto" alt="Years of experience badge" />
-            <span className="3xl:text-sm 2xl:text-sm xl:text-[12px] lg:text-[10px] md:text-[8px] font-medium text-[#FF4C15]">
+            <span className="3xl:text-sm 2xl:text-sm xl:text-[12px] lg:text-[10px] md:text-[8px] font-medium text-blue-600">
               experiences
             </span>
           </div>
@@ -86,7 +86,7 @@ const Awards = () => {
 
         {/* 24/7 Open */}
         <div className="absolute left-1/2 md:top-[4rem] lg:top-[2rem] xl:top-[11rem] 2xl:top-52 3xl:top-48 text-gray-800 px-3 py-1 text-lg z-50 md:translate-x-[120px] lg:translate-x-[160px] xl:translate-x-[180px] 2xl:translate-x-[200px] 3xl:translate-x-[200px] sm:hidden md:hidden lg:block xl:block 2xl:block 3xl:block">
-          <span className='text-[#FF4C15] font-bold 3xl:text-lg 2xl:text-lg xl:text-lg lg:text-[14px]'>24/7</span>
+          <span className='text-blue-600 font-bold 3xl:text-lg 2xl:text-lg xl:text-lg lg:text-[14px]'>24/7</span>
           <span className='text-[#2C6252] 3xl:text-lg 2xl:text-lg xl:text-lg lg:text-[12px]'>open</span>
         </div>
 
@@ -110,8 +110,8 @@ const Awards = () => {
           <div className="relative inline-flex flex-col items-center">
             <Motion.div className="inline-flex items-center gap-1">
               <Motion.span
-                className="text-[#FF4C15] font-bold 3xl:text-2xl 2xl:text-2xl xl:text-xl lg:text-base md:text-base sm:text-[5px]"
-                animate={{ textShadow: ["0 0 10px #FF4C15", "0 0 0px #FF4C15", "0 0 10px #FF4C15"] }}
+                className="text-blue-600 font-bold 3xl:text-2xl 2xl:text-2xl xl:text-xl lg:text-base md:text-base sm:text-[5px]"
+                animate={{ textShadow: ["0 0 10px #2563EB", "0 0 0px #2563EB", "0 0 10px #2563EB"] }}
                 transition={{ repeat: Infinity, duration: 1.5 }}
               >
                 Live

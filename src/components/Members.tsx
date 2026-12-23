@@ -66,7 +66,7 @@ const Members = () => {
             Our expertise all team <br className="hidden md:block" />
             <span className="inline-flex items-center leading-relaxed">
               members
-              <span className="bg-[#FF4C15] text-white 3xl:text-sm 2xl:text-sm xl:text-sm lg:text-[10px] md:text-[12px] sm:text-[8px] 3xl:px-4 3xl:py-2 2xl:px-4 2xl:py-2 xl:px-4 xl:py-2 md:px-4 md:py-2 sm:px-2 sm:py-1 flex items-center space-x-2 ml-4">
+              <span className="bg-blue-600 text-white 3xl:text-sm 2xl:text-sm xl:text-sm lg:text-[10px] md:text-[12px] sm:text-[8px] 3xl:px-4 3xl:py-2 2xl:px-4 2xl:py-2 xl:px-4 xl:py-2 md:px-4 md:py-2 sm:px-2 sm:py-1 flex items-center space-x-2 ml-4">
                 <svg
                   className="w-4 h-4"
                   fill="currentColor"
@@ -151,7 +151,7 @@ const Members = () => {
                       "https://placehold.co/150x200/A0A0A0/FFFFFF?text=Image+Error";
                   }}
                 />
-                <div className="absolute top-0 right-0 bg-[#FF4C15] text-white p-1 text-xs z-20">
+                <div className="absolute top-0 right-0 bg-blue-600 text-white p-1 text-xs z-20">
                   <svg
                     className="w-3 h-3"
                     fill="currentColor"

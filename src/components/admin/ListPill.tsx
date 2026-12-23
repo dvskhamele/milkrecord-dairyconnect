@@ -57,10 +57,10 @@ export default function ListPill({
    * pill-টা কোন পটভূমির উপরে বসছে।
    *
    * ⚠️ FilterMenu-র `surface` prop-এর একই কারণ। তালিকার সারির পটভূমি
-   * cream (#F9F6F3), তাই সেখানে pill সাদা হলে তবেই আলাদা করে চোখে
+   * cream (#EFF6FF), তাই সেখানে pill সাদা হলে তবেই আলাদা করে চোখে
    * পড়ে। কিন্তু ViewSupplierModal-এর পটভূমি সাদা — সেখানে সাদা pill
    * একেবারে মিলিয়ে যেত, তাই Figma ওখানে উল্টোটা দিয়েছে
-   * (Frame 2147236298-এর Fill: `background: #F9F6F3`)।
+   * (Frame 2147236298-এর Fill: `background: #EFF6FF`)।
    */
   surface?: "white" | "cream";
   /** তালিকা খালি হলে কী লেখা হবে। */
@@ -122,10 +122,10 @@ export default function ListPill({
         aria-controls={canOpen && open ? listId : undefined}
         aria-label={ariaLabel}
         className={`flex h-9 max-w-full items-center gap-1 rounded-full px-3 font-sora text-[12px] font-normal leading-none ${
-          surface === "cream" ? "bg-[#F9F6F3]" : "bg-white"
+          surface === "cream" ? "bg-blue-50" : "bg-white"
         } ${isEmpty ? "text-black/40" : "text-black"} ${
           canOpen ? "cursor-pointer" : "cursor-default"
-        } focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]`}
+        } focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]`}
       >
         <span className="min-w-0 truncate">{collapsed}</span>
         {/* "+N" কেবল ডিফল্ট লেখায় — `label` দেওয়া থাকলে ওটা নিজেই

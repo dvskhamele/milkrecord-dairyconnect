@@ -269,7 +269,7 @@ function SupplierFormModalContent({ open, onClose, supplier }: Props) {
           </label>
           {/**
            * Figma Frame 2147236090: country block + একটা 1px × 28px
-           * #D9D9D9 বিভাজক + নম্বরের ঘর, সব এক "Fill" বাক্সে — Staff-এর
+           * #E2E8F0 বিভাজক + নম্বরের ঘর, সব এক "Fill" বাক্সে — Staff-এর
            * modal-এর হুবহু একই গড়ন।
            *
            * ⚠️ CountryCodeSelect-এর নিজের পাড়টা পুরো উচ্চতা জুড়ে যায়,
@@ -280,11 +280,11 @@ function SupplierFormModalContent({ open, onClose, supplier }: Props) {
            * overflow-hidden ইচ্ছাকৃতভাবে নেই — থাকলে country dropdown
            * clip হয়ে যেত।
            */}
-          <div className="flex h-[43px] items-stretch rounded-[12px] bg-[#F9F6F3] pl-3 focus-within:[outline:2px_solid_#FF9540] focus-within:[outline-offset:-2px]">
+          <div className="flex h-[43px] items-stretch rounded-[12px] bg-blue-50 pl-3 focus-within:[outline:2px_solid_#2563EB] focus-within:[outline-offset:-2px]">
             <div className="flex shrink-0 items-stretch [&_button]:border-r-0 [&_button]:px-0 [&_button]:text-[12px]">
               <CountryCodeSelect value={country} onChange={setCountry} />
             </div>
-            <span className="my-auto ml-3 h-7 w-px shrink-0 bg-[#D9D9D9]" aria-hidden="true" />
+            <span className="my-auto ml-3 h-7 w-px shrink-0 bg-slate-200" aria-hidden="true" />
             <input
               id="supplier-phone"
               type="tel"
@@ -343,7 +343,7 @@ function SupplierFormModalContent({ open, onClose, supplier }: Props) {
               {products.map((product) => (
                 <span
                   key={product}
-                  className="flex h-[43px] items-center gap-2 rounded-[12px] bg-[#F9F6F3] px-3 font-sora text-[12px] leading-[1.6] text-black/70"
+                  className="flex h-[43px] items-center gap-2 rounded-[12px] bg-blue-50 px-3 font-sora text-[12px] leading-[1.6] text-black/70"
                 >
                   {product}
                   <button
@@ -352,7 +352,7 @@ function SupplierFormModalContent({ open, onClose, supplier }: Props) {
                       setProducts((prev) => prev.filter((item) => item !== product))
                     }
                     aria-label={`Remove ${product}`}
-                    className="text-black/40 transition-colors hover:text-[#D72A37] focus:outline-none focus-visible:[outline:2px_solid_#FF9540]"
+                    className="text-black/40 transition-colors hover:text-[#D72A37] focus:outline-none focus-visible:[outline:2px_solid_#2563EB]"
                   >
                     <X className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
                   </button>
@@ -386,7 +386,7 @@ function SupplierFormModalContent({ open, onClose, supplier }: Props) {
             <button
               type="button"
               onClick={addProduct}
-              className="flex h-[43px] shrink-0 items-center gap-1.5 rounded-[12px] bg-[#F9F6F3] px-3 font-sora text-[12px] leading-none text-black transition-colors hover:bg-black/[0.06] focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px]"
+              className="flex h-[43px] shrink-0 items-center gap-1.5 rounded-[12px] bg-blue-50 px-3 font-sora text-[12px] leading-none text-black transition-colors hover:bg-black/[0.06] focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px]"
             >
               Add
               <Plus className="h-3.5 w-3.5" strokeWidth={1.2} aria-hidden="true" />

@@ -101,7 +101,7 @@ export default function TableForm({ initialData }: TableFormProps) {
       <button
         type="submit"
         disabled={isPending}
-        className="bg-[#FF4C15] text-white text-sm font-semibold px-5 py-2 rounded-md hover:bg-orange-600 transition-colors disabled:opacity-50"
+        className="bg-blue-600 text-white text-sm font-semibold px-5 py-2 rounded-md hover:bg-blue-800 transition-colors disabled:opacity-50"
       >
         {isPending ? "Saving..." : initialData ? "Save Changes" : "Create Table"}
       </button>

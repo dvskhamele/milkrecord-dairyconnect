@@ -160,7 +160,7 @@ export default async function CashCollectedPage({ searchParams }: { searchParams
             {handovers.map((h) => (
               <li
                 key={h.id}
-                className="flex flex-col gap-3 rounded-[16px] bg-[#F9F6F3] p-4 min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between"
+                className="flex flex-col gap-3 rounded-[16px] bg-blue-50 p-4 min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between"
               >
                 <span className="flex min-w-0 flex-col gap-1.5">
                   <span className="font-frank-ruhl text-[16px] font-medium leading-none text-black md:text-[18px]">

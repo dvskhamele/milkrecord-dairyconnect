@@ -57,7 +57,7 @@ const Deliver = () => {
             >
               <span className="3xl:mb-3 2xl:mb-3 xl:mb-3 lg:mb-0 md:mb-1">We Deliver</span>
               <span className="3xl:mb-3 2xl:mb-3 xl:mb-3 lg:mb-0 md:mb-1">Food Within</span>
-              <span className="text-[#FF4C15] 3xl:mb-3 2xl:mb-2 xl:mb-2 lg:mb-3 md:mb-4">30 Min ⏰</span>
+              <span className="text-blue-600 3xl:mb-3 2xl:mb-2 xl:mb-2 lg:mb-3 md:mb-4">30 Min ⏰</span>
             </Motion.h2>
 
             <Motion.p
@@ -84,7 +84,7 @@ const Deliver = () => {
                     disabled={!isKitchenOpen}
                     className={`flex items-center justify-center relative 3xl:px-6 3xl:py-3 2xl:px-6 2xl:py-3 xl:px-4 xl:py-2 lg:px-3 lg:py-1 md:px-3 md:py-1 sm:px-2 sm:py-1 3xl:text-sm 2xl:text-sm xl:text-sm lg:text-sm md:text-sm sm:text-[10px] ${
                       isKitchenOpen
-                        ? "bg-[#FF4C15] text-white cursor-pointer"
+                        ? "bg-blue-600 text-white cursor-pointer"
                         : "bg-gray-400 text-gray-200 cursor-not-allowed"
                     }`}
                     type="button"
@@ -112,7 +112,7 @@ const Deliver = () => {
               <div className="hidden sm:inline-block lg:inline-block">
                 <Motion.button
                   whileHover={{ scale: 1.05 }}
-                  className="border border-[#707070] text-[#FF4C15] hover:bg-orange-50 3xl:px-6 3xl:py-3 2xl:px-6 2xl:py-3 xl:px-4 xl:py-2 lg:px-3 lg:py-1 sm:px-1 sm:py-1 md:px-3 md:py-1 3xl:text-sm 2xl:text-sm xl:text-sm lg:text-sm md:text-sm sm:text-[10px] flex items-center"
+                  className="border border-[#707070] text-blue-600 hover:bg-blue-50 3xl:px-6 3xl:py-3 2xl:px-6 2xl:py-3 xl:px-4 xl:py-2 lg:px-3 lg:py-1 sm:px-1 sm:py-1 md:px-3 md:py-1 3xl:text-sm 2xl:text-sm xl:text-sm lg:text-sm md:text-sm sm:text-[10px] flex items-center"
                   type="button"
                   aria-label="Download Apps"
                 >

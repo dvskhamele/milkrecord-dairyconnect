@@ -202,7 +202,7 @@ export default async function DeliveryHistoryPage({
               return (
                 <li
                   key={d.orderId}
-                  className="flex flex-col gap-4 rounded-[16px] bg-[#F9F6F3] p-4 md:flex-row md:items-center md:justify-between md:gap-6"
+                  className="flex flex-col gap-4 rounded-[16px] bg-blue-50 p-4 md:flex-row md:items-center md:justify-between md:gap-6"
                 >
                   <dl className="grid min-w-0 flex-1 grid-cols-2 gap-x-6 gap-y-4 min-[560px]:grid-cols-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,0.7fr)_minmax(0,1.1fr)_minmax(0,1.4fr)]">
                     <Cell label="Order ID" value={formatOrderId(d.orderId)} />
@@ -255,7 +255,7 @@ export default async function DeliveryHistoryPage({
         {total > 0 && (
           <div className="flex flex-col gap-3 min-[560px]:flex-row min-[560px]:items-center min-[560px]:justify-between">
             <p className="flex items-center gap-2 font-sora text-[12px] text-black/70">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#FF9540]" />
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-blue-600" />
               Showing{" "}
               <strong className="font-semibold text-black">
                 {first}–{last}
@@ -277,7 +277,7 @@ export default async function DeliveryHistoryPage({
 
 function OverviewCard({ label, value, hint, icon }: { label: string; value: string; hint: string; icon: React.ReactNode }) {
   return (
-    <div className="flex min-h-[142px] min-w-0 flex-col gap-5 rounded-[16px] bg-[#F9F6F3] p-4">
+    <div className="flex min-h-[142px] min-w-0 flex-col gap-5 rounded-[16px] bg-blue-50 p-4">
       <div className="flex items-center justify-between gap-2">
         <span className="min-w-0 truncate font-frank-ruhl text-[18px] font-medium leading-none text-black xl:text-[20px]">
           {label}

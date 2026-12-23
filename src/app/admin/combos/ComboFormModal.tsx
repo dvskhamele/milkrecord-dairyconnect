@@ -81,7 +81,7 @@ function ComboFormModalContent({ open, onClose, menuOptions, combo }: Props) {
   // An item already used in another row is not offered again — a combo lists
   // each item once; a second helping is the quantity.
   const optionsFor = (current: string) => [
-    { value: "", label: "Select a menu item" },
+    { value: "", label: "Select a product" },
     ...menuOptions.filter((o) => o.value === current || !taken.has(o.value)),
   ];
 
@@ -95,7 +95,7 @@ function ComboFormModalContent({ open, onClose, menuOptions, combo }: Props) {
     if (!trimmedDescription) return setError("Please add a short description.");
 
     const chosen = lines.filter((l) => l.menuItemId);
-    if (chosen.length === 0) return setError("Choose at least one menu item for the combo.");
+    if (chosen.length === 0) return setError("Choose at least one product for the combo.");
 
     const items = chosen.map((l) => ({ menuItemId: l.menuItemId, quantity: Number(l.quantity) }));
     if (items.some((i) => !Number.isInteger(i.quantity) || i.quantity < 1 || i.quantity > 99)) {
@@ -306,7 +306,7 @@ function ComboFormModalContent({ open, onClose, menuOptions, combo }: Props) {
               onClick={() => setLines((prev) => prev.filter((_, i) => i !== index))}
               disabled={lines.length === 1}
               aria-label={`Remove item ${index + 1}`}
-              className="flex h-[43px] w-[43px] shrink-0 items-center justify-center rounded-full bg-[#F9F6F3] text-black transition-colors hover:bg-black/[0.08] disabled:opacity-40 focus:outline-none focus-visible:[outline:2px_solid_#FF9540]"
+              className="flex h-[43px] w-[43px] shrink-0 items-center justify-center rounded-full bg-blue-50 text-black transition-colors hover:bg-black/[0.08] disabled:opacity-40 focus:outline-none focus-visible:[outline:2px_solid_#2563EB]"
             >
               <X className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
             </button>

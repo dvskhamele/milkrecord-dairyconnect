@@ -15,9 +15,9 @@ import type { CategoryOption, CouponFormValues } from "./types";
  * which stops the code working but keeps its history.
  */
 const OUTLINE =
-  "flex h-9 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-full border border-black px-4 font-sora text-[13px] leading-none text-black transition-colors hover:bg-black/[0.04] md:flex-none xl:h-[46px] xl:text-[14px] focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]";
+  "flex h-9 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-full border border-black px-4 font-sora text-[13px] leading-none text-black transition-colors hover:bg-black/[0.04] md:flex-none xl:h-[46px] xl:text-[14px] focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]";
 const DANGER =
-  "flex h-9 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-[#D72A37] px-4 font-sora text-[13px] leading-none text-white transition-opacity hover:opacity-90 md:flex-none xl:h-[46px] xl:text-[14px] focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]";
+  "flex h-9 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-[#D72A37] px-4 font-sora text-[13px] leading-none text-white transition-opacity hover:opacity-90 md:flex-none xl:h-[46px] xl:text-[14px] focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]";
 
 export default function CouponRowActions({
   coupon,

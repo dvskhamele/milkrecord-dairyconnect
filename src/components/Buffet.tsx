@@ -111,7 +111,7 @@ const Buffet = () => {
             variants={fadeUpVariant}
             className="relative bg-[url('https://res.cloudinary.com/dxohwanal/image/upload/v1752039838/Buffet_z0iumv.png')] bg-no-repeat bg-contain bg-center h-[20rem] flex flex-col items-center justify-center -mt-[22rem]"
           >
-            <span className="bg-[#FF4C15] text-white py-1 px-5 flex items-center justify-center transform -rotate-[5deg] w-fit mx-auto relative mt-[2rem] shadow-lg drop-shadow-md rounded-full">
+            <span className="bg-blue-600 text-white py-1 px-5 flex items-center justify-center transform -rotate-[5deg] w-fit mx-auto relative mt-[2rem] shadow-lg drop-shadow-md rounded-full">
               <div className="bg-white w-6 h-6 flex items-center justify-center mr-3 rounded-full">
                 <Image src="/svg.png" width={17} height={17} className="w-4 h-4 rounded-full" alt="Category Icon" />
               </div>
@@ -153,7 +153,7 @@ const Buffet = () => {
                   />
                   <span className="absolute top-2 right-2 bg-gradient-to-r from-[#FFCA46] to-[#FFD966] text-xs px-2 py-1 text-[#F6F6F6] font-semibold flex items-center backdrop-blur-sm bg-opacity-80">
                     <Image src="/svg.svg" width={12} height={11} className="w-4 h-4 mr-1" alt="Available Food Icon" />
-                    Food Available
+                    Available
                   </span>
                   <div className="p-5">
                     <div className="flex items-center mb-3">
@@ -197,7 +197,7 @@ const Buffet = () => {
                     <Link href="/chefs">
                       <Motion.button
                         whileHover={buttonHover}
-                        className="bg-gradient-to-r from-[#FF4C15] to-[#FF6A00] text-white 3xl:py-3 3xl:px-6 2xl:py-3 2xl:px-6 xl:py-3 xl:px-6 md:py-3 md:px-6 sm:py-2 sm:px-4 text-sm font-semibold transition-all duration-300 flex items-center justify-center w-full whitespace-nowrap"
+                        className="bg-gradient-to-r from-blue-600 to-[#FF6A00] text-white 3xl:py-3 3xl:px-6 2xl:py-3 2xl:px-6 xl:py-3 xl:px-6 md:py-3 md:px-6 sm:py-2 sm:px-4 text-sm font-semibold transition-all duration-300 flex items-center justify-center w-full whitespace-nowrap"
                       >
                         Learn More
                         <svg

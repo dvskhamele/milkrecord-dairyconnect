@@ -29,7 +29,7 @@ export function WriteReviewButton({ order }: { order: OrderInfo }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className={`inline-flex h-[42px] shrink-0 items-center justify-center rounded-full ${GRADIENT} px-5 font-sora text-[14px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] md:h-[46px] md:text-[16px]`}
+        className={`inline-flex h-[42px] shrink-0 items-center justify-center rounded-full ${GRADIENT} px-5 font-sora text-[14px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] md:h-[46px] md:text-[16px]`}
       >
         Write a Review
       </button>
@@ -95,7 +95,7 @@ export function ReviewCardActions({
         <button
           type="button"
           onClick={() => setConfirming(true)}
-          className="inline-flex h-10 min-w-[83px] items-center justify-center rounded-full border border-black px-4 font-sora text-[12px] font-semibold leading-[1.3] text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+          className="inline-flex h-10 min-w-[83px] items-center justify-center rounded-full border border-black px-4 font-sora text-[12px] font-semibold leading-[1.3] text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
         >
           Delete
         </button>
@@ -103,7 +103,7 @@ export function ReviewCardActions({
           <button
             type="button"
             onClick={() => setEditing(true)}
-            className={`inline-flex h-10 min-w-[83px] items-center justify-center rounded-full ${GRADIENT} px-4 font-sora text-[12px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]`}
+            className={`inline-flex h-10 min-w-[83px] items-center justify-center rounded-full ${GRADIENT} px-4 font-sora text-[12px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]`}
           >
             Edit
           </button>

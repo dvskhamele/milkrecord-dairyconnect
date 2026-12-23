@@ -46,7 +46,7 @@ export default function DeliveryZoneBreakdown({
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-[20px] bg-[#F9F6F3] p-4">
+    <div className="flex flex-col gap-3 rounded-[20px] bg-blue-50 p-4">
       <span className="font-frank-ruhl text-[15px] font-semibold leading-none text-black">
         Delivery Charge
       </span>
@@ -76,7 +76,7 @@ export default function DeliveryZoneBreakdown({
             aria-current={zone.active ? "true" : undefined}
             className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-[12px] px-2 py-2.5 text-center ${
               zone.active
-                ? "bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] text-white"
+                ? "bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] text-white"
                 : "border border-black/10 bg-white text-black"
             }`}
           >
@@ -131,7 +131,7 @@ export default function DeliveryZoneBreakdown({
             aria-valuemax={100}
           >
             <div
-              className="h-full rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_260%)]"
+              className="h-full rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_260%)]"
               // ⚠️ inline style, Tailwind class নয় — প্রস্থটা চলক,
               // আর Tailwind শুধু সেই class গুলোই তৈরি করে যেগুলো
               // source-এ আক্ষরিকভাবে লেখা আছে। `w-[${x}%]` লিখলে
@@ -165,7 +165,7 @@ function AppliedRow({
   return (
     <div
       className={`flex items-center justify-between gap-4 ${
-        bare ? "" : "rounded-[20px] bg-[#F9F6F3] p-4"
+        bare ? "" : "rounded-[20px] bg-blue-50 p-4"
       }`}
     >
       <span className="min-w-0 font-sora text-[14px] leading-none text-black/70">

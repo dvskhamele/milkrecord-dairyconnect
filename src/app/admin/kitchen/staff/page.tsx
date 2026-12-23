@@ -116,7 +116,7 @@ export default async function KitchenStaffPage({
       <div className="flex flex-col items-stretch justify-between gap-4 md:flex-row md:items-center">
         <h1 className="min-w-0 font-sora text-[22px] font-semibold leading-tight tracking-normal text-black/70 md:leading-none lg:text-[26px] xl:text-[30px]">
           Welcome Back,{" "}
-          <span className="bg-gradient-to-r from-[#FF7100] to-[#FF1CA4] bg-clip-text text-transparent">
+          <span className="bg-blue-600 hover:bg-blue-800 bg-clip-text text-transparent">
             {session.user.name ?? "there"}!
           </span>
         </h1>
@@ -139,7 +139,7 @@ export default async function KitchenStaffPage({
           <ExportReportButton
             endpoint="/api/admin/staff/export"
             forwardParams={["q", "role", "status"]}
-            fallbackFilename="cuisine-staff.csv"
+            fallbackFilename="dairyconnect-staff.csv"
           />
         </div>
       </div>
@@ -177,7 +177,7 @@ export default async function KitchenStaffPage({
               return (
                 <div
                   key={member.id}
-                  className="flex flex-col gap-4 rounded-[16px] bg-[#F9F6F3] p-4 min-[560px]:grid min-[560px]:grid-cols-[minmax(0,1fr)_auto] min-[560px]:items-start xl:flex xl:flex-row xl:items-center xl:gap-6 2xl:gap-[52px]"
+                  className="flex flex-col gap-4 rounded-[16px] bg-blue-50 p-4 min-[560px]:grid min-[560px]:grid-cols-[minmax(0,1fr)_auto] min-[560px]:items-start xl:flex xl:flex-row xl:items-center xl:gap-6 2xl:gap-[52px]"
                 >
                   {/* Avatar + name + email. */}
                   <div className="flex min-w-0 items-center gap-4 min-[560px]:col-start-1 min-[560px]:row-start-1 xl:col-auto xl:row-auto xl:w-[203px] xl:shrink-0">
@@ -244,7 +244,7 @@ export default async function KitchenStaffPage({
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="flex items-center gap-1.5 font-sora text-[12px] leading-[15px] text-[#121212]/60">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF9540]" aria-hidden="true" />
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
             Showing{" "}
             <span className="font-semibold text-black">
               {rangeStart}–{rangeEnd}

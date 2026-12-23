@@ -156,7 +156,7 @@ export default async function KitchenSuppliersPage({
       <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
         <h1 className="min-w-0 font-sora text-[22px] font-semibold leading-tight tracking-normal text-black/70 md:leading-none lg:text-[26px] xl:text-[30px]">
           Welcome Back,{" "}
-          <span className="bg-gradient-to-r from-[#FF7100] to-[#FF1CA4] bg-clip-text text-transparent">
+          <span className="bg-blue-600 hover:bg-blue-800 bg-clip-text text-transparent">
             {session.user.name ?? "there"}!
           </span>
         </h1>
@@ -180,7 +180,7 @@ export default async function KitchenSuppliersPage({
           <ExportReportButton
             endpoint="/api/admin/suppliers/export"
             forwardParams={["q", "status"]}
-            fallbackFilename="cuisine-suppliers.csv"
+            fallbackFilename="dairyconnect-suppliers.csv"
           />
         </div>
       </div>
@@ -211,14 +211,14 @@ export default async function KitchenSuppliersPage({
               const at = po.receivedAt ?? po.acceptedAt ?? po.orderedAt ?? po.createdAt;
               const badge = DELIVERY_STATUS_STYLE[po.status] ?? {
                 label: po.status,
-                className: "bg-[#F9F6F3] text-black",
+                className: "bg-blue-50 text-black",
               };
               const recipes = line.inventoryItem._count.usedInRecipes;
 
               return (
                 <div
                   key={line.id}
-                  className="flex flex-col gap-4 rounded-[16px] bg-[#F9F6F3] p-4 xl:flex-row xl:items-center xl:gap-16"
+                  className="flex flex-col gap-4 rounded-[16px] bg-blue-50 p-4 xl:flex-row xl:items-center xl:gap-16"
                 >
                   <div className="flex min-w-0 flex-col gap-1 xl:w-[200px] xl:shrink-0">
                     <p className="truncate font-frank-ruhl text-[20px] font-medium leading-[1.2] text-black">
@@ -265,7 +265,7 @@ export default async function KitchenSuppliersPage({
         {deliveryTotal > 0 && (
           <div className="flex flex-col items-start justify-between gap-3 md:flex-row md:items-center">
             <span className="flex items-center gap-1.5 font-sora text-[12px] leading-[15px] text-black/70">
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF9540]" aria-hidden="true" />
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
               Showing{" "}
               <strong className="font-semibold text-black">
                 {firstDelivery}–{lastDelivery}
@@ -290,7 +290,7 @@ export default async function KitchenSuppliersPage({
           <h2 className="min-w-0 font-frank-ruhl text-[24px] font-semibold leading-none text-black xl:text-[30px]">
             Suppliers Information
           </h2>
-          <span className="flex h-10 shrink-0 items-center rounded-full bg-[#F9F6F3] px-4 font-sora text-[13px] font-normal leading-none text-black">
+          <span className="flex h-10 shrink-0 items-center rounded-full bg-blue-50 px-4 font-sora text-[13px] font-normal leading-none text-black">
             {total} {total === 1 ? "supplier" : "suppliers"}
           </span>
         </div>
@@ -304,7 +304,7 @@ export default async function KitchenSuppliersPage({
             {suppliers.map((supplier) => (
               <div
                 key={supplier.id}
-                className="flex flex-col gap-4 rounded-[16px] bg-[#F9F6F3] p-4 min-[560px]:grid min-[560px]:grid-cols-[minmax(0,1fr)_auto] min-[560px]:items-start xl:flex xl:flex-row xl:items-center xl:gap-6 2xl:gap-[55px]"
+                className="flex flex-col gap-4 rounded-[16px] bg-blue-50 p-4 min-[560px]:grid min-[560px]:grid-cols-[minmax(0,1fr)_auto] min-[560px]:items-start xl:flex xl:flex-row xl:items-center xl:gap-6 2xl:gap-[55px]"
               >
                 {/* Name + email. */}
                 <div className="flex min-w-0 flex-col gap-1 min-[560px]:col-start-1 min-[560px]:row-start-1 xl:col-auto xl:row-auto xl:w-[160px] xl:shrink-0">
@@ -376,7 +376,7 @@ export default async function KitchenSuppliersPage({
 
         <div className="flex flex-col items-start justify-between gap-3 md:flex-row md:items-center">
           <span className="flex items-center gap-1.5 font-sora text-[12px] leading-[15px] text-black/70">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF9540]" aria-hidden="true" />
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
             Showing{" "}
             <strong className="font-semibold text-black">
               {firstOnPage}–{lastOnPage}

@@ -101,7 +101,7 @@ export default function InventoryRowActions({
           type="button"
           onClick={() => setMode("edit")}
           aria-label={`Edit ${item.name}`}
-          className="flex h-10 shrink-0 items-center justify-center rounded-full border border-black px-3 font-sora text-[14px] font-normal leading-none text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] xl:h-[50px] xl:min-w-[86px] xl:px-4 xl:text-[16px]"
+          className="flex h-10 shrink-0 items-center justify-center rounded-full border border-black px-3 font-sora text-[14px] font-normal leading-none text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] xl:h-[50px] xl:min-w-[86px] xl:px-4 xl:text-[16px]"
         >
           Edit
         </button>
@@ -109,7 +109,7 @@ export default function InventoryRowActions({
 
         {/**
          * Figma: 98×50, radius 100, লেখা Sora 400 16px সাদা,
-         * `linear-gradient(93.36deg, #FF9540 0%, #FF70C6 145.78%)`।
+         * `linear-gradient(93.36deg, #2563EB 0%, #1E40AF 145.78%)`।
          *
          * ⚠️ `bg-gradient-to-r` দিয়ে এটা হয় না: ওই utility মানে ঠিক
          * 90deg আর দ্বিতীয় রঙ 100%-এ, অর্থাৎ ডান কিনারাতেই পুরো
@@ -119,7 +119,7 @@ export default function InventoryRowActions({
           type="button"
           onClick={() => setMode("restock")}
           aria-label={`Restock ${item.name}`}
-          className="flex h-10 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-3 font-sora text-[14px] font-normal leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] xl:h-[50px] xl:px-4 xl:text-[16px]"
+          className="flex h-10 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-3 font-sora text-[14px] font-normal leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] xl:h-[50px] xl:px-4 xl:text-[16px]"
         >
           Restock
         </button>

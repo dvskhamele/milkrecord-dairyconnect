@@ -14,7 +14,7 @@ import EmailLogo from "@/emails/EmailLogo";
 
 /**
  * The email a customer gets when staff press "Reply" on their review in
- * /admin/reviews. Same look as the other CuisineFood emails (see
+ * /admin/reviews. Same look as the other DairyConnect emails (see
  * PasswordResetEmail.tsx): logo, heading, short text, one button.
  *
  * Their own review is quoted underneath, so the customer knows exactly
@@ -31,7 +31,7 @@ interface ReviewReplyEmailProps {
   previewText: string;
 }
 
-const ORANGE = "#FF9540";
+const ORANGE = "#2563EB";
 
 export default function ReviewReplyEmail({
   firstName,
@@ -92,13 +92,13 @@ export default function ReviewReplyEmail({
           <Text
             style={{ color: "#1f2937", fontSize: "15px", margin: "16px 0 0" }}
           >
-            — The CuisineFood team
+            — The DairyConnect team
           </Text>
 
           {/* Their review, quoted — a cream box like the admin rows. */}
           <Section
             style={{
-              backgroundColor: "#F9F6F3",
+              backgroundColor: "#EFF6FF",
               borderRadius: "12px",
               padding: "16px",
               margin: "24px 0",
@@ -154,7 +154,7 @@ export default function ReviewReplyEmail({
           <Hr style={{ borderColor: "#e5e7eb", margin: "24px 0" }} />
 
           <Text style={{ fontSize: "12px", color: "#9ca3af", margin: 0 }}>
-            You&apos;re getting this because you reviewed a dish on CuisineFood.
+            You&apos;re getting this because you reviewed a dish on DairyConnect.
           </Text>
         </Container>
       </Body>

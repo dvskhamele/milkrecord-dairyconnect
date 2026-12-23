@@ -14,7 +14,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
  *   ১২৮০px  Frame 2147236007 — padding 100/80, তিনটে কার্ড পাশাপাশি
  *
  *   Offer Card    column, space-between, padding 28, 269 উঁচু;
- *                 রঙ তিনটে: #FF9540 · #6DCB66 · #AE80FF
+ *                 রঙ তিনটে: #2563EB · #6DCB66 · #AE80FF
  *     উপরের সারি  নাম (Frank Ruhl 400 24px সাদা) + কোড-pill
  *                 (1px dashed সাদা, radius 100, padding 8/12)
  *     নিচের অংশ   শিরোনাম (Frank Ruhl 500 24px সাদা) + বিবরণ
@@ -69,11 +69,11 @@ export type MenuOffer = {
  * থেকে ঘোরে — designer তিনটেই এঁকেছেন, কিন্তু কুপনের সংখ্যা তো
  * নকশার হাতে নয়।
  */
-const CARD_COLORS = ["#FF9540", "#6DCB66", "#AE80FF"];
+const CARD_COLORS = ["#2563EB", "#6DCB66", "#AE80FF"];
 
 /** Figma Frame 2147236026/2147235619 — তীরের বোতাম, 44×44, radius 100। */
 const ARROW_BUTTON =
-  "flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-opacity disabled:cursor-not-allowed disabled:opacity-30 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]";
+  "flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-opacity disabled:cursor-not-allowed disabled:opacity-30 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]";
 
 export default function TodaysOffers({ offers }: { offers: MenuOffer[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -254,9 +254,9 @@ export default function TodaysOffers({ offers }: { offers: MenuOffer[] }) {
                 disabled={!canPrev}
                 aria-label="Previous offer"
                 /* Figma-তে এই বোতামটা সাদা, কিন্তু section-এর পটভূমিও
-                   সাদা — তাই cream (#F9F6F3), মোবাইল frame-এ designer
+                   সাদা — তাই cream (#EFF6FF), মোবাইল frame-এ designer
                    নিজেও সেটাই দিয়েছেন। */
-                className={`${ARROW_BUTTON} bg-[#F9F6F3] text-black hover:bg-black/[0.06]`}
+                className={`${ARROW_BUTTON} bg-blue-50 text-black hover:bg-black/[0.06]`}
               >
                 <ChevronLeft className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" />
               </button>

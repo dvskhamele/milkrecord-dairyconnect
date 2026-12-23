@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 560">
+<defs>
+<linearGradient id="milk"><stop stop-color="#b3cded"/><stop offset=".13" stop-color="white"/><stop offset=".25" stop-color="#eff6ff"/><stop offset=".48" stop-color="white"/><stop offset=".93" stop-color="#b8d2f1"/><stop offset="1" stop-color="#e6f6ff"/></linearGradient>
+<linearGradient id="blue"><stop stop-color="#1e40af"/><stop offset=".36" stop-color="#3986ff"/><stop offset="1" stop-color="#143999"/></linearGradient>
+<linearGradient id="gold" x2=".2" y2="1"><stop stop-color="#fff4b9"/><stop offset="1" stop-color="#ffcf59"/></linearGradient>
+<filter id="shade" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="9"/></filter>
+<g id="leaf"><path d="M0 0Q-70-4-72-100Q0-70 0 0" fill="#167467"/><path d="M0 0Q-49-46-72-100Q0-70 0 0" fill="#42af89"/></g>
+</defs>
+<circle cx="357" cy="278" r="250" fill="#c3e1ff"/>
+<circle cx="522" cy="121" r="53" fill="#fff4be"/>
+<path fill="white" d="M36 189q4-25 38-20a47 47 0 0 1 91-5q30-8 41 25M527 237q0-22 30-22a34 34 0 0 1 67 0q28-3 34 22"/>
+<path fill="#91bffb" d="M71 357q157-174 384-42l137 71-82 83H175Z"/>
+<path fill="#60a5fa" d="M134 389q345-159 495-66l-85 111H150"/>
+<use href="#leaf" transform="translate(163 418) rotate(-12) scale(1.4)"/><use href="#leaf" transform="translate(160 420) rotate(28) scale(1.6)"/>
+<use href="#leaf" transform="translate(558 412) rotate(68) scale(1.65)"/><use href="#leaf" transform="translate(555 409) rotate(105)"/>
+<ellipse cx="361" cy="475" rx="289" ry="27" fill="#376fb9" opacity=".28" filter="url(#shade)"/>
+<g transform="rotate(-7 300 300)">
+<path d="M249 83h104v71c0 37 46 45 46 99v189q0 29-23 31H226q-23-2-23-31V253c0-54 46-62 46-99Z" fill="url(#milk)" stroke="#acc9e4" stroke-width="3"/>
+<rect x="240" y="56" width="122" height="42" rx="11" fill="url(#blue)"/>
+<path stroke="#fff" opacity=".32" stroke-width="23" stroke-dasharray="2 5" d="M245 76h111"/>
+<path d="M204 245q98 28 194 0v147q-95 30-194 0" fill="url(#blue)"/>
+<path d="M301 266q-34 42 0 43 34-1 0-43" fill="white"/>
+<g fill="white" text-anchor="middle" font-family="Arial" font-weight="bold"><text x="301" y="359" font-size="54">MILK</text><text x="301" y="384" font-size="15">DairyConnect</text></g></g>
+<path d="M418 244h137l-14 190q-56 22-109 0Z" fill="url(#milk)" stroke="#fff" stroke-width="6"/>
+<ellipse cx="486" cy="244" rx="70" ry="13" fill="white" stroke="#daeafb" stroke-width="4"/>
+<path d="M351 386q14 129 136 129t135-129" fill="url(#blue)"/>
+<ellipse cx="486" cy="386" rx="136" ry="34" fill="url(#milk)" stroke="white" stroke-width="6"/>
+<path d="M365 390q10-35 56-41t65-38q13 20 63 31t59 49q-113 47-243-1" fill="#fff"/>
+<path fill="#ddeafb" d="M408 380q63-7 104-38-19 33-104 38"/>
+<ellipse cx="208" cy="471" rx="159" ry="34" fill="#d9eaff"/><ellipse cx="208" cy="462" rx="159" ry="34" fill="white"/>
+<path fill="url(#gold)" d="m92 411 77-27 153 7v60l-72 27-158-9Z"/><path fill="#ffbd38" d="m250 478 72-27v-60l-72 29Z"/><path fill="#fff0a6" d="m92 411 77-27 153 7-72 29Z"/>
+<use href="#leaf" transform="translate(350 503) rotate(-38) scale(.62)"/><use href="#leaf" transform="translate(350 503) rotate(13) scale(.49)"/>
+</svg>

@@ -48,7 +48,7 @@ export default function OurJourney({ stats = JOURNEY_STATS }: { stats?: JourneyS
           {/* ── বাঁ দিক: ছবি ─────────────────────────────────────── */}
           <motion.div
             {...rise()}
-            className="relative aspect-[626/440] w-full shrink-0 overflow-hidden rounded-[20px] bg-[#F9F6F3] lg:aspect-auto lg:min-h-[440px] lg:w-1/2 xl:min-h-[531px] xl:rounded-[30px]"
+            className="relative aspect-[626/440] w-full shrink-0 overflow-hidden rounded-[20px] bg-blue-50 lg:aspect-auto lg:min-h-[440px] lg:w-1/2 xl:min-h-[531px] xl:rounded-[30px]"
           >
             <Image
               src={OUR_JOURNEY_IMAGE}
@@ -83,10 +83,10 @@ export default function OurJourney({ stats = JOURNEY_STATS }: { stats?: JourneyS
           {/* ── ডান দিক: cream লেখার কার্ড ────────────────────────── */}
           <motion.div
             {...rise(0.1)}
-            className="flex w-full flex-col gap-4 rounded-[20px] bg-[#F9F6F3] p-5 md:p-8 lg:w-1/2 xl:gap-4 xl:p-[30px]"
+            className="flex w-full flex-col gap-4 rounded-[20px] bg-blue-50 p-5 md:p-8 lg:w-1/2 xl:gap-4 xl:p-[30px]"
           >
             <span className="flex w-fit items-center gap-1.5 rounded-full bg-white px-4 py-2.5 font-sora text-[12px] font-normal leading-[1.3] text-black md:text-[14px]">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-[#FF9540]" aria-hidden="true" />
+              <span className="h-2 w-2 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
               {JOURNEY.badge}
             </span>
 
@@ -121,7 +121,7 @@ export default function OurJourney({ stats = JOURNEY_STATS }: { stats?: JourneyS
             <motion.div
               key={stat.label}
               {...rise(0.05 * index)}
-              className="flex min-h-[100px] flex-col items-center justify-center gap-2 rounded-[14px] bg-[#F9F6F3] px-4 text-center xl:min-h-[120px] xl:px-[30px]"
+              className="flex min-h-[100px] flex-col items-center justify-center gap-2 rounded-[14px] bg-blue-50 px-4 text-center xl:min-h-[120px] xl:px-[30px]"
             >
               <span className="font-sora text-[20px] font-semibold leading-[1.2] text-black xl:text-[24px]">
                 {stat.value}

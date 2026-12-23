@@ -74,14 +74,14 @@ export default function SupplierRowActions({ supplier }: { supplier: SupplierDra
           type="button"
           onClick={() => setMode("edit")}
           aria-label={`Edit ${supplier.name}`}
-          className="flex h-10 items-center justify-center rounded-full border border-black px-3 font-sora text-[14px] font-normal leading-none text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+          className="flex h-10 items-center justify-center rounded-full border border-black px-3 font-sora text-[14px] font-normal leading-none text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
         >
           Edit
         </button>
 
         {/**
          * Figma: 59×40, পাড় নেই, সাদা লেখা,
-         * `linear-gradient(93.36deg, #FF9540 0%, #FF70C6 145.78%)` —
+         * `linear-gradient(93.36deg, #2563EB 0%, #1E40AF 145.78%)` —
          * StaffRowActions-এর "View" বোতামের হুবহু অনুলিপি।
          *
          * ⚠️ `bg-gradient-to-r` দিয়ে এটা হয় না: ওই utility মানে ঠিক
@@ -92,7 +92,7 @@ export default function SupplierRowActions({ supplier }: { supplier: SupplierDra
           type="button"
           onClick={() => setMode("view")}
           aria-label={`View ${supplier.name}`}
-          className="flex h-10 items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-3 font-sora text-[14px] font-normal leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+          className="flex h-10 items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-3 font-sora text-[14px] font-normal leading-none text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
         >
           View
         </button>

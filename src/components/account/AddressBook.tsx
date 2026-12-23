@@ -54,7 +54,7 @@ const QUICK_LABELS = ["Home", "Office", "Other"];
 /** Figma field label + input, same as Profile Details. */
 const LABEL = "mb-1.5 block font-frank-ruhl text-[14px] font-medium leading-[1.6] text-black";
 const INPUT =
-  "h-[43px] w-full rounded-[12px] bg-[#F9F6F3] px-3 font-sora text-[13px] leading-[1.6] text-black placeholder:text-black/60 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-2px] md:text-[12px]";
+  "h-[43px] w-full rounded-[12px] bg-blue-50 px-3 font-sora text-[13px] leading-[1.6] text-black placeholder:text-black/60 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-2px] md:text-[12px]";
 const ERROR = "mt-1.5 font-sora text-[12px] text-[#D72A37]";
 
 /** A picture for the tile, from the name the customer gave the address. */
@@ -247,7 +247,7 @@ export default function AddressBook({ initial }: { initial: SavedAddress[] }) {
           <button
             type="button"
             onClick={openNew}
-            className={`inline-flex h-[42px] items-center justify-center gap-1.5 rounded-full ${GRADIENT} px-4 font-sora text-[14px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] md:h-[46px] md:px-5 md:text-[16px]`}
+            className={`inline-flex h-[42px] items-center justify-center gap-1.5 rounded-full ${GRADIENT} px-4 font-sora text-[14px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] md:h-[46px] md:px-5 md:text-[16px]`}
           >
             <Plus className="h-5 w-5 md:h-6 md:w-6" strokeWidth={1.5} aria-hidden="true" />
             Add New Address
@@ -256,9 +256,9 @@ export default function AddressBook({ initial }: { initial: SavedAddress[] }) {
       </div>
 
       {addresses.length === 0 ? (
-        <div className="flex flex-col items-center gap-2 rounded-[20px] bg-[#F9F6F3] px-4 py-10 text-center">
+        <div className="flex flex-col items-center gap-2 rounded-[20px] bg-blue-50 px-4 py-10 text-center">
           <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white">
-            <MapPin className="h-6 w-6 text-[#FF9540]" strokeWidth={1.5} aria-hidden="true" />
+            <MapPin className="h-6 w-6 text-blue-600" strokeWidth={1.5} aria-hidden="true" />
           </span>
           <p className="mt-2 font-frank-ruhl text-[22px] font-semibold text-black">No saved addresses yet</p>
           <p className="max-w-[360px] font-sora text-[14px] text-black/70">
@@ -272,12 +272,12 @@ export default function AddressBook({ initial }: { initial: SavedAddress[] }) {
             return (
               <li
                 key={address.id}
-                className="flex flex-col gap-4 rounded-[20px] bg-[#F9F6F3] p-4 min-[560px]:flex-row min-[560px]:items-center min-[560px]:justify-between"
+                className="flex flex-col gap-4 rounded-[20px] bg-blue-50 p-4 min-[560px]:flex-row min-[560px]:items-center min-[560px]:justify-between"
               >
                 <div className="flex min-w-0 items-center gap-3">
                   {/* Figma: 80px picture, radius 20 */}
                   <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[16px] bg-white md:h-20 md:w-20 md:rounded-[20px]">
-                    <Icon className="h-7 w-7 text-[#FF9540] md:h-8 md:w-8" strokeWidth={1.4} aria-hidden="true" />
+                    <Icon className="h-7 w-7 text-blue-600 md:h-8 md:w-8" strokeWidth={1.4} aria-hidden="true" />
                   </span>
                   <div className="flex min-w-0 flex-col gap-1.5">
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -299,7 +299,7 @@ export default function AddressBook({ initial }: { initial: SavedAddress[] }) {
                         type="button"
                         onClick={() => makeDefault(address)}
                         disabled={busyId === address.id}
-                        className="inline-flex items-center gap-1.5 self-start font-sora text-[12px] font-semibold text-[#FF7100] hover:underline disabled:opacity-60"
+                        className="inline-flex items-center gap-1.5 self-start font-sora text-[12px] font-semibold text-blue-600 hover:underline disabled:opacity-60"
                       >
                         {busyId === address.id && <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />}
                         Set as default
@@ -313,14 +313,14 @@ export default function AddressBook({ initial }: { initial: SavedAddress[] }) {
                   <button
                     type="button"
                     onClick={() => openEdit(address)}
-                    className={`inline-flex h-10 min-w-[83px] items-center justify-center rounded-full ${GRADIENT} px-4 font-sora text-[12px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]`}
+                    className={`inline-flex h-10 min-w-[83px] items-center justify-center rounded-full ${GRADIENT} px-4 font-sora text-[12px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]`}
                   >
                     Edit
                   </button>
                   <button
                     type="button"
                     onClick={() => setDeleting(address)}
-                    className="inline-flex h-10 min-w-[83px] items-center justify-center rounded-full border border-black px-4 font-sora text-[12px] font-semibold leading-[1.3] text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]"
+                    className="inline-flex h-10 min-w-[83px] items-center justify-center rounded-full border border-black px-4 font-sora text-[12px] font-semibold leading-[1.3] text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]"
                   >
                     Remove
                   </button>
@@ -365,7 +365,7 @@ export default function AddressBook({ initial }: { initial: SavedAddress[] }) {
                 onClick={close}
                 disabled={saving}
                 aria-label="Close"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F9F6F3] text-black transition-colors hover:bg-black hover:text-white disabled:opacity-50"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-black transition-colors hover:bg-black hover:text-white disabled:opacity-50"
               >
                 <X className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
               </button>
@@ -388,7 +388,7 @@ export default function AddressBook({ initial }: { initial: SavedAddress[] }) {
                       }}
                       aria-pressed={active}
                       className={`h-9 rounded-full px-4 font-sora text-[12px] font-semibold transition-colors ${
-                        active ? "bg-black text-white" : "bg-[#F9F6F3] text-black/70 hover:text-black"
+                        active ? "bg-black text-white" : "bg-blue-50 text-black/70 hover:text-black"
                       }`}
                     >
                       {label}
@@ -472,11 +472,11 @@ export default function AddressBook({ initial }: { initial: SavedAddress[] }) {
               <label htmlFor="addr-phone" className={LABEL}>
                 Phone Number <span className="font-sora text-[11px] font-normal text-black/50">(optional)</span>
               </label>
-              <div className="flex h-[43px] items-center rounded-[12px] bg-[#F9F6F3] focus-within:[outline:2px_solid_#FF9540] focus-within:[outline-offset:-2px]">
+              <div className="flex h-[43px] items-center rounded-[12px] bg-blue-50 focus-within:[outline:2px_solid_#2563EB] focus-within:[outline-offset:-2px]">
                 <div className="flex h-full shrink-0 items-stretch [&_button]:border-r-0 [&_button]:bg-transparent [&_button]:pl-3 [&_button]:pr-0 [&_button]:text-[12px] [&_button]:text-black/70">
                   <CountryCodeSelect value={country} onChange={setCountry} />
                 </div>
-                <span className="ml-3 h-7 w-px shrink-0 bg-[#D9D9D9]" aria-hidden="true" />
+                <span className="ml-3 h-7 w-px shrink-0 bg-slate-200" aria-hidden="true" />
                 <input
                   id="addr-phone"
                   type="tel"
@@ -502,7 +502,7 @@ export default function AddressBook({ initial }: { initial: SavedAddress[] }) {
                 type="checkbox"
                 checked={draft.isDefault}
                 onChange={(event) => setDraft((prev) => ({ ...prev, isDefault: event.target.checked }))}
-                className="h-4 w-4 rounded border-black/20 accent-[#FF9540]"
+                className="h-4 w-4 rounded border-black/20 accent-blue-600"
               />
               <span className="font-sora text-[13px] text-black/75">Use as my default delivery address</span>
             </label>

@@ -50,7 +50,7 @@ export default function MenuLoading() {
       <span className="sr-only">Loading the menu…</span>
 
       {/* Hero */}
-      <section className="bg-[#F9F6F3] px-4 py-14 md:px-10 xl:px-20 xl:py-[100px]">
+      <section className="bg-blue-50 px-4 py-14 md:px-10 xl:px-20 xl:py-[100px]">
         <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-5">
           <Bone className="h-[38px] w-[150px] rounded-full bg-white" />
           <Bone className="h-12 w-full max-w-[640px] md:h-16" />
@@ -68,7 +68,7 @@ export default function MenuLoading() {
       </section>
 
       {/* Categories */}
-      <section className="bg-[#F9F6F3] px-4 py-12 md:px-10 xl:px-20 xl:py-[100px]">
+      <section className="bg-blue-50 px-4 py-12 md:px-10 xl:px-20 xl:py-[100px]">
         <div className="mx-auto flex max-w-[1280px] flex-col gap-8">
           <div className="flex gap-3 overflow-hidden">
             {[0, 1, 2, 3, 4].map((i) => (

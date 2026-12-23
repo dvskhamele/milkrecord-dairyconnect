@@ -39,7 +39,7 @@ const FoodCard = memo(
         <Image
           src={
             item.imageUrl ||
-            "https://placehold.co/400x240/CCCCCC/FFFFFF?text=CuisineFood"
+            "https://placehold.co/400x240/CCCCCC/FFFFFF?text=DairyConnect"
           }
           alt={item.title}
           fill

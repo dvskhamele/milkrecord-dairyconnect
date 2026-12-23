@@ -56,8 +56,8 @@ function StoreButton({
       // App publish হলে আসল লিংক এখানে বসাবেন।
       href="#"
       aria-label={label}
-      className={`flex h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 font-sora text-[13px] font-semibold leading-[1.6] transition-opacity min-[400px]:px-5 hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] md:h-14 md:px-6 md:text-[16px] ${
-        variant === "apple" ? "bg-[#FF9540] text-white" : "bg-black text-white"
+      className={`flex h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 font-sora text-[13px] font-semibold leading-[1.6] transition-opacity min-[400px]:px-5 hover:opacity-90 focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] md:h-14 md:px-6 md:text-[16px] ${
+        variant === "apple" ? "bg-blue-600 text-white" : "bg-black text-white"
       }`}
     >
       {icon}
@@ -96,7 +96,7 @@ function RideEffects() {
             delay: s.delay,
           }}
           style={{ top: s.top, right: s.right, width: s.w }}
-          className="absolute h-[2px] transform-gpu rounded-full bg-gradient-to-l from-[#FF9540]/60 to-transparent will-change-transform"
+          className="absolute h-[2px] transform-gpu rounded-full bg-gradient-to-l from-blue-600/60 to-transparent will-change-transform"
         />
       ))}
     </div>
@@ -142,7 +142,7 @@ export default function OneAppSection() {
     <section
       // overflow-hidden: the slide-in (x ±24px) must not widen the page on phones
       className="overflow-hidden bg-white px-4 py-16 md:px-10 md:py-20 xl:px-20 xl:py-[100px]"
-      aria-label="Get the CuisineFood app"
+      aria-label="Get the DairyConnect app"
     >
       <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-12 lg:flex-row lg:items-stretch lg:justify-between lg:gap-10">
         {/* Left: copy + QR/rating + store buttons */}
@@ -169,13 +169,13 @@ export default function OneAppSection() {
               {/* public/qr.png — Figma-তে QR-এর পেছনে কোনো বক্স নেই */}
               <Image
                 src="/qr.png"
-                alt="QR code to download the CuisineFood app"
+                alt="QR code to download the DairyConnect app"
                 width={88}
                 height={88}
                 className="h-[70px] w-[70px] shrink-0 md:h-[88px] md:w-[88px]"
               />
               <span className="max-w-[134px] text-left font-sora text-[13px] leading-[1.6] text-black/70 md:text-[16px]">
-                Scan to download the CuisineFood app
+                Scan to download the DairyConnect app
               </span>
             </div>
 
@@ -264,7 +264,7 @@ export default function OneAppSection() {
                 <div className="h-full lg:origin-[85%_50%] lg:scale-[1.13]">
                   <Image
                     src="https://res.cloudinary.com/dzi3u164c/image/upload/v1791560604/riders_odpldl.webp"
-                    alt="Delivery rider with a CuisineFood order"
+                    alt="Delivery rider with a DairyConnect order"
                     width={1208}
                     height={936}
                     sizes="(min-width: 1280px) 714px, (min-width: 1024px) 55vw, 90vw"
@@ -295,10 +295,10 @@ export default function OneAppSection() {
                 }}
                 className="flex transform-gpu items-center gap-2.5 rounded-2xl bg-white px-3 py-2 shadow-[0_8px_30px_rgba(0,0,0,0.12)] will-change-transform md:px-4 md:py-2.5"
               >
-                <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-[#FF9540] text-white md:h-9 md:w-9">
+                <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-white md:h-9 md:w-9">
                   <FaMotorcycle className="h-4 w-4" aria-hidden="true" />
                   {!reduceMotion && (
-                    <span className="absolute inset-0 animate-ping rounded-full bg-[#FF9540]/40" />
+                    <span className="absolute inset-0 animate-ping rounded-full bg-blue-600/40" />
                   )}
                 </span>
                 <span className="flex flex-col font-sora leading-tight">

@@ -53,7 +53,7 @@ export default function OfferHeader({
       <button
         type="button"
         onClick={handleCopy}
-        className="flex shrink-0 items-center gap-2 font-sora text-[14px] font-normal leading-[1.14] tracking-[-0.01em] text-black/70 underline-offset-4 transition-colors hover:text-black hover:underline focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px] md:text-[16px] xl:text-[20px]"
+        className="flex shrink-0 items-center gap-2 font-sora text-[14px] font-normal leading-[1.14] tracking-[-0.01em] text-black/70 underline-offset-4 transition-colors hover:text-black hover:underline focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px] md:text-[16px] xl:text-[20px]"
       >
         {copied ? (
           <Check className="h-4 w-4 shrink-0 text-[#0ECF00]" strokeWidth={2} aria-hidden="true" />

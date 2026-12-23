@@ -77,7 +77,7 @@ const Testimonials = () => {
               tabIndex={0}
             >
               Customer <br /> Testimonial <br />
-              <span className="text-[#FF4C15]">Examples</span>
+              <span className="text-blue-600">Examples</span>
             </h2>
             <div className="flex">
               <p
@@ -143,7 +143,7 @@ const Testimonials = () => {
                   aria-label={`Go to slide ${index + 1}`}
                   className={`w-3 h-3 rounded-full transition-all duration-300 ${
                     index === currentIndex
-                      ? "bg-white border-2 border-[#FF4C15]"
+                      ? "bg-white border-2 border-blue-600"
                       : "bg-gray-300 border border-transparent"
                   }`}
                   type="button"
@@ -161,7 +161,7 @@ const Testimonials = () => {
           {testimonialCards.map((card, i) => (
             <Motion.article
               key={i}
-              className="border border-orange-200 3xl:p-12 2xl:p-12 xl:p-12 lg:p-12 md:p-6 sm:p-4 bg-white sm:w-full 3xl:w-full 2xl:w-full xl:w-full lg:w-full md:w-full"
+              className="border border-blue-200 3xl:p-12 2xl:p-12 xl:p-12 lg:p-12 md:p-6 sm:p-4 bg-white sm:w-full 3xl:w-full 2xl:w-full xl:w-full lg:w-full md:w-full"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: i * 0.2 }}
@@ -183,14 +183,14 @@ const Testimonials = () => {
                       alt={`Avatar of ${card.name}`}
                       width={24}
                       height={24}
-                      className="w-6 h-6 border-2 border-[#FF4C15] rounded-full object-cover"
+                      className="w-6 h-6 border-2 border-blue-600 rounded-full object-cover"
                     />
                   </>
                 ) : (
                   ([0, 1] as const).map((idx) => (
                     <span
                       key={idx}
-                      className={`w-6 h-6 rounded-full ${card.dots[idx] ? "bg-[#FF4C15]" : "bg-[#2C6252]"}`}
+                      className={`w-6 h-6 rounded-full ${card.dots[idx] ? "bg-blue-600" : "bg-[#2C6252]"}`}
                       aria-hidden="true"
                     />
                   ))

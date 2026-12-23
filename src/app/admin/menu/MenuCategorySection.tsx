@@ -18,7 +18,7 @@ import {
 import MenuItemFormModal from "./MenuItemFormModal";
 
 const FOCUS_RING =
-  "focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]";
+  "focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]";
 
 /** Figma-র ছোট তথ্য-pill: h 36, radius 100, padding 10px 12px, Sora 12px। */
 const INFO_PILL =
@@ -84,7 +84,7 @@ export type MenuSectionItem = {
   /** দাম যেভাবে দেখানো হবে, মুদ্রা সহ — server-এ formatAmount দিয়ে তৈরি। */
   priceLabel: string;
 
-  // ── Figma-র "Add Item" modal-এর মাঠগুলো ──────────────────────────
+  // ── Figma-র "Add Product" modal-এর মাঠগুলো ──────────────────────────
   calories: number | null;
   fatGrams: number | null;
   proteinGrams: number | null;
@@ -107,10 +107,10 @@ export type MenuSectionItem = {
  *   কার্ড              column, padding 30, gap 20, radius 20, সাদা
  *   ├ মাথা (2147236238) row, space-between, h 40
  *   │   শ্রেণির নাম     Frank Ruhl 600 30px
- *   │   pill            h 40, padding 12, BG #F9F6F3, radius 100
+ *   │   pill            h 40, padding 12, BG #EFF6FF, radius 100
  *   ├ তালিকা (…295)     column, gap 16
  *   │   └ সারি (…297)   row, space-between, padding 16, gap 27,
- *   │                   h 110, BG #F9F6F3, radius 16
+ *   │                   h 110, BG #EFF6FF, radius 16
  *   └ pager (…2469)     row, space-between, h 34
  *
  * সারির ভেতরে তিনটে অংশ:
@@ -231,7 +231,7 @@ export default function MenuCategorySection({
           {categoryName}
         </h2>
 
-        {/* Frame 2147236234: pill h 40, BG #F9F6F3 — কেন period নয়,
+        {/* Frame 2147236234: pill h 40, BG #EFF6FF — কেন period নয়,
             lib/menu-sort.ts-এ ব্যাখ্যা। */}
         {items.length > 1 && (
           <FilterMenu
@@ -250,7 +250,7 @@ export default function MenuCategorySection({
       </div>
 
       {items.length === 0 ? (
-        <p className="rounded-[16px] bg-[#F9F6F3] p-4 font-sora text-[12px] leading-[1.7] text-black/70">
+        <p className="rounded-[16px] bg-blue-50 p-4 font-sora text-[12px] leading-[1.7] text-black/70">
           No items in this category yet.
         </p>
       ) : (
@@ -266,7 +266,7 @@ export default function MenuCategorySection({
                */
               <div
                 key={item.id}
-                className="flex flex-col gap-4 rounded-[16px] bg-[#F9F6F3] p-4 lg:flex-row lg:items-center lg:gap-6 2xl:gap-[27px]"
+                className="flex flex-col gap-4 rounded-[16px] bg-blue-50 p-4 lg:flex-row lg:items-center lg:gap-6 2xl:gap-[27px]"
               >
                 {/* Frame 2147236287: row, gap 16। */}
                 <div className="flex min-w-0 items-center gap-3 md:gap-4 lg:flex-[2_1_280px]">
@@ -369,7 +369,7 @@ export default function MenuCategorySection({
                    *
                    * ⚠️ আগের দফায় এই ঘরে "Food Cost" বসানো হয়েছিল, কারণ
                    * তখন `MenuItem`-এ ক্যালরি বা সময়ের কোনো মাঠই ছিল না।
-                   * এখন Add Item modal-এর সাথে ওগুলো যোগ হয়েছে, তাই
+                   * এখন Add Product modal-এর সাথে ওগুলো যোগ হয়েছে, তাই
                    * নকশার আসল কলামটাই ফিরিয়ে আনা গেল। Food cost এখনো
                    * হিসাব হয় — Insights পাতায় আর CSV export-এ, যেখানে
                    * margin-এর পাশে ওটার আসল জায়গা।
@@ -473,7 +473,7 @@ export default function MenuCategorySection({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="flex items-center gap-1.5 font-sora text-[12px] leading-[15px] text-[#121212]/60">
                 <span
-                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF9540]"
+                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600"
                   aria-hidden="true"
                 />
                 Showing{" "}

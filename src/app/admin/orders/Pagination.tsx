@@ -13,7 +13,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
  * ⚠️ এই component /admin/orders-এও ব্যবহার হয়, তাই সেখানকার
  * চেহারাও বদলাবে — একই design system, তাই সেটা কাম্যই।
  *
- * Figma: বোতাম 34×34, radius 8, BG #F9F6F3, লেখা Sora 400 12px
+ * Figma: বোতাম 34×34, radius 8, BG #EFF6FF, লেখা Sora 400 12px
  * Black/70। চলতি page-টা কালো ভরাট, সাদা লেখা।
  */
 
@@ -67,7 +67,7 @@ function pageSlots(current: number, total: number): (number | null)[] {
   return slots;
 }
 
-/** Figma: 34×34, radius 8, BG #F9F6F3। */
+/** Figma: 34×34, radius 8, BG #EFF6FF। */
 const CELL =
   "flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-lg font-sora text-[12px] leading-[1.2] transition-colors";
 
@@ -117,7 +117,7 @@ export default function Pagination({
         // বোতামগুলো লাফ দিয়ে সরে যেত।
         aria-disabled={atStart}
         tabIndex={atStart ? -1 : undefined}
-        className={`${CELL} bg-[#F9F6F3] text-black ${
+        className={`${CELL} bg-blue-50 text-black ${
           atStart ? "pointer-events-none opacity-40" : "hover:bg-black/[0.06]"
         }`}
       >
@@ -129,7 +129,7 @@ export default function Pagination({
           <span
             key={`gap-${index}`}
             aria-hidden="true"
-            className={`${CELL} bg-[#F9F6F3] font-medium text-black/70`}
+            className={`${CELL} bg-blue-50 font-medium text-black/70`}
           >
             …
           </span>
@@ -143,7 +143,7 @@ export default function Pagination({
             className={`${CELL} ${
               page === currentPage
                 ? "bg-black text-white"
-                : "bg-[#F9F6F3] text-black/70 hover:bg-black/[0.06]"
+                : "bg-blue-50 text-black/70 hover:bg-black/[0.06]"
             }`}
           >
             {page}
@@ -157,7 +157,7 @@ export default function Pagination({
         aria-label="Next page"
         aria-disabled={atEnd}
         tabIndex={atEnd ? -1 : undefined}
-        className={`${CELL} bg-[#F9F6F3] text-black ${
+        className={`${CELL} bg-blue-50 text-black ${
           atEnd ? "pointer-events-none opacity-40" : "hover:bg-black/[0.06]"
         }`}
       >

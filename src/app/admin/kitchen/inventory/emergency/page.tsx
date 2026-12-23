@@ -82,7 +82,7 @@ export default async function KitchenEmergencyInventoryPage({
           <h1 className="min-w-0 font-frank-ruhl text-[24px] font-semibold leading-none text-black xl:text-[30px]">
             Emergency
           </h1>
-          <span className="flex h-10 shrink-0 items-center rounded-full bg-[#F9F6F3] px-4 font-sora text-[13px] font-normal leading-none text-black">
+          <span className="flex h-10 shrink-0 items-center rounded-full bg-blue-50 px-4 font-sora text-[13px] font-normal leading-none text-black">
             {total} {total === 1 ? "item" : "items"}
           </span>
         </div>
@@ -109,7 +109,7 @@ export default async function KitchenEmergencyInventoryPage({
         {totalPages > 1 && (
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="flex items-center gap-1.5 font-sora text-[12px] leading-[15px] text-[#121212]/60">
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF9540]" aria-hidden="true" />
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
               Showing{" "}
               <span className="font-semibold text-black">
                 {start + 1}–{start + pageItems.length}

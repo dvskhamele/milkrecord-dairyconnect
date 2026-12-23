@@ -21,8 +21,8 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 function StoryCard({ story }: { story: GuestStory }) {
   return (
     /* Feedback: column, space-between, padding 30px 18px, radius 30,
-       BG #F9F6F3, উচ্চতা 479। */
-    <div className="flex flex-col justify-between gap-8 rounded-[30px] bg-[#F9F6F3] px-5 py-7 lg:h-[479px] xl:px-[18px] xl:py-[30px]">
+       BG #EFF6FF, উচ্চতা 479। */
+    <div className="flex flex-col justify-between gap-8 rounded-[30px] bg-blue-50 px-5 py-7 lg:h-[479px] xl:px-[18px] xl:py-[30px]">
       <div className="flex flex-col gap-6 xl:gap-9">
         {/* Frame 2147235973: column, gap 8। */}
         <div className="flex flex-col gap-2">
@@ -147,7 +147,7 @@ function GuestVideo({
         onClick={start}
         aria-label="Play guest video"
         tabIndex={state === "playing" ? -1 : 0}
-        className={`group isolate absolute inset-0 flex cursor-pointer items-center justify-center bg-black/10 transition-opacity duration-500 ease-out focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:-4px] ${
+        className={`group isolate absolute inset-0 flex cursor-pointer items-center justify-center bg-black/10 transition-opacity duration-500 ease-out focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:-4px] ${
           state === "playing" ? "pointer-events-none opacity-0" : "opacity-100"
         }`}
       >
@@ -198,15 +198,15 @@ export default function GuestsSection({
       <div className="mx-auto flex max-w-[1280px] flex-col gap-10 xl:gap-[60px]">
         {/* Frame 2147235253: column, align center, gap 16। */}
         <div className="flex flex-col items-center gap-4">
-          {/* Level Button: 126×38, BG #F9F6F3, বিন্দু 8px #FF9540। */}
+          {/* Level Button: 126×38, BG #EFF6FF, বিন্দু 8px #2563EB। */}
           <motion.span
             initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.5, ease: EASE }}
-            className="flex items-center gap-1.5 rounded-full bg-[#F9F6F3] px-4 py-2.5 font-sora text-[12px] font-normal leading-[1.3] text-black md:text-[14px]"
+            className="flex items-center gap-1.5 rounded-full bg-blue-50 px-4 py-2.5 font-sora text-[12px] font-normal leading-[1.3] text-black md:text-[14px]"
           >
-            <span className="h-2 w-2 shrink-0 rounded-full bg-[#FF9540]" aria-hidden="true" />
+            <span className="h-2 w-2 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
             Our Guests
           </motion.span>
 

@@ -13,7 +13,7 @@ import EmailLogo from "@/emails/EmailLogo";
 
 /**
  * The 6-digit code for two-step sign-in (lib/login-code.ts). Same look as
- * the other CuisineFood emails: logo, heading, the code in a cream box.
+ * the other DairyConnect emails: logo, heading, the code in a cream box.
  */
 export default function LoginCodeEmail({
   firstName,
@@ -30,7 +30,7 @@ export default function LoginCodeEmail({
   return (
     <Html>
       <Head />
-      <Preview>{`${code} — your CuisineFood ${signingIn ? "sign-in" : "verification"} code`}</Preview>
+      <Preview>{`${code} — your DairyConnect ${signingIn ? "sign-in" : "verification"} code`}</Preview>
       <Body
         style={{ backgroundColor: "#f9fafb", fontFamily: "Arial, sans-serif" }}
       >
@@ -54,12 +54,12 @@ export default function LoginCodeEmail({
           >
             Hi {firstName},{" "}
             {signingIn
-              ? "enter this code to finish signing in to CuisineFood:"
+              ? "enter this code to finish signing in to DairyConnect:"
               : "enter this code on the Change Password page to turn on two-step sign-in:"}
           </Text>
           <Section
             style={{
-              backgroundColor: "#F9F6F3",
+              backgroundColor: "#EFF6FF",
               borderRadius: "12px",
               padding: "20px",
               margin: "16px 0",
@@ -81,7 +81,7 @@ export default function LoginCodeEmail({
           <Text
             style={{ color: "#6b7280", fontSize: "13px", lineHeight: "1.6" }}
           >
-            The code works for {minutes} minutes. Never share it — CuisineFood
+            The code works for {minutes} minutes. Never share it — DairyConnect
             will never ask you for it.
           </Text>
           <Hr style={{ borderColor: "#e5e7eb", margin: "24px 0" }} />

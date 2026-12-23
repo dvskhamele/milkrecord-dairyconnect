@@ -288,7 +288,7 @@ export default async function RiderDashboardPage({
             ))}
             <Link
               href="/admin/my-deliveries/history"
-              className="self-center font-sora text-[14px] font-semibold text-[#FF7100] hover:underline"
+              className="self-center font-sora text-[14px] font-semibold text-blue-600 hover:underline"
             >
               See all deliveries
             </Link>
