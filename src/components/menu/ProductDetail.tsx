@@ -1,7 +1,7 @@
 "use client";
-
 import { useState } from "react";
-import Image from "next/image";
+import { demoServing } from "./dairy";
+import ProductImage from "./ProductImage";
 import { useRouter } from "next/navigation";
 import {
   ChevronLeft,
@@ -10,7 +10,6 @@ import {
   Minus,
   Plus,
   Star,
-  UtensilsCrossed,
 } from "lucide-react";
 import { toast } from "react-toastify";
 import { useCart } from "@/context/CartContext";
@@ -18,10 +17,8 @@ import { formatAmount } from "@/lib/currency-format";
 import ReviewsDialog, {
   type ProductReview,
 } from "@/components/menu/ReviewsDialog";
-
 const FOCUS_RING =
-  "focus:outline-none focus-visible:[outline:2px_solid_#FF9540] focus-visible:[outline-offset:2px]";
-
+  "focus:outline-none focus-visible:[outline:2px_solid_#2563EB] focus-visible:[outline-offset:2px]";
 export type ProductDetailItem = {
   id: string;
   title: string;
@@ -64,14 +61,13 @@ export type ProductDetailItem = {
   /** true = সত্যিকারের review নেই, তালিকাটা নমুনা (page.tsx-এর PLACEHOLDER দ্রষ্টব্য)। */
   reviewsAreSample?: boolean;
 };
-
 /**
  * src/components/menu/ProductDetail.tsx
  *
  * Figma "Details card" — row, gap 60, চওড়া 1280:
  *
  *   বাঁয়ে (626)   ছবির ঘর, radius 30, BG #F8F8F8
- *                 উপরে ডানে সাদা "Food Available" pill
+ *                 উপরে ডানে সাদা "Available" pill
  *                 মাঝ-বরাবর দুপাশে ৪০px গোল তীর (বাঁ সাদা, ডান কালো)
  *                 নিচে ছোট ছোট দাগ — কোন ছবিটা চলছে
  *   ডানে (594)    সাদা কার্ড, padding 30, gap 30, radius 20
@@ -107,11 +103,9 @@ export type ProductDetailItem = {
 export default function ProductDetail({ item }: { item: ProductDetailItem }) {
   const router = useRouter();
   const { addToCart } = useCart();
-
   const [imageIndex, setImageIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [reviewsOpen, setReviewsOpen] = useState(false);
-
   /**
    * ⚠️ দেখানো দামটা **মোট**, এক ইউনিটের নয় — সংখ্যা বাড়ালে দামও বাড়ে।
    *
@@ -130,7 +124,6 @@ export default function ProductDetail({ item }: { item: ProductDetailItem }) {
           item.currency,
         )
       : item.priceLabel;
-
   const oldTotalLabel =
     item.oldPrice != null
       ? quantity > 1
@@ -141,9 +134,7 @@ export default function ProductDetail({ item }: { item: ProductDetailItem }) {
         : (item.oldPriceLabel ?? null)
       : null;
 
-  const hasImages = item.images.length > 0;
   const hasGallery = item.images.length > 1;
-
   const step = (direction: 1 | -1) => {
     // ⚠️ `+ length` — JS-এ ঋণাত্মক সংখ্যার `%` ঋণাত্মকই থাকে
     // (`-1 % 3 === -1`), আর সেটা array index হিসেবে `undefined` দিত।
@@ -151,7 +142,6 @@ export default function ProductDetail({ item }: { item: ProductDetailItem }) {
       (prev) => (prev + direction + item.images.length) % item.images.length,
     );
   };
-
   const add = () => {
     addToCart({
       id: item.id,
@@ -162,50 +152,22 @@ export default function ProductDetail({ item }: { item: ProductDetailItem }) {
       description: item.description,
     });
   };
-
   const handleAddToCart = () => {
     add();
     toast.success(`${item.title} added to cart!`);
   };
-
   const handleBuyNow = () => {
     add();
     // সোজা cart-এ — "Buy Now" মানে খদ্দের আর ঘুরতে চান না।
     router.push("/carts");
   };
-
   return (
-    <section className="bg-[#F9F6F3] px-4 pb-12 pt-6 md:px-10 md:pb-14 xl:px-20 xl:pb-[60px] xl:pt-10">
+    <section className="bg-blue-50 px-4 pb-12 pt-6 md:px-10 md:pb-14 xl:px-20 xl:pb-[60px] xl:pt-10">
       {/* Details card: row, gap 60। */}
       <div className="mx-auto flex max-w-[1280px] flex-col gap-6 lg:flex-row lg:items-stretch xl:gap-[60px]">
         {/* Frame 2147225236 — ছবির ঘর, radius 30, BG #F8F8F8। */}
         <div className="relative aspect-square w-full shrink-0 overflow-hidden rounded-[30px] bg-[#F8F8F8] lg:w-[45%] lg:max-w-[626px]">
-          {hasImages ? (
-            <Image
-              src={item.images[imageIndex]}
-              alt={item.title}
-              fill
-              priority
-              sizes="(min-width: 1024px) 626px, 100vw"
-              /**
-               * ⚠️ `unoptimized` — ছবি Supabase Storage বা Cloudinary
-               * যেকোনোটা থেকে আসতে পারে, আর পুরনো সারিতে অন্য host-ও
-               * থেকে যেতে পারে; optimizer-এ গেলে remotePatterns-এ না
-               * থাকা host পুরো পাতাটাই 400 দিয়ে ভাঙে।
-               */
-              unoptimized
-              className="object-cover"
-            />
-          ) : (
-            <span className="flex h-full w-full items-center justify-center">
-              <UtensilsCrossed
-                className="h-16 w-16 text-black/15"
-                strokeWidth={1.2}
-                aria-hidden="true"
-              />
-            </span>
-          )}
-
+          <ProductImage url={item.images[imageIndex]} title={item.title} sizes="(min-width: 1024px) 626px, 100vw" eager />
           {/* Frame 2147235205 — সাদা pill, উপরে ডানে। */}
           <span className="absolute right-4 top-4 rounded-full bg-white px-3 py-2 font-sora text-[12px] leading-[1.2] text-black">
             {item.soldOut
@@ -214,9 +176,8 @@ export default function ProductDetail({ item }: { item: ProductDetailItem }) {
                 ? "Unavailable"
                 : item.servingsLeft != null && item.servingsLeft <= 5
                   ? `Only ${item.servingsLeft} left`
-                  : "Food Available"}
+                  : "Available"}
           </span>
-
           {hasGallery && (
             <>
               <button
@@ -231,12 +192,11 @@ export default function ProductDetail({ item }: { item: ProductDetailItem }) {
                   aria-hidden="true"
                 />
               </button>
-
               <button
                 type="button"
                 onClick={() => step(1)}
                 aria-label="Next photo"
-                className={`absolute right-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black text-white transition-opacity hover:opacity-80 ${FOCUS_RING}`}
+                className={`absolute right-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-blue-800 text-white transition-opacity hover:opacity-80 ${FOCUS_RING}`}
               >
                 <ChevronRight
                   className="h-5 w-5"
@@ -244,7 +204,6 @@ export default function ProductDetail({ item }: { item: ProductDetailItem }) {
                   aria-hidden="true"
                 />
               </button>
-
               {/* Frame 2147236403 — ছোট দাগ, gap 2, উচ্চতা 4। */}
               <div className="absolute bottom-4 left-4 flex items-center gap-0.5">
                 {item.images.map((image, index) => (
@@ -260,14 +219,13 @@ export default function ProductDetail({ item }: { item: ProductDetailItem }) {
             </>
           )}
         </div>
-
         {/* Frame 2147236127 — সাদা কার্ড, padding 30, gap 30, radius 20। */}
         <div className="flex min-w-0 flex-1 flex-col gap-6 rounded-[20px] bg-white p-5 md:p-[30px] xl:gap-[30px]">
           <div className="flex flex-col gap-4 xl:gap-5">
             <h1 className="font-frank-ruhl text-[28px] font-semibold leading-[1.14] tracking-[-0.01em] text-black md:text-[36px] xl:text-[46px]">
               {item.title}
             </h1>
-
+            {demoServing(item.title) && <p className="text-sm text-blue-800">Demo serving · {demoServing(item.title)}</p>}
             {/* Frame 2147236118 — বাঁয়ে তারা, ডানে review সংখ্যা। */}
             {item.rating !== null && (
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -280,7 +238,7 @@ export default function ProductDetail({ item }: { item: ProductDetailItem }) {
                         // পঞ্চমটা ফাঁকা। ভগ্নাংশটা পাশের সংখ্যাতেই আছে,
                         // তাই আধা-আঁকা তারা বানানোর দরকার পড়ে না।
                         position <= Math.round(item.rating!)
-                          ? "fill-[#FF9540] text-[#FF9540]"
+                          ? "fill-blue-600 text-blue-600"
                           : "text-black/20"
                       }`}
                       strokeWidth={1.5}
@@ -291,7 +249,6 @@ export default function ProductDetail({ item }: { item: ProductDetailItem }) {
                     {item.rating.toFixed(1)}
                   </span>
                 </div>
-
                 {/**
                  * ⚠️ এখন বোতাম, নিছক লেখা নয় — ক্লিক করলে review-র তালিকা
                  * (ReviewsDialog) খোলে। হোভারে নিচে দাগ আর কমলা রং, যাতে
@@ -304,18 +261,16 @@ export default function ProductDetail({ item }: { item: ProductDetailItem }) {
                   aria-label={`See all ${item.reviewCount} ${
                     item.reviewCount === 1 ? "review" : "reviews"
                   } for ${item.title}`}
-                  className={`font-sora text-[14px] font-normal leading-[1.2] text-black underline-offset-4 transition-colors hover:text-[#FF7100] hover:underline xl:text-[18px] ${FOCUS_RING}`}
+                  className={`font-sora text-[14px] font-normal leading-[1.2] text-black underline-offset-4 transition-colors hover:text-blue-600 hover:underline xl:text-[18px] ${FOCUS_RING}`}
                 >
                   ({item.reviewCount}{" "}
                   {item.reviewCount === 1 ? "Review" : "Reviews"})
                 </button>
               </div>
             )}
-
             <p className="font-sora text-[14px] font-normal leading-[1.5] text-black/70 xl:text-[18px]">
               {item.description}
             </p>
-
             {/* Frame 2147236130 — দাম আর সংখ্যা বাছাই। */}
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex min-w-0 flex-col gap-1">
@@ -337,7 +292,7 @@ export default function ProductDetail({ item }: { item: ProductDetailItem }) {
                     </s>
                   )}
                   {item.offerBadge && (
-                    <span className="self-center rounded-full bg-[#FFF2E6] px-3 py-1.5 font-sora text-[12px] font-semibold leading-none text-[#FF7100]">
+                    <span className="self-center rounded-full bg-[#FFF2E6] px-3 py-1.5 font-sora text-[12px] font-semibold leading-none text-blue-600">
                       {item.offerBadge}
                     </span>
                   )}
@@ -368,9 +323,8 @@ export default function ProductDetail({ item }: { item: ProductDetailItem }) {
                   {item.priceLabel} each
                 </span>
               </div>
-
               {/* Frame 2147225266 — cream stepper, 122×50, radius 90। */}
-              <div className="flex h-[50px] shrink-0 items-center gap-2.5 rounded-[90px] bg-[#F9F6F3] p-[5px]">
+              <div className="flex h-[50px] shrink-0 items-center gap-2.5 rounded-[90px] bg-blue-50 p-[5px]">
                 <button
                   type="button"
                   onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}
@@ -387,19 +341,17 @@ export default function ProductDetail({ item }: { item: ProductDetailItem }) {
                     aria-hidden="true"
                   />
                 </button>
-
                 <span
                   aria-live="polite"
                   className="min-w-[24px] text-center font-sora text-[12px] leading-none text-black"
                 >
                   {String(quantity).padStart(2, "0")}
                 </span>
-
                 <button
                   type="button"
                   onClick={() => setQuantity((prev) => prev + 1)}
                   aria-label="Increase quantity"
-                  className={`flex h-10 w-10 items-center justify-center rounded-full bg-black text-white transition-opacity hover:opacity-80 ${FOCUS_RING}`}
+                  className={`flex h-10 w-10 items-center justify-center rounded-full bg-blue-800 text-white transition-opacity hover:opacity-80 ${FOCUS_RING}`}
                 >
                   <Plus
                     className="h-4 w-4"
@@ -410,22 +362,20 @@ export default function ProductDetail({ item }: { item: ProductDetailItem }) {
               </div>
             </div>
           </div>
-
           {/* Frame 2147236122 — Ingredients। */}
           {item.ingredients.length > 0 && (
             <div className="flex flex-col gap-4">
               <h2 className="font-frank-ruhl text-[20px] font-semibold leading-[1.14] tracking-[-0.01em] text-black xl:text-[24px]">
                 Ingredients
               </h2>
-
               {/* Frame 2147236121 — cream বাক্স, padding 16, radius 20,
                   ভেতরে দুই কলাম। */}
-              <div className="grid gap-3 rounded-[20px] bg-[#F9F6F3] p-4 min-[480px]:grid-cols-2 xl:gap-[14.6px]">
+              <div className="grid gap-3 rounded-[20px] bg-blue-50 p-4 min-[480px]:grid-cols-2 xl:gap-[14.6px]">
                 {item.ingredients.map((ingredient) => (
                   <span key={ingredient} className="flex items-center gap-2.5">
                     {/**
                      * Figma "tick-circle" — 24×24, ভরাট কমলা বৃত্ত
-                     * (#FF9540), ভেতরে সাদা টিক।
+                     * (#2563EB), ভেতরে সাদা টিক।
                      *
                      * ⚠️ আগে এখানে খালি একটা কমলা টিক ছিল (lucide-এর
                      * `Check`, কোনো বৃত্ত ছাড়া)। নকশায় টিকটা বৃত্তের
@@ -436,7 +386,7 @@ export default function ProductDetail({ item }: { item: ProductDetailItem }) {
                      */}
                     <span
                       aria-hidden="true"
-                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FF9540]"
+                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-600"
                     >
                       <Check
                         className="h-3.5 w-3.5 text-white"
@@ -451,14 +401,12 @@ export default function ProductDetail({ item }: { item: ProductDetailItem }) {
               </div>
             </div>
           )}
-
           {/* Frame 2147236126 — Benefits। */}
           {item.benefits.length > 0 && (
             <div className="flex flex-col gap-4">
               <h2 className="font-frank-ruhl text-[20px] font-semibold leading-[1.14] tracking-[-0.01em] text-black xl:text-[24px]">
                 Benefits
               </h2>
-
               {/* Inner Card — 124.5×73, radius 14, cream। ৪৮০-এর নিচে
                   দুই কলাম: চারটে পাশাপাশি রাখলে প্রতিটার ভাগে ~৬৫px,
                   আর "459 Kcal" ওখানে আঁটত না। */}
@@ -466,7 +414,7 @@ export default function ProductDetail({ item }: { item: ProductDetailItem }) {
                 {item.benefits.map((benefit) => (
                   <div
                     key={benefit.label}
-                    className="flex h-[73px] flex-col items-center justify-center gap-2 rounded-[14px] bg-[#F9F6F3] px-3"
+                    className="flex h-[73px] flex-col items-center justify-center gap-2 rounded-[14px] bg-blue-50 px-3"
                   >
                     <span className="font-sora text-[12px] font-normal leading-[1.2] text-black/70">
                       {benefit.label}
@@ -479,30 +427,27 @@ export default function ProductDetail({ item }: { item: ProductDetailItem }) {
               </div>
             </div>
           )}
-
           {/* Frame 2147236129 — দুটো বোতাম, gap 8, দুটোই সমান ভাগে। */}
           <div className="mt-auto flex flex-col gap-2 min-[480px]:flex-row">
             <button
               type="button"
               onClick={handleAddToCart}
               disabled={!item.isAvailable}
-              className={`flex h-[46px] shrink-0 min-[480px]:flex-1 items-center justify-center rounded-[90px] border border-black px-5 font-sora text-[16px] font-semibold leading-[1.3] text-black transition-colors hover:bg-black hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-black ${FOCUS_RING}`}
+              className={`flex h-[46px] shrink-0 min-[480px]:flex-1 items-center justify-center rounded-[90px] border border-black px-5 font-sora text-[16px] font-semibold leading-[1.3] text-black transition-colors hover:bg-blue-800 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-black ${FOCUS_RING}`}
             >
               Add to Cart
             </button>
-
             <button
               type="button"
               onClick={handleBuyNow}
               disabled={!item.isAvailable}
-              className={`flex h-[46px] shrink-0 min-[480px]:flex-1 items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#FF9540_0%,#FF70C6_145.78%)] px-5 font-sora text-[16px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 ${FOCUS_RING}`}
+              className={`flex h-[46px] shrink-0 min-[480px]:flex-1 items-center justify-center rounded-full bg-[linear-gradient(93.36deg,#2563EB_0%,#1E40AF_145.78%)] px-5 font-sora text-[16px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 ${FOCUS_RING}`}
             >
               Buy Now
             </button>
           </div>
         </div>
       </div>
-
       <ReviewsDialog
         open={reviewsOpen}
         onClose={() => setReviewsOpen(false)}

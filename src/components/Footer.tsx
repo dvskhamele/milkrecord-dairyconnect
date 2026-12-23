@@ -38,6 +38,7 @@ const customerServiceLinks = [
   { label: "Track Your Order", href: "/account" },
   { label: "Return", href: "#" },
   { label: "FAQ", href: "#" },
+  { label: "Photo credits", href: "/catalog/credits.txt" },
 ];
 
 const informationLinks = [

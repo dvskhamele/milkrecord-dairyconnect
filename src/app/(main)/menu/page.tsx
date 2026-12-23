@@ -1,3 +1,4 @@
+import { dairyNames } from "@/components/menu/dairy";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { getRestaurantSettings } from "@/lib/get-settings";
@@ -13,8 +14,8 @@ import MenuComboCta from "@/components/menu/MenuComboCta";
 import { dishStockOf, getDishStockMap } from "@/lib/stock-availability-db";
 
 export const metadata: Metadata = {
-  title: "Menu",
-  description: "Browse our full menu and order online for delivery or dine-in.",
+  title: "Dairy Products",
+  description: "Browse dairy products, check offers and order online for delivery.",
 };
 
 /**
@@ -44,9 +45,9 @@ export const dynamic = "force-dynamic";
  *
  * Figma "Web/Menu" — পাঁচটা অংশ, উপর থেকে নিচে:
  *
- *   1. Hero            #F9F6F3 — "Our Full Menu" pill + বড় শিরোনাম
+ *   1. Hero            #EFF6FF — "Our Full Menu" pill + বড় শিরোনাম
  *   2. Today's Offers  সাদা — তিনটে রঙিন কুপন-কার্ড
- *   3. Categories      #F9F6F3 — chip + শ্রেণিভিত্তিক Food Card
+ *   3. Categories      #EFF6FF — chip + শ্রেণিভিত্তিক Food Card
  *   4. Chef's Picks    gradient — `MenuHighlights`: রেটিং / রান্নার সময় / প্রোটিন
  *   5. Combo CTA       সাদা — শিরোনাম + দুটো বোতাম
  *
@@ -73,7 +74,9 @@ export const dynamic = "force-dynamic";
  * `Delights` আর `RecommendedForYou` অন্য পাতায় থাকতে পারে, তাই
  * আন্দাজে মোছা নয়।
  */
-export default async function MenuPage() {
+export default async function MenuPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+  const { q } = await searchParams;
+  const query = typeof q === "string" ? q : "";
   const now = new Date();
 
   /**
@@ -84,14 +87,16 @@ export default async function MenuPage() {
   const [settings, categoryRows, ratingRows, couponRows, liveOffers, session] = await Promise.all([
     getRestaurantSettings(),
     prisma.category.findMany({
+      where: { name: { in: dairyNames } },
       orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
       select: {
         id: true,
         name: true,
         menuItems: {
+          where: { isAvailable: true },
           // পাওয়া যাচ্ছে এমনগুলো আগে, তারপর নাম ধরে — নাহলে "All"
           // দৃশ্যে প্রতিটা শ্রেণির প্রথম তিনটেই বন্ধ পদ হয়ে যেতে পারত।
-          orderBy: [{ isAvailable: "desc" }, { title: "asc" }],
+          orderBy: [{ createdAt: "asc" }, { title: "asc" }],
           select: {
             id: true,
             title: true,
@@ -353,7 +358,7 @@ export default async function MenuPage() {
           যোগ করে না, পদটার নিজের পাতায় নিয়ে যায়। যোগ করার কাজটা
           ওখানে (ProductDetail.tsx), আর সেখানেই ওই যাচাইটার কথা
           লেখা আছে। */}
-      <MenuBrowser categories={categories} />
+      <MenuBrowser key={query} initialQuery={query} categories={categories} />
       <MenuHighlights groups={highlights} />
       <MenuComboCta />
     </>

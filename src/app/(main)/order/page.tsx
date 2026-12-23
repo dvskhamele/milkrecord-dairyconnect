@@ -1,13 +1,9 @@
-import Brew from "@/components/Brew";
-import Category from "@/components/Category";
-import Popular from "@/components/Popular";
+// The previous static sample list bypassed product availability.
+// Share the live catalog so both ordering entry points stay in sync.
+import MenuPage from "../menu/page";
 
-export default function OrderPage() {
-  return (
-    <main>
-      <Category />
-      <Popular />
-      <Brew />
-    </main>
-  );
+export const dynamic = "force-dynamic";
+
+export default function OrderPage(props: Parameters<typeof MenuPage>[0]) {
+  return <MenuPage {...props} />;
 }

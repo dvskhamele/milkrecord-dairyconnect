@@ -1,3 +1,4 @@
+import { dairyNames } from "@/components/menu/dairy";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -13,7 +14,6 @@ import CustomerFeedback, {
 } from "@/components/menu/CustomerFeedback";
 import { MoreOptions, FullMenuCta } from "@/components/menu/MoreOptions";
 import { type MenuCardItem } from "@/components/menu/FoodCard";
-import { type ProductReview } from "@/components/menu/ReviewsDialog";
 
 /**
  * ⚠️ প্রতিটা request-এ নতুন করে render, build-এর সময় নয় — `/menu`-এর
@@ -25,90 +25,6 @@ import { type ProductReview } from "@/components/menu/ReviewsDialog";
  */
 export const dynamic = "force-dynamic";
 
-/**
- * ─────────────────────────────────────────────────────────────────────
- *  ⚠️  অস্থায়ী নমুনা-ডেটা — সত্যিকারের review এলে **মুছে ফেলতে হবে**
- * ─────────────────────────────────────────────────────────────────────
- *
- * এই দুটো ধ্রুবক নকশাটা ভরাট দেখানোর জন্য, আর এই মুহূর্তে ডেটাবেসে
- * অনুমোদিত কোনো review নেই বলেই এদের দরকার। এগুলো **কেবল তখনই** কাজে
- * লাগে যখন সত্যিকারের review শূন্য — একটাও এলে কোড নিজে থেকেই আসলটা
- * দেখাতে শুরু করে, এখানে হাত দিতে হয় না।
- *
- * ⚠️ কিন্তু বানানো রেটিং আর মতামত পর্দায় থাকা মানে খদ্দেরকে ভুল তথ্য
- * দেখানো। কয়েকটা সত্যি review জমা হলে দুটো ধ্রুবকই মুছে দেবেন, আর
- * নিচের `?? PLACEHOLDER_*` অংশগুলোও — তখন review না থাকলে ঘরগুলো
- * এমনিতেই বাদ পড়বে, যেটাই সঠিক আচরণ।
- *
- * খোঁজার সুবিধার জন্য: এই ফাইলে `PLACEHOLDER` শব্দটা grep করলেই
- * সবগুলো জায়গা এক সাথে পাওয়া যাবে।
- */
-const PLACEHOLDER_RATING = { rating: 4.7, reviewCount: 20 };
-
-/**
- * Feedback অংশের মাঝের ছবিটা।
- *
- * ⚠️ আগে এখানে পদটার নিজের ছবি বসানো ছিল, ফলে বার্গারের পাতায় তিনটে
- * ঘরের মাঝখানে সেই একই বার্গার — অর্থাৎ ছবিটা কিছুই যোগ করত না।
- * নকশায় ওখানে খদ্দেরদের খেতে বসার একটা ছবি, কিন্তু ওরকম কোনো ছবি
- * এই অ্যাপের ডেটায় নেই (`Review`-তে ছবির মাঠ নেই)।
- *
- * তাই আপাতত একটা স্থির ছবি। কোনোদিন সত্যিকারের ছবি এলে (settings-এ
- * একটা মাঠ, বা review-র সাথে ছবি) কেবল এই লাইনটাই বদলাবে।
- */
-const PLACEHOLDER_FEEDBACK_IMAGE =
-  "https://res.cloudinary.com/dzi3u164c/image/upload/v1787501234/e07f2ff3501ab463298a1af3cfd6da761f10b803_xkhcwx.webp";
-
-const PLACEHOLDER_FEEDBACK: FeedbackCard[] = [
-  {
-    id: "placeholder-1",
-    stat: "98%",
-    statLabel: "Guest Satisfaction",
-    quote:
-      "The seasonal menu completely redefined what fresh dining means to us. Every single dish feels deeply intentional, bursting with authentic flavors that keep us coming back every week.",
-    authorName: "Ridoy Ahmed",
-    authorRole: "Regular Guest",
-    authorImage: null,
-  },
-  {
-    id: "placeholder-2",
-    stat: "2x",
-    statLabel: "Faster Delivery",
-    quote:
-      "Getting my Friday night gourmet burgers used to take an hour of waiting. Now, I access piping hot, restaurant-quality food in half the time.",
-    authorName: "Elena Rostova",
-    authorRole: "Weekend Diner",
-    authorImage: null,
-  },
-];
-
-/**
- * ⚠️ PLACEHOLDER — "(20 Reviews)" ক্লিক করলে সত্যিকারের review না থাকলে
- * যে নমুনা তালিকা খোলে। উপরের মন্তব্যের নিয়মই: একটা সত্যিকারের review
- * এলে কোড নিজে থেকে আসলটা দেখায়, আর কয়েকটা জমলে এটা মুছে দেবেন।
- */
-const PLACEHOLDER_REVIEWS: ProductReview[] = [
-  {
-    id: "placeholder-review-1",
-    rating: 5,
-    comment:
-      "The seasonal menu completely redefined what fresh dining means to us. Every single dish feels deeply intentional.",
-    authorName: "Ridoy Ahmed",
-    authorImage: null,
-    createdAt: null,
-  },
-  {
-    id: "placeholder-review-2",
-    rating: 4,
-    comment:
-      "Piping hot, restaurant-quality food and it arrived in half the time I expected.",
-    authorName: "Elena Rostova",
-    authorImage: null,
-    createdAt: null,
-  },
-];
-
-/** তালিকায় সর্বোচ্চ কটা review পাঠানো হবে (সংখ্যা/গড় সবগুলো থেকেই হিসাব হয়)। */
 const MAX_REVIEWS_IN_LIST = 50;
 
 export async function generateMetadata({
@@ -118,11 +34,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   const item = await prisma.menuItem.findUnique({
-    where: { id },
+    where: { id, category: { name: { in: dairyNames } }, isAvailable: true },
     select: { title: true, description: true },
   });
 
-  if (!item) return { title: "Menu" };
+  if (!item) return { title: "Products" };
   return { title: item.title, description: item.description };
 }
 
@@ -131,10 +47,10 @@ export async function generateMetadata({
  *
  * Figma-র পদ-বিস্তারিত পাতা — চারটে অংশ, উপর থেকে নিচে:
  *
- *   1. Details card    #F9F6F3 — বাঁয়ে ছবি, ডানে নাম/দাম/উপকরণ/বোতাম
+ *   1. Details card    #EFF6FF — বাঁয়ে ছবি, ডানে নাম/দাম/উপকরণ/বোতাম
  *   2. Feedback        সাদা — দুটো মতামত-কার্ড, মাঝে একটা ছবি
- *   3. More Options    #F9F6F3 — একই শ্রেণির তিনটে Food Card
- *   4. Full Menu CTA   সাদা — শিরোনাম + "View Full Menu"
+ *   3. More Options    #EFF6FF — একই শ্রেণির তিনটে Food Card
+ *   4. Full Menu CTA   সাদা — শিরোনাম + "Explore Products"
  *
  * উপরের কালো পটি, navbar আর Footer `(main)/layout.tsx`-এ — সব পাতায়
  * এক, তাই এখানে নেই।
@@ -152,7 +68,7 @@ export default async function MenuItemPage({
   const units = settings.currencyMinorUnits;
 
   const item = await prisma.menuItem.findUnique({
-    where: { id },
+    where: { id, category: { name: { in: dairyNames } }, isAvailable: true },
     select: {
       id: true,
       title: true,
@@ -195,7 +111,7 @@ export default async function MenuItemPage({
 
     prisma.menuItem.findMany({
       // একই শ্রেণির অন্য পদ — নিজেকে বাদ দিয়ে।
-      where: { categoryId: item.categoryId, id: { not: id } },
+      where: { isAvailable: true, categoryId: item.categoryId, id: { not: id } },
       orderBy: [{ isAvailable: "desc" }, { title: "asc" }],
       take: 3,
       select: {
@@ -242,7 +158,7 @@ export default async function MenuItemPage({
   /**
    * Benefits ঘরের চারটে ঘর।
    *
-   * ⚠️ যেগুলোর মান আছে কেবল সেগুলোই — Add Item modal-এ ঘরগুলো ঐচ্ছিক,
+   * ⚠️ যেগুলোর মান আছে কেবল সেগুলোই — Add Product modal-এ ঘরগুলো ঐচ্ছিক,
    * তাই পুরনো পদে প্রায়ই ফাঁকা। "0 Kcal" লেখা মানে "এই খাবারে ক্যালরি
    * নেই" দাবি করা, আর সেটা প্রায় কখনোই সত্যি নয়।
    */
@@ -297,24 +213,16 @@ export default async function MenuItemPage({
     servingsLeft: itemStock.servingsLeft,
     ingredients: item.ingredientTags,
     benefits,
-    // ⚠️ PLACEHOLDER — সত্যিকারের review এলে ডান দিকটা নিজে থেকেই
-    // ব্যবহার হবে; উপরের মন্তব্য দ্রষ্টব্য।
-    rating: averageRating ?? PLACEHOLDER_RATING.rating,
-    reviewCount:
-      reviews.length > 0 ? reviews.length : PLACEHOLDER_RATING.reviewCount,
-    // "(N Reviews)" ক্লিক করলে খোলা তালিকা — নতুন থেকে পুরনো, ৫০টা পর্যন্ত।
-    reviews:
-      reviews.length > 0
-        ? reviews.slice(0, MAX_REVIEWS_IN_LIST).map((review) => ({
+    rating: averageRating,
+    reviewCount: reviews.length,
+    reviews: reviews.slice(0, MAX_REVIEWS_IN_LIST).map((review) => ({
             id: review.id,
             rating: review.rating,
             comment: review.comment,
             authorName: review.user.name ?? "Guest",
             authorImage: review.user.image,
             createdAt: review.createdAt.toISOString(),
-          }))
-        : PLACEHOLDER_REVIEWS, // ⚠️ PLACEHOLDER
-    reviewsAreSample: reviews.length === 0,
+          })),
   };
 
   const related: MenuCardItem[] = siblings.map((sibling) => {
@@ -383,17 +291,15 @@ export default async function MenuItemPage({
       authorImage: review.user.image,
     }));
 
-  // ⚠️ PLACEHOLDER — দুটোর কম সত্যিকারের মতামত থাকলে নমুনা দুটো।
-  const feedbackCards =
-    realFeedback.length >= 2 ? realFeedback : PLACEHOLDER_FEEDBACK;
+
 
   return (
     <>
       <ProductDetail item={detail} />
-      {/* ⚠️ PLACEHOLDER — মাঝের ছবিটা স্থির; উপরের মন্তব্য দ্রষ্টব্য। */}
+
       <CustomerFeedback
-        cards={feedbackCards}
-        centerImage={PLACEHOLDER_FEEDBACK_IMAGE}
+        cards={realFeedback}
+        centerImage="/catalog/hero.webp"
       />
       <MoreOptions items={related} />
       <FullMenuCta />

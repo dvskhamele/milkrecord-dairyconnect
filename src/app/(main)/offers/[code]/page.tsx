@@ -1,3 +1,4 @@
+import { dairyNames } from "@/components/menu/dairy";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -113,9 +114,11 @@ export default async function OfferPage({
 
   const [rows, ratingRows] = await Promise.all([
     prisma.menuItem.findMany({
-      where: isTargeted
-        ? { OR: [{ id: { in: itemIds } }, { categoryId: { in: categoryIds } }] }
-        : {},
+      where: {
+        category: { name: { in: dairyNames } },
+        isAvailable: true,
+        ...(isTargeted ? { OR: [{ id: { in: itemIds } }, { categoryId: { in: categoryIds } }] } : {}),
+      },
       // পাওয়া যাচ্ছে এমনগুলো আগে — বন্ধ পদ দিয়ে পাতা শুরু হলে ছাড়টা
       // কম আকর্ষণীয় লাগত।
       orderBy: [{ isAvailable: "desc" }, { title: "asc" }],
@@ -182,7 +185,7 @@ export default async function OfferPage({
 
   return (
     <>
-      <section className="bg-[#F9F6F3] px-4 py-12 md:px-10 md:py-16 xl:px-20 xl:py-20">
+      <section className="bg-blue-50 px-4 py-12 md:px-10 md:py-16 xl:px-20 xl:py-20">
         <div className="mx-auto flex max-w-[1280px] flex-col gap-8 xl:gap-10">
           <OfferHeader title={`${scope} ${discount}`} code={coupon.code} />
 
@@ -219,13 +222,13 @@ export default async function OfferPage({
       {/**
        * ⚠️ menu পাতার সাথে একই component — Figma-তেও frame এক
        * (2147236006)। কেবল দুটো জিনিস আলাদা, তাই দুটো prop: এখানে
-       * "Download Menu" বোতামটা নেই (নকশায় একটাই বোতাম), আর বর্ণনাটা
+       * "Download catalog" বোতামটা নেই (নকশায় একটাই বোতাম), আর বর্ণনাটা
        * সামান্য ভিন্ন। কপি করে দ্বিতীয় একটা component বানানোর চেয়ে
        * দুটো prop অনেক সস্তা।
        */}
       <MenuComboCta
         showMenuLink={false}
-        description="Save More with Our Curated Combo Meals — Enjoy the Best of Your Favorite Dishes, Perfectly Paired Together for More Flavor, More Variety."
+        description="Browse eligible dairy products and check the offer details before ordering."
       />
     </>
   );
